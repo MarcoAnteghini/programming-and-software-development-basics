@@ -25,7 +25,7 @@ and defended.
 | | Title | Hours | Folder |
 |---|---|---|---|
 | 1 | Thinking in Steps | 4 | [01](01-thinking-in-steps) |
-| 2 | Your Task, and the First Python | 4 | [02](02-your-task-and-the-first-python) |
+| 2 | Your Task, and the First Python | 4 | [02](02-your-task-and-the-first-python) &middot; [notebook](https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/02-your-task-and-the-first-python/ice-block.ipynb) |
 | 3 | Values, Loops, Functions | 3.5 | |
 | 4 | Records, Files, First Errors | 7 | |
 | 5 | The Engine, Taken Home | 3.5 | |

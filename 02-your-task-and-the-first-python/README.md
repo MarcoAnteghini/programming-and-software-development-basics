@@ -65,7 +65,8 @@ memorable.
 
 ## Files
 
-- `ice-block.ipynb`
+- `ice-block.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/02-your-task-and-the-first-python/ice-block.ipynb)
+  Open it, then `File` &rarr; `Save a copy in Drive`, or nothing is saved.
 - `slides.html`, self-contained
 - `slides.pdf`
 - Templates in [`../templates`](../templates)
