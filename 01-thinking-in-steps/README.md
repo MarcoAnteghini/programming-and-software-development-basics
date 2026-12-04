@@ -38,6 +38,10 @@ counted, including the ones that changed nothing.
 Neither game needs a machine, a handout or any preparation beyond ten sheets of
 paper with numbers on them. Both are summarised in one slide each.
 
+These two closed the first session. From session 2 on, a logic game of this kind
+opens the session instead, which is the better place for it: it wakes the room up
+and the rest of the session can lean on it.
+
 ## The thread that starts here
 
 A **problem** is the situation a learner is in: messy, large, partly somebody

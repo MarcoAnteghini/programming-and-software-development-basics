@@ -12,6 +12,22 @@ that does it. The page is the thread: it starts as a card on paper in session 2,
 becomes Python, gets a repository and tests, and ends as something published
 and defended.
 
+## Shape of a session
+
+Every session has the same frame, and the frame is not decoration:
+
+1. **An opening logic game**, ten to fifteen minutes, no laptops, before any
+   content. It wakes the room up and it shows how a machine reasons. The games
+   attack one specific belief that every beginner starts with, that the computer
+   understands what was meant rather than executing what was said.
+2. **Two lists**, objectives and activities, projected at the start and shown
+   again at the end with what actually got done ticked off.
+3. **Practice for most of the time.** No block of uninterrupted explanation runs
+   past thirty minutes, and nothing starts from an empty file.
+4. **Three questions at the end**: the most interesting part, the muddy point,
+   and how easy the session was to follow. The next session opens from the
+   muddy points.
+
 ## Working rules of this repository
 
 - Every line of code here was run before it was published.
