@@ -192,6 +192,7 @@ pre.code .hl{color:#FFD479}
   .tick::before{content:'\2713';position:absolute;left:0;top:0;color:var(--green);font-weight:800}
   .cross{font-size:25px;line-height:1.5;color:var(--muted);font-weight:500;margin-bottom:16px;padding-left:40px;position:relative}
   .cross::before{content:'\2717';position:absolute;left:0;top:0;color:var(--red);font-weight:800}
+  a.nb{color:var(--green);text-decoration:underline;text-underline-offset:4px}
   .link{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:24px;color:var(--navy);
     background:var(--soft);border-radius:10px;padding:16px 22px;display:inline-block;margin-top:8px}
 
@@ -676,7 +677,8 @@ pre.code .hl{color:#FFD479}
         <p>A free Google service that opens Jupyter notebooks in the browser and runs the Python for you. Nothing to install.</p></div>
     </div>
     <ul class="points" style="margin-top:22px">
-      <li>Open the notebook from the course space, then <code>File &rarr; Save a copy in Drive</code><span>Without the copy, nothing you type is saved.</span></li>
+      <li>Open the notebook from the assignment in the course space<span>The copy in the course space is already yours: work in that one, and hand it in at the end.</span></li>
+      <li>No assignment at hand? <a class="nb" href="https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/02-your-task-and-the-first-python/ice-block.ipynb">Open ice-block in Colab</a><span>Then <code>File &rarr; Save a copy in Drive</code>, or nothing you type is saved.</span></li>
       <li>A cell runs with shift and enter</li>
     </ul>
   </div>
@@ -931,7 +933,7 @@ water = 900</pre>
     <ul class="points">
       <li>The Task Card, with the three actions marked</li>
       <li>The decision table, with the missing row your neighbour found</li>
-      <li>The notebook link, with the three changes in separate cells</li>
+      <li>The notebook, with the three changes in separate cells</li>
       <li>One line you wrote that produces an error, with the message pasted under it</li>
     </ul>
     <div class="figcap">The error is part of the work, not a failure. It gets handed in like everything else.</div>
