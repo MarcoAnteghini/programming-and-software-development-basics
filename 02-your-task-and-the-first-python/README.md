@@ -8,13 +8,13 @@ browser, so nothing is installed and no machine is set up in advance.
 - Explain why a program does what it says and not what was meant
 - State a task as records and three actions that can be checked
 - Build a decision table that covers every case of one rule
-- Run a Python program that repeats a step until a condition holds
+- Run a Python program that repeats a step once for every item of a list
 - Read an error message and name the line the computer refused
 
 ## Activities
 
 - Opening game: one instruction at a time, taken literally
-- Tasks from home read out loud, then the Task Card written and swapped
+- Tasks from home written on a digital card, three read out, one checked
 - A decision table for one rule, with a neighbour hunting the missing row
 - First Python session: the ice block typed by hand, run and changed
 - Handed in: a Task Card, a table, a notebook that runs, and one error
@@ -25,13 +25,13 @@ browser, so nothing is installed and no machine is set up in advance.
 |---|---|
 | 15 | Opening logic game: the literal machine |
 | 15 | The course space and the material, checked on every laptop |
-| 15 | The tasks they brought, grouped, pairs announced |
-| 35 | Checkable or only hopeful, then the Task Card |
-| 40 | The rule that forgot a case, then the decision table |
+| 20 | The task on a digital card: why, spares, too big, the teacher's example card |
+| 40 | The Task Card written on the laptop and handed in, three read out, the neighbour's check in comments |
+| 45 | The rule that forgot a case, then the decision table |
 | 10 | Break |
-| 20 | One line, one thing |
-| 65 | Make it run, then make it break |
-| 25 | Checked off, the three questions, what to bring |
+| 25 | Notebook and Colab, then the seven lines piece by piece |
+| 50 | Type it, run it, three changes, read an error |
+| 20 | Checked off, the three questions, what to bring |
 
 ## The opening game
 
@@ -61,26 +61,35 @@ precisely enough to test it.
 
 `ice-block.ipynb` takes the ice block argued about in session 1 and runs it:
 
+A Jupyter notebook is a document made of cells, some with text and some with code
+that runs one cell at a time. Google Colab opens it in the browser and runs the
+Python, with nothing to install.
+
 ```python
 ice = 100
 water = 900
+minutes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-while ice > 0:
+for minute in minutes:
     ice = ice - 10
     water = water + 10
-    print(ice, water, ice + water)
+    print(minute, ice, water, ice + water)
 ```
 
-Three columns come back: the ice left, the water, and the total. The third column
-never moves, which is the answer the room reached on paper the week before.
+The first loop of the module is a `for` loop over a list, because it has no
+condition to get wrong. Every piece is explained on its own: a variable, storing
+again from the right, a list, the `for` loop, indentation and `print`. Four
+columns come back: the minute, the ice left, the water, and the total. The last
+column never moves, which is the answer the room reached on paper the week before.
 
-Then three changes, each in its own cell: start from 95 and explain the last row,
-swap `>` for `>=` and account for the extra pass, and break the program on purpose
-and read the message.
+Then three changes, each in its own cell: start from 95 and explain why the ice
+goes below zero (the loop never looks at the ice), shorten the list and predict
+the last row, and break the program on purpose and read the message. The `while`
+loop, which stops on a question, comes in session 3.
 
 ## Note on pasting
 
-Copying the six lines is not allowed in the room. Typed code fails a few times
+Copying the seven lines is not allowed in the room. Typed code fails a few times
 first, and each failure teaches one rule of the language at the only moment it is
 memorable.
 
@@ -90,4 +99,4 @@ memorable.
   Open it, then `File` &rarr; `Save a copy in Drive`, or nothing is saved.
 - `slides.html`, self-contained
 - `slides.pdf`
-- Templates in [`../templates`](../templates)
+- Templates in [`../templates`](../templates): the Task Card and a filled example card

@@ -1,31 +1,28 @@
 # Task Card
 
-Name: ______________________    Version: 1
+Name or code word: ______________________    Version: 1
 
-One page, one task. Make a copy of this file. It gets edited for the whole
-module and is never thrown away.
-
-A **problem** is the situation you are in. A **task** is the single job you do by
-hand because of it, over and over, the one your page is going to take over.
-
-Examples that have worked:
-
-- a task manager for your own study work: due dates, and the one thing to do next
-- an appointment book for a small shop: a hairdresser, a garage, a tattoo studio
-- a tracker for the material of a course: reviewed, skipped, due next
-- anything currently kept in a notebook or in your head
+One page, one task. Make your own copy of this document, write in the boxes, hand
+it in. The card changes all term: edit it, never start a new one. A filled example
+is in [`task-card-example.md`](task-card-example.md).
 
 ---
 
-## Box 1. The task
+## Box 1. The problem
 
-One sentence. The job the page does, in plain words. Not the app, not the features.
+Who has it, and when. One sentence. The annoying situation, not the app.
 
 >
 
-## Box 2. The records
+## Box 2. The task
 
-The things the page has to remember. Nouns, with the fields they carry.
+The one job the page does, that today is done by hand. One sentence.
+
+>
+
+## Box 3. The records
+
+The things the page has to remember. Nouns, with the fields each one carries.
 
 | Record | Fields it holds |
 |---|---|
@@ -33,26 +30,54 @@ The things the page has to remember. Nouns, with the fields they carry.
 |  |  |
 |  |  |
 
-## Box 3. Three actions
+## Box 4. Three actions
 
 An action is **checkable** when somebody else can tell whether it worked, without
-asking you.
+asking you. Not checkable? Write "no", write "none" as the test, and keep it: it
+reminds you what was wanted.
 
-| | The action | Checkable? | The test that proves it |
+| # | The action | Checkable? | The test that proves it |
 |---|---|---|---|
 | 1 |  |  |  |
 | 2 |  |  |  |
 | 3 |  |  |  |
 
-An action that is not checkable stays on the card, marked, as a record of what was
-wanted. It does not get built until it can be stated as a test.
+## Box 5. The decision table
+
+Take the rule of your page that sounds most obvious. One column per question, one
+row for every combination of answers, and a decision for each row.
+
+The rule:
+
+| Question 1: | Question 2: | Decision |
+|---|---|---|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+
+The row the neighbour found:
 
 ---
 
-## The neighbour's attack
+## The neighbour's check
 
-Read by: ______________
+Swap laptops. The neighbour writes in comments and never changes your text. Then
+you fix the card.
 
-- One record the actions need and this card forgot:
-- The action that is secretly two actions:
-- The action whose test is hand waving:
+Checked by: ______________
+
+| Question | Answer |
+|---|---|
+| One record the actions need, and the card forgot |  |
+| The action that is secretly two actions |  |
+| The action whose test is hand waving |  |
+
+## No task yet? Borrow a spare
+
+- **The team stats page.** A football or basketball team keeps its results in a
+  group chat. The page shows the season so far and how each player is doing:
+  points, assists, minutes.
+- **The sheet music transposer.** A band plays a song written for piano, and the
+  saxophone or clarinet reads in another key. The page takes the notes of a melody
+  and an instrument, and shows the notes that instrument plays.
