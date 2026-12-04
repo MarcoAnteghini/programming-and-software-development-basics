@@ -335,7 +335,7 @@ pre.code .hl{color:#FFD479}
   <div class="content">
     <div class="rule"></div>
     <h1>Your task, on a digital card</h1>
-    <div class="sub">Written on the laptop, handed in on Classroom. Then a few get read out.</div>
+    <div class="sub">Written on the laptop, handed in in the course space. Then a few get read out.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -686,6 +686,65 @@ pre.code .hl{color:#FFD479}
 </section>
 
 <section class="slide">
+  <div class="header"><div class="where">Warm up</div></div>
+  <div class="content">
+    <div class="eyebrow">Before the ice, with its numbers</div>
+    <h2>Python as a calculator</h2>
+    <div class="rule g"></div>
+    <table class="dt">
+      <tr><th>Sign</th><th>Means</th><th>Try</th><th>Result</th><th>In the bathtub</th></tr>
+      <tr><td><code>+</code></td><td>add</td><td><code>900 + 100</code></td><td class="g">1000</td><td>water plus ice</td></tr>
+      <tr><td><code>-</code></td><td>subtract</td><td><code>100 - 10</code></td><td class="g">90</td><td>ice after one minute</td></tr>
+      <tr><td><code>*</code></td><td>multiply</td><td><code>10 * 10</code></td><td class="g">100</td><td>ten minutes of ten grams</td></tr>
+      <tr><td><code>/</code></td><td>divide, always with a decimal point</td><td><code>100 / 10</code></td><td class="g">10.0</td><td>minutes until the ice is gone</td></tr>
+      <tr><td><code>//</code></td><td>divide, drop the decimals</td><td><code>95 // 10</code></td><td class="g">9</td><td>full minutes for 95 grams</td></tr>
+      <tr><td><code>**</code></td><td>power</td><td><code>10 ** 3</code></td><td class="g">1000</td><td>grams in one litre</td></tr>
+    </table>
+    <div class="figcap">Same order as in maths: <code>1000 - 10 * 10</code> is 900, <code>(1000 - 10) * 10</code> is 9900. A cell shows the value of its last line.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Warm up</div></div>
+  <div class="content">
+    <div class="eyebrow">Before the ice, with its numbers</div>
+    <h2>Every value has a type</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>int</b><p>Whole numbers</p><small>100, 900, -5. <code>type(100)</code> answers <code>int</code>.</small></div>
+      <div class="s"><b>float</b><p>Numbers with a decimal point</p><small>Every <code>/</code> gives one: <code>100 / 10</code> is 10.0.</small></div>
+      <div class="s"><b>str</b><p>Text, between quotes</p><small><code>'ice'</code> or <code>"ice"</code>. <code>'100'</code> in quotes is text, not a number.</small></div>
+    </div>
+    <table class="dt" style="margin-top:30px">
+      <tr><th>Try</th><th>Result</th></tr>
+      <tr><td><code>'ice' + ' ' + 'cube'</code></td><td class="g">'ice cube'</td></tr>
+      <tr><td><code>'drip ' * 3</code></td><td class="g">'drip drip drip '</td></tr>
+      <tr><td><code>len('bathtub')</code></td><td class="g">7</td></tr>
+      <tr class="miss"><td><code>'100' / 10</code></td><td>TypeError: text cannot be divided</td></tr>
+    </table>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <div class="task"><b>Fifteen minutes, in the notebook</b>
+      <p>Guess first, then run</p>
+      <ol>
+        <li>Section 0 of the notebook: say each result out loud, then run the cell</li>
+        <li>Ask <code>type()</code> about 100, 100 / 10 and '100'. One answer is a surprise</li>
+        <li>Grams melted in one hour. Minutes until 250 grams of ice are gone</li>
+        <li>Break it on purpose: <code>100 10</code>, then <code>'100' / 10</code>, then <code>print(100</code>. Read each last line</li>
+      </ol>
+      <div class="meta">Ideas from Think Python, 3rd edition, chapters 1 and 2, by Allen B. Downey.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
   <div class="header"><div class="where">One line, one thing</div></div>
   <div class="content">
     <h2>The ice block, from last week</h2>
@@ -702,7 +761,7 @@ pre.code .hl{color:#FFD479}
 <section class="slide">
   <div class="header"><div class="where">One line, one thing</div></div>
   <div class="content">
-    <h2>Seven lines</h2>
+    <h2>Eight lines</h2>
     <div class="rule g"></div>
     <pre class="code">ice = 100
 water = 900
@@ -711,8 +770,9 @@ minutes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 <span class="k">for</span> minute <span class="k">in</span> minutes:
     ice = ice - 10
     water = water + 10
-    <span class="k">print</span>(minute, ice, water, ice + water)</pre>
-    <div class="figcap">Three variables, one list, one repeat. Nothing else, and nothing hidden. The next five slides take it apart.</div>
+    total = water + ice
+    <span class="k">print</span>(minute, ice, water, total)</pre>
+    <div class="figcap">Three variables, one list, one repeat. Nothing else, and nothing hidden. The next slides take it apart, one piece at a time.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -794,6 +854,32 @@ water = water + 10
 <section class="slide">
   <div class="header"><div class="where">One line, one thing</div></div>
   <div class="content">
+    <h2>Which names a variable can have</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <table class="dt">
+        <tr><th>Name</th><th>Runs?</th></tr>
+        <tr><td><code>ice_left = 90</code></td><td class="g">yes, the underscore joins words</td></tr>
+        <tr><td><code>ice2 = 90</code></td><td class="g">yes, a digit inside is fine</td></tr>
+        <tr><td><code>2ice = 90</code></td><td class="r">no, it starts with a digit</td></tr>
+        <tr><td><code>ice-left = 90</code></td><td class="r">no, the minus sign subtracts</td></tr>
+        <tr><td><code>for = 90</code></td><td class="r">no, <code>for</code> is a word of Python</td></tr>
+        <tr><td><code>100 = ice</code></td><td class="r">no, the name goes on the left</td></tr>
+      </table>
+      <div>
+        <pre class="code" style="font-size:20px">melt = 10  <span class="c"># grams per minute</span>
+<span class="k">print</span>(<span class="hl">'ice:'</span>, 90, <span class="hl">'water:'</span>, 910)</pre>
+        <pre class="out" style="margin-top:10px">ice: 90 water: 910</pre>
+        <p style="font-size:21px;line-height:1.45;margin:18px 0 0">After <code>#</code> Python reads nothing: that part is a note for people. <code>print</code> puts a space between its values.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One line, one thing</div></div>
+  <div class="content">
     <div class="eyebrow">Piece 3 of 5</div>
     <h2>A list: many values under one name</h2>
     <div class="rule"></div>
@@ -833,11 +919,12 @@ water = water + 10
     <div class="rule"></div>
     <pre class="code">    ice = ice - 10
     water = water + 10
-    <span class="k">print</span>(minute, ice, water, ice + water)</pre>
+    total = water + ice
+    <span class="k">print</span>(minute, ice, water, total)</pre>
     <ul class="points" style="margin-top:18px">
       <li>The four spaces at the start are the grammar<span>Indented lines belong to the loop and run on every pass. Python counts the spaces.</span></li>
       <li><code>print</code> writes values on the screen<span>The values inside the brackets, separated by commas, come out on one line.</span></li>
-      <li><code>ice + water</code> is computed before it is printed<span>That fourth value is the total, the number the room argued about.</span></li>
+      <li><code>total = water + ice</code> is one more variable<span>Computed again on every pass, then printed as the fourth value: the number the room argued about.</span></li>
     </ul>
     <div class="figcap">A line without indentation after the loop would run once, at the end.</div>
   </div>
@@ -882,8 +969,8 @@ water = water + 10
 <section class="slide">
   <div class="header"><div class="where">Lab</div></div>
   <div class="content">
-    <div class="task"><b>Fifteen minutes</b>
-      <p>Type the seven lines by hand</p>
+    <div class="task"><b>Ten minutes</b>
+      <p>Type the eight lines by hand</p>
       <ol>
         <li>Before running: say out loud to your neighbour what the first two rows will be</li>
         <li>Type it. Copying and pasting is not allowed today, the reason is on the next slide</li>

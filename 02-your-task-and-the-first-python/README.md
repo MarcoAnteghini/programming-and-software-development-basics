@@ -25,12 +25,14 @@ browser, so nothing is installed and no machine is set up in advance.
 |---|---|
 | 15 | Opening logic game: the literal machine |
 | 15 | The course space and the material, checked on every laptop |
-| 20 | The task on a digital card: why, spares, too big, the teacher's example card |
+| 20 | The task on a digital card: why, spares, too big, the cafe example, the teacher's example card |
 | 40 | The Task Card written on the laptop and handed in, three read out, the neighbour's check in comments |
 | 45 | The rule that forgot a case, then the decision table |
 | 10 | Break |
-| 25 | Notebook and Colab, then the seven lines piece by piece |
-| 50 | Type it, run it, three changes, read an error |
+| 10 | Notebook and Colab, opened |
+| 15 | Warm up on the numbers of the ice: calculator, types, break it on purpose |
+| 25 | The eight lines piece by piece, which names a variable can have, four things live |
+| 25 | Type it, run it, three changes, read an error |
 | 20 | Checked off, the three questions, what to bring |
 
 ## The opening game
@@ -59,7 +61,10 @@ precisely enough to test it.
 
 ## The notebook
 
-`ice-block.ipynb` takes the ice block argued about in session 1 and runs it:
+`ice-block.ipynb` opens with a warm up on the same numbers: Python as a calculator
+(`+ - * / // **`), the three types `int`, `float` and `str`, two small problems and
+three cells that refuse to run on purpose. Then it takes the ice block argued about
+in session 1 and runs it:
 
 A Jupyter notebook is a document made of cells, some with text and some with code
 that runs one cell at a time. Google Colab opens it in the browser and runs the
@@ -73,12 +78,15 @@ minutes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 for minute in minutes:
     ice = ice - 10
     water = water + 10
-    print(minute, ice, water, ice + water)
+    total = water + ice
+    print(minute, ice, water, total)
 ```
 
 The first loop of the module is a `for` loop over a list, because it has no
 condition to get wrong. Every piece is explained on its own: a variable, storing
-again from the right, a list, the `for` loop, indentation and `print`. Four
+again from the right, a list, the `for` loop, indentation, `print`, and `total` as
+one more variable. A short section follows on which names a variable can have,
+comments after `#`, and a line that runs but gives the wrong number. Four
 columns come back: the minute, the ice left, the water, and the total. The last
 column never moves, which is the answer the room reached on paper the week before.
 
@@ -89,7 +97,7 @@ loop, which stops on a question, comes in session 3.
 
 ## Note on pasting
 
-Copying the seven lines is not allowed in the room. Typed code fails a few times
+Copying the eight lines is not allowed in the room. Typed code fails a few times
 first, and each failure teaches one rule of the language at the only moment it is
 memorable.
 
@@ -97,6 +105,8 @@ memorable.
 
 - `ice-block.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/02-your-task-and-the-first-python/ice-block.ipynb)
   Open it, then `File` &rarr; `Save a copy in Drive`, or nothing is saved.
+- The warm up and the names section take their ideas from *Think Python*, 3rd edition,
+  chapters 1 and 2, by Allen B. Downey, rewritten on the numbers of the ice block.
 - `slides.html`, self-contained
 - `slides.pdf`
 - Templates in [`../templates`](../templates): the Task Card and a filled example card
