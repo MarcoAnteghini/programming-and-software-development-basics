@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Session 2, Your Task and the First Python</title>
+<style>
+
+
+:root{
+  --navy:#2B3656;
+  --green:#77B165;
+  --red:#C93042;
+  --text:#4A5468;
+  --muted:#8A94A6;
+  --line:#DCE1E9;
+  --bg:#FFFFFF;
+  --soft:#F4F6FA;
+  --pad:120px;
+  --head:56px;
+  --foot:52px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1E2432;
+  font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:var(--text);
+  -webkit-font-smoothing:antialiased}
+.shell{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.deck{position:absolute;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .2s ease;background:var(--bg)}
+.slide.active{opacity:1;pointer-events:auto}
+
+
+.header{position:absolute;top:0;left:0;right:0;height:var(--head);
+  display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad) 0}
+.header .where{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.header img{height:30px}
+
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:30px;width:auto}
+.logos img.its{height:40px}
+.logos::before{content:'';display:none}
+.logos .sep{width:1px;height:26px;background:var(--line)}
+.footer{position:absolute;left:0;right:0;bottom:0;height:var(--foot);
+  display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);
+  border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.content{position:absolute;left:var(--pad);right:var(--pad);
+  top:calc(var(--head) + 46px);bottom:calc(var(--foot) + 30px);
+  display:flex;flex-direction:column;justify-content:center}
+
+
+h1{font-size:76px;line-height:1.02;letter-spacing:-.03em;font-weight:800;color:var(--navy);margin:0}
+h2{font-size:54px;line-height:1.06;letter-spacing:-.025em;font-weight:800;color:var(--navy);margin:0 0 18px}
+.sub{font-size:26px;line-height:1.35;font-weight:500;color:var(--text);margin:0 0 20px;max-width:1150px}
+.rule{width:72px;height:6px;border-radius:6px;background:var(--navy);margin:0 0 34px}
+.rule.g{background:var(--green)}
+.rule.r{background:var(--red)}
+.eyebrow{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--green);margin:0 0 14px}
+.eyebrow.r{color:var(--red)}
+
+
+.hero{height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero img.mark{height:76px;align-self:flex-start;margin-bottom:46px}
+.hero .marks{display:flex;align-items:center;gap:40px;margin-bottom:46px}
+.hero .marks img{height:70px;width:auto}
+.hero .marks img.its{height:80px}
+.hero .marks .sep{width:1px;height:58px;background:var(--line)}
+.hero h1{max-width:1280px}
+.hero .tag{margin-top:26px;font-size:30px;font-weight:600;color:var(--text)}
+.hero .who{margin-top:52px;font-size:22px;color:var(--muted);line-height:1.6}
+.hero .who b{color:var(--navy);font-weight:700;font-size:24px}
+
+
+.statement{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.statement p{font-size:62px;line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--navy);margin:0;max-width:1300px}
+.statement .after{margin-top:34px;font-size:28px;font-weight:500;color:var(--text);max-width:1100px}
+
+
+.ask{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ask p{font-size:58px;line-height:1.14;font-weight:800;color:var(--navy);margin:0;max-width:1250px}
+.ask .note{margin-top:38px;font-size:24px;color:var(--muted)}
+
+
+ul.points{list-style:none;padding:0;margin:0}
+ul.points li{font-size:32px;line-height:1.35;color:var(--navy);font-weight:600;
+  padding:0 0 0 44px;margin:0 0 28px;position:relative}
+ul.points li::before{content:'';position:absolute;left:0;top:14px;width:20px;height:6px;
+  border-radius:6px;background:var(--green)}
+ul.points li span{display:block;font-size:22px;font-weight:400;color:var(--text);margin-top:8px}
+
+
+.steps{display:grid;gap:26px;margin-top:10px}
+.steps.n3{grid-template-columns:repeat(3,1fr)}
+.steps.n4{grid-template-columns:repeat(4,1fr)}
+.steps .s{border-top:5px solid var(--navy);padding:18px 0 0}
+.steps .s:nth-child(even){border-top-color:var(--green)}
+.steps .s b{display:block;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.steps .s p{margin:0;font-size:25px;line-height:1.3;color:var(--navy);font-weight:600}
+.steps .s small{display:block;margin-top:10px;font-size:19px;line-height:1.35;color:var(--text);font-weight:400}
+
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;height:100%;align-content:start}
+.two h3{font-size:24px;margin:0 0 16px;color:var(--navy);font-weight:800;letter-spacing:.02em}
+.two p,.two li{font-size:23px;line-height:1.45;margin:0 0 12px}
+.two ul{padding-left:22px;margin:0}
+.col.soft{background:var(--soft);border-radius:12px;padding:30px 34px}
+
+
+pre.code{background:var(--navy);color:#E6EBF5;border-radius:12px;padding:28px 32px;margin:0;
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:22px;line-height:1.6;overflow:hidden}
+pre.code .c{color:#9AA8C4}
+pre.code .k{color:var(--green)}
+pre.code .hl{color:#FFD479}
+
+
+.task{background:var(--soft);border-left:8px solid var(--green);border-radius:12px;padding:34px 40px}
+.task b{display:block;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.task p{margin:0 0 14px;font-size:30px;line-height:1.3;color:var(--navy);font-weight:700}
+.task ol{margin:16px 0 0;padding-left:26px}
+.task li{font-size:22px;line-height:1.5;margin-bottom:8px}
+.task .meta{margin-top:22px;font-size:19px;color:var(--muted)}
+
+
+.prompt{background:#FFF;border:2px dashed var(--navy);border-radius:12px;padding:30px 36px;
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:26px;line-height:1.5;color:var(--navy)}
+
+
+.check{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.check .box{border-top:6px solid var(--navy);padding:22px 0 0}
+.check .box.b2{border-top-color:var(--red)}
+.check .box b{display:block;font-size:30px;color:var(--navy);margin-bottom:12px;font-weight:800}
+.check .box p{font-size:22px;line-height:1.45;margin:0 0 10px}
+
+
+.path{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:4px}
+.path .col h3{font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--navy);color:var(--navy)}
+.path .col.act h3{border-bottom-color:var(--green);color:var(--green)}
+.path ol{list-style:none;counter-reset:p;padding:0;margin:0}
+.path li{font-size:23px;line-height:1.35;color:var(--navy);font-weight:600;
+  padding:0 0 0 38px;margin:0 0 18px;position:relative;counter-increment:p}
+.path li::before{content:counter(p);position:absolute;left:0;top:1px;width:26px;height:26px;
+  border-radius:50%;background:var(--soft);color:var(--muted);font-size:15px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.path .col.act li::before{background:#E9F3E5;color:var(--green)}
+.path li.done{color:var(--muted);font-weight:500}
+.path li.done::before{content:'\2713';background:var(--green);color:#fff;font-size:15px}
+
+
+.slide.dark{background:var(--navy)}
+.slide.dark h1,.slide.dark h2,.slide.dark .statement p,.slide.dark .ask p{color:#FFF}
+.slide.dark .sub,.slide.dark .footer,.slide.dark .header .where{color:#AEB7C9}
+.slide.dark .footer{border-top-color:rgba(255,255,255,.18)}
+.slide.dark .logos .sep,.slide.dark .marks .sep{background:rgba(255,255,255,.3)}
+.slide.dark .rule{background:var(--green)}
+
+
+.nav{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;
+  font-size:14px;color:#AEB7C9;font-family:Arial,sans-serif}
+.nav button{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{background:#fff;width:1600px;height:auto;overflow:visible}
+  .nav{display:none}
+  .shell{position:static;display:block;inset:auto}
+  .deck{position:static;transform:none!important;width:1600px;height:auto}
+  .slide{opacity:1!important;position:relative;inset:auto;width:1600px;height:900px;
+    page-break-after:always;break-after:page;pointer-events:auto;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck>section.slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+</style>
+<style>
+  .figcap{margin-top:28px;font-size:21px;color:var(--muted);text-align:center}
+  .card{background:var(--soft);border-radius:14px;padding:28px 34px;margin-top:6px}
+  .card b{display:block;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .card .line{font-size:26px;color:var(--navy);font-weight:700;margin-bottom:18px}
+  .card .slot{border-bottom:2px solid var(--line);height:30px;margin-bottom:14px}
+  table.dt{width:100%;border-collapse:collapse;margin-top:10px;font-size:23px}
+  table.dt th{text-align:left;font-size:16px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);font-weight:800;padding:0 16px 12px 0;border-bottom:3px solid var(--navy)}
+  table.dt td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);color:var(--navy);font-weight:600}
+  table.dt td.g{color:var(--green)}
+  table.dt td.r{color:var(--red)}
+  table.dt tr.miss td{color:var(--red);font-style:italic}
+  pre.out{background:#F4F6FA;border-left:6px solid var(--muted);border-radius:10px;padding:22px 26px;margin:0;
+    font-family:'SF Mono',Menlo,Consolas,monospace;font-size:21px;line-height:1.5;color:var(--text)}
+  .side{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+  .tick{font-size:25px;line-height:1.5;color:var(--navy);font-weight:600;margin-bottom:16px;padding-left:40px;position:relative}
+  .tick::before{content:'\2713';position:absolute;left:0;top:0;color:var(--green);font-weight:800}
+  .cross{font-size:25px;line-height:1.5;color:var(--muted);font-weight:500;margin-bottom:16px;padding-left:40px;position:relative}
+  .cross::before{content:'\2717';position:absolute;left:0;top:0;color:var(--red);font-weight:800}
+  .link{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:24px;color:var(--navy);
+    background:var(--soft);border-radius:10px;padding:16px 22px;display:inline-block;margin-top:8px}
+
+  .header{justify-content:flex-start}
+</style>
+
+<body>
+<div class="shell"><div class="deck" id="deck">
+
+<section class="slide">
+  <div class="content hero">
+    
+    <h1>Your task,<br/>and the first Python</h1>
+    <div class="tag">Session 2. One page, one task, and the first code that runs.</div>
+    
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span>Session 2</span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Learning path</div></div>
+  <div class="content">
+    <div class="eyebrow">Session 2 of 13</div>
+    <h2>Today in two lists</h2>
+    <div class="rule"></div>
+    <div class="path">
+      <div class="col"><h3>Objectives</h3>
+      <ol>
+        <li>State a task as records and three actions that can be checked</li>
+        <li>Build a decision table that covers every case of one rule</li>
+        <li>Run a Python program that repeats a step until a condition holds</li>
+        <li>Read an error message and name the line the computer refused</li>
+      </ol></div>
+      <div class="col act"><h3>Activities</h3>
+      <ol>
+        <li>Tasks from home read out loud, then the Task Card written and swapped</li>
+        <li>A decision table for one rule, with a neighbour hunting the missing row</li>
+        <li>First Python session: the ice block typed by hand, run and changed</li>
+        <li>Handed in: a Task Card, a table, a notebook that runs, and one error</li>
+      </ol></div>
+    </div>
+    <div class="figcap">The same two lists come back at the end, ticked off or not.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Housekeeping</div></div>
+  <div class="content">
+    <h2>Where everything lives</h2>
+    <div class="rule g"></div>
+    <ul class="points">
+      <li>The course space<span>Slides, the notebook, and the place where work gets handed in.</span></li>
+      <li>The course repository on GitHub<span>Read only for now. Every notebook and every example sits there from today.</span></li>
+      <li>Google Colab<span>Python runs in the browser. Nothing to install, nothing to configure.</span></li>
+    </ul>
+    <div class="figcap">Pushing your own work to GitHub starts on later in the module. Today it is just a shelf to read from.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>The problems you brought</h1>
+    <div class="sub">Everyone reads theirs. One sentence, no apologies.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The problems you brought</div></div>
+  <div class="content">
+    <h2>One sentence each, around the room</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li>The problem, in one sentence<span>Not the solution. Not the app. The annoying thing itself.</span></li>
+      <li>Nothing gets judged here<span>A small problem is the right size. A boring problem is the right kind.</span></li>
+      <li>Arriving with nothing is allowed<span>Two spare problems are on the next slide and can be borrowed.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The problems you brought</div></div>
+  <div class="content">
+    <h2>Two spares, for anyone empty handed</h2>
+    <div class="rule g"></div>
+    <div class="two">
+      <div class="col soft"><h3>The appointment book</h3>
+        <p>A small shop, a hairdresser or a garage, takes bookings by phone and writes them in a paper diary. Two names end up in the same slot about twice a month.</p></div>
+      <div class="col soft"><h3>The course tracker</h3>
+        <p>One page for this module: which topics have been reviewed, which ones keep getting skipped, and what is due next.</p></div>
+    </div>
+    <div class="figcap">Both came off the examples slide of the first session. Borrowing one is fine, and it can be swapped later for something of your own.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The problems you brought</div></div>
+  <div class="content">
+    <h2>Too big, and how it gets cut down</h2>
+    <div class="rule r"></div>
+    <div class="side">
+      <div>
+        <div class="cross">An app that organises a whole life</div>
+        <div class="tick">One list of today&rsquo;s tasks that survives until tomorrow</div>
+        <div class="cross">A social network for a football team</div>
+        <div class="tick">One page that says who is playing on Sunday</div>
+      </div>
+      <div class="col soft"><h3>The cut</h3>
+        <p>Keep the one thing that goes wrong most often.</p>
+        <p>Throw away every feature that nobody has needed yet.</p>
+        <p>A task that fits on one page fits in a term.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The problems you brought</div></div>
+  <div class="content statement">
+    <p>Pairs for today are on the board</p>
+    <div class="after">The pairs come from the tools card of last week. Nobody who has never written code is sitting next to somebody else who has never written code. That is deliberate, and it lasts until the break.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>A problem is what you bring.<br/>One page doing one task<br/>is what gets built.</p>
+    <div class="after">The page does not fix the whole situation. It does the one job you currently do by hand, every week, and it does it the same way every time. That job is the task, and the next hour is spent writing it down precisely.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>The Task Card</h1>
+    <div class="sub">Written once, kept until the end of the module, and it is the page you will build.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Checkable, or only hopeful</div></div>
+  <div class="content ask">
+    <p>Can somebody else tell whether it worked?</p>
+    <div class="note">If the answer is no, it cannot be programmed. Not yet.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Checkable, or only hopeful</div></div>
+  <div class="content">
+    <h2>The same wish, twice</h2>
+    <div class="rule"></div>
+    <div class="two">
+      <div><h3 style="color:var(--red)">Only hopeful</h3>
+        <div class="cross">The app should be easy to use</div>
+        <div class="cross">The reminder arrives in good time</div>
+        <div class="cross">It keeps the team organised</div></div>
+      <div><h3 style="color:var(--green)">Checkable</h3>
+        <div class="tick">Adding a task takes one click and one line of typing</div>
+        <div class="tick">A task due tomorrow shows up in red today</div>
+        <div class="tick">Every shift has exactly one name against it</div></div>
+    </div>
+    <div class="figcap">The left column is not wrong. It is just not finished.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The Task Card</div></div>
+  <div class="content">
+    <h2>Three boxes, one card</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>Box one</b><p>The task</p><small>One sentence. The job the page does, in plain words.</small></div>
+      <div class="s"><b>Box two</b><p>The records</p><small>The things the app has to remember. Nouns, not verbs.</small></div>
+      <div class="s"><b>Box three</b><p>Three actions</p><small>Each one marked checkable or not checkable.</small></div>
+    </div>
+    <div class="figcap">The card lives in the course space. It gets edited all term, never thrown away.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The Task Card</div></div>
+  <div class="content">
+    <div class="eyebrow">Worked example</div>
+    <h2>The appointment book, on one card</h2>
+    <div class="rule"></div>
+    <div class="two">
+      <div class="col soft"><h3>Problem</h3>
+        <p>Shift swaps live in chat messages, so twice a month two people show up for the same shift.</p>
+        <h3 style="margin-top:22px">Records</h3>
+        <p>A shift: date, start, end, one name.<br/>A person: name, phone.</p></div>
+      <div><h3>Three actions</h3>
+        <div class="tick">Show every shift of the week with the name against it</div>
+        <div class="tick">Move one shift from one name to another</div>
+        <div class="cross">Make swapping fair for everyone</div>
+        <p style="font-size:20px;color:var(--muted);margin-top:18px">The third one is honest, and it is not checkable. It stays on the card, crossed, as a reminder of what was wanted.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <div class="task"><b>Thirty minutes</b>
+      <p>Your task, on one card</p>
+      <ol>
+        <li>Open the Task Card in the course space and make your own copy</li>
+        <li>Box one: the problem in one sentence</li>
+        <li>Box two: the records, as plain nouns with the fields they carry</li>
+        <li>Box three: three actions, each marked checkable or not checkable</li>
+      </ol>
+      <div class="meta">Twenty minutes to write. Ten minutes for the swap on the next slide.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <h2>Now break your neighbour&rsquo;s card</h2>
+    <div class="rule r"></div>
+    <ul class="points">
+      <li>Take each of the three actions and ask how it would be checked<span>Out loud, concretely. Name the test.</span></li>
+      <li>Find one record that the actions need and the card forgot</li>
+      <li>Say which action is secretly two actions</li>
+    </ul>
+    <div class="figcap">A card that survives a neighbour is ready. Most cards do not survive the first pass.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>A requirement nobody can test<br/>is a wish with better grammar</p>
+    <div class="after">Everything built in this module starts from the three actions on that card. If they cannot be checked, there is nothing to build and nothing to prove at the end.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>Decisions, on paper</h1>
+    <div class="sub">Before any code, the rule has to be complete.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The rule that forgot a case</div></div>
+  <div class="content">
+    <h2>A rule, read the way a machine reads it</h2>
+    <div class="rule"></div>
+    <div class="prompt">If the shift is free, assign it to whoever asked first.</div>
+    <ul class="points" style="margin-top:34px">
+      <li>Two people ask at the same second</li>
+      <li>The person who asked first is already on another shift</li>
+      <li>Nobody asks at all</li>
+    </ul>
+    <div class="figcap">The rule is not wrong. It simply says nothing about three situations that happen every week.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Naming it</div></div>
+  <div class="content">
+    <h2>Three words, used from now on</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>Condition</b><p>A question with a yes or a no</p><small>Is the shift free?</small></div>
+      <div class="s"><b>Branch</b><p>The road taken after the answer</p><small>Assign it, or refuse it.</small></div>
+      <div class="s"><b>Case</b><p>One full combination of answers</p><small>Free, and two people asked.</small></div>
+    </div>
+    <div class="figcap">Last week these were the diamond and the arrow on the board. Now they have names.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The decision table</div></div>
+  <div class="content">
+    <h2>One row per case, no gaps</h2>
+    <div class="rule"></div>
+    <table class="dt">
+      <tr><th>Shift is free</th><th>Asked by</th><th>Already on a shift</th><th>Decision</th></tr>
+      <tr><td>yes</td><td>one person</td><td>no</td><td class="g">assign it</td></tr>
+      <tr><td>yes</td><td>one person</td><td>yes</td><td class="r">refuse, say why</td></tr>
+      <tr><td>yes</td><td>two people</td><td>no</td><td class="g">earliest message wins</td></tr>
+      <tr><td>yes</td><td>nobody</td><td>&ndash;</td><td class="r">leave it open, flag it</td></tr>
+      <tr class="miss"><td>no</td><td>&ndash;</td><td>&ndash;</td><td>the row this table forgot</td></tr>
+    </table>
+    <div class="figcap">The last row is the one the room has to find. Every table has one.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <div class="task"><b>Thirty minutes</b>
+      <p>Every case, one row</p>
+      <ol>
+        <li>Take one rule from your own Task Card, the one that sounds obvious</li>
+        <li>Write the conditions as columns, one question per column</li>
+        <li>Write one row for every combination, and a decision for each</li>
+        <li>Hand the table to your neighbour and let them hunt the missing row</li>
+      </ol>
+      <div class="meta">The table goes in the course space, attached to the card. Twenty minutes to build, ten to attack.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>Every missing row becomes a bug<br/>roughly three weeks later</p>
+    <div class="after">The cheapest moment to find it is now, on paper, with somebody sitting next to you who wants to prove you wrong.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Break</div></div>
+  <div class="content statement">
+    <p>Ten minutes</p>
+    <div class="after">Laptops open and Colab loaded when the room comes back. The next block is the first code of the course.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>The first lines of Python</h1>
+    <div class="sub">The ice block of last week, running.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One line, one thing</div></div>
+  <div class="content">
+    <h2>The ice block, from last week</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li>A block of ice floats in a bathtub filled to the rim</li>
+      <li>The ice melts, ten grams at a time<span>Each ten grams of ice becomes ten grams of water.</span></li>
+      <li>The room decided the level does not change<span>Today that argument gets written down and executed.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One line, one thing</div></div>
+  <div class="content">
+    <h2>Six lines</h2>
+    <div class="rule g"></div>
+    <pre class="code">ice = 100
+water = 900
+
+<span class="k">while</span> ice &gt; 0:
+    ice = ice - 10
+    water = water + 10
+    <span class="k">print</span>(ice, water, ice + water)</pre>
+    <div class="figcap">Two values, a repeat, a condition. Nothing else, and nothing hidden.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One line, one thing</div></div>
+  <div class="content">
+    <h2>Line by line</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li><code>ice = 100</code> puts a value in a box called ice<span>The equals sign stores. It does not mean the same as.</span></li>
+      <li><code>while ice &gt; 0:</code> asks a question before every repeat<span>Yes carries on. No leaves the loop.</span></li>
+      <li>The indented lines are the step that repeats<span>The indentation is the grammar. Python counts the spaces.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One line, one thing</div></div>
+  <div class="content">
+    <h2>Ten repeats, and a column that never moves</h2>
+    <div class="rule"></div>
+    <pre class="out">90 910 1000
+80 920 1000
+70 930 1000
+60 940 1000
+50 950 1000
+40 960 1000
+30 970 1000
+20 980 1000
+10 990 1000
+0 1000 1000</pre>
+    <div class="figcap">Ice, water, and the total. The third column is the answer the room argued about last week.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One line, one thing</div></div>
+  <div class="content">
+    <h2>The same three words as this morning</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>Condition</b><p><code>ice &gt; 0</code></p><small>The question asked before every repeat.</small></div>
+      <div class="s"><b>Branch</b><p>Repeat, or leave</p><small>The only two roads out of that question.</small></div>
+      <div class="s"><b>Case</b><p>One pass of the loop</p><small>One row of output, one state of the world.</small></div>
+    </div>
+    <div class="figcap">The decision table and the loop are the same idea, written for two different readers.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The environment</div></div>
+  <div class="content">
+    <h2>Colab, in the browser</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li>Open the notebook from the course space, then make a copy in your own Drive<span>Without the copy, nothing you type is saved.</span></li>
+      <li>A cell runs with shift and enter</li>
+      <li>Nothing gets installed<span>The same notebook opens on any machine you sign in from, including your phone.</span></li>
+    </ul>
+    <div class="link">File &rarr; Save a copy in Drive</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <div class="task"><b>Fifteen minutes</b>
+      <p>Type the six lines by hand</p>
+      <ol>
+        <li>Copying and pasting is not allowed today, and the reason is on the next slide</li>
+        <li>Run it. Read the three columns out loud to your neighbour</li>
+        <li>If it refuses to run, read the message before asking for help</li>
+      </ol>
+      <div class="meta">Hands up only after the message has been read once. Most of them say exactly what is wrong.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>Typing it is how the indentation<br/>stops being invisible</p>
+    <div class="after">Pasted code runs and teaches nothing. Typed code fails four times first, and each failure is a rule of the language arriving at the only moment it is memorable.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Make it run, then make it break</div></div>
+  <div class="content">
+    <h2>Three changes, in this order</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>Change one</b><p>Start from 95 grams</p><small>Run it. The last row holds a surprise. Explain it.</small></div>
+      <div class="s"><b>Change two</b><p>Use <code>&gt;=</code> instead of <code>&gt;</code></p><small>One extra pass. Say what that pass did.</small></div>
+      <div class="s"><b>Change three</b><p>Break it on purpose</p><small>Make the program refuse to run, and keep the message.</small></div>
+    </div>
+    <div class="figcap">Each change goes in its own cell, so the previous answer stays on screen.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Make it run, then make it break</div></div>
+  <div class="content">
+    <div class="eyebrow">Change one</div>
+    <h2>Starting from 95</h2>
+    <div class="rule"></div>
+    <pre class="out">45 950 995
+35 960 995
+25 970 995
+15 980 995
+ 5 990 995
+<span style="color:#C93042">-5 1000 995</span></pre>
+    <div class="figcap">The ice goes past zero. The condition is checked before the step, never during it. The total still never moves.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Reading an error</div></div>
+  <div class="content">
+    <h2>The message says the line</h2>
+    <div class="rule r"></div>
+    <pre class="out">Traceback (most recent call last):
+  File "ice.py", line 5, in &lt;module&gt;
+    water = water + "10"
+            ~~~~~~^~~~~~
+<span style="color:#C93042">TypeError: unsupported operand type(s) for +: 'int' and 'str'</span></pre>
+    <div class="figcap">Line five. The little arrow points at the operation. The last line names what was refused.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Reading an error</div></div>
+  <div class="content">
+    <h2>Three things to pull out, every time</h2>
+    <div class="rule"></div>
+    <div class="steps n3">
+      <div class="s"><b>First</b><p>The line number</p><small>Read from the bottom up. The last file line is yours.</small></div>
+      <div class="s"><b>Second</b><p>The kind of error</p><small>TypeError, NameError, SyntaxError. Three different problems.</small></div>
+      <div class="s"><b>Third</b><p>The sentence after the colon</p><small>Written in English, for a human, on purpose.</small></div>
+    </div>
+    <div class="figcap">An error is the machine refusing clearly. Silence would be worse.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Handing in</div></div>
+  <div class="content">
+    <h2>Four things in the course space, before you leave</h2>
+    <div class="rule g"></div>
+    <ul class="points">
+      <li>The Task Card, with the three actions marked</li>
+      <li>The decision table, with the missing row your neighbour found</li>
+      <li>The notebook link, with the three changes in separate cells</li>
+      <li>One line you wrote that produces an error, with the message pasted under it</li>
+    </ul>
+    <div class="figcap">The error is part of the work, not a failure. It gets handed in like everything else.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Learning path</div></div>
+  <div class="content">
+    <div class="eyebrow">Session 2 of 13</div>
+    <h2>Four hours, checked off</h2>
+    <div class="rule g"></div>
+    <div class="path">
+      <div class="col"><h3>Objectives</h3>
+      <ol>
+        <li class="done">State a task as records and three actions that can be checked</li>
+        <li class="done">Build a decision table that covers every case of one rule</li>
+        <li class="done">Run a Python program that repeats a step until a condition holds</li>
+        <li class="done">Read an error message and name the line the computer refused</li>
+      </ol></div>
+      <div class="col act"><h3>Activities</h3>
+      <ol>
+        <li class="done">Tasks from home read out loud, then the Task Card written and swapped</li>
+        <li class="done">A decision table for one rule, with a neighbour hunting the missing row</li>
+        <li class="done">First Python session: the ice block typed by hand, run and changed</li>
+        <li class="done">Handed in: a Problem Card, a table, a notebook that runs, and one error</li>
+      </ol></div>
+    </div>
+    <div class="figcap">Anything on this page that is still not true for you belongs in the muddy point.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Every lesson, from now on</div></div>
+  <div class="content">
+    <h2>The same three questions</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>1</b><p>The most interesting part</p><small>The topic you would want more of.</small></div>
+      <div class="s"><b>2</b><p>The muddy point</p><small>The one thing that stayed unclear. A question is enough.</small></div>
+      <div class="s"><b>3</b><p>The lesson overall</p><small>How easy it was to follow, from 1 to 5.</small></div>
+    </div>
+    <div class="figcap">The form is in the course space, it is anonymous, and the answers are read the same evening. The next session opens from the muddy points.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Before the next session</div></div>
+  <div class="content">
+    <h2>Two small things</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li>Run your notebook once more at home, on any machine<span>If it opens and runs somewhere else, the environment is understood.</span></li>
+      <li>Add a fourth action to your Task Card, and mark it honestly</li>
+      <li>Bring the card. the next session starts from the records on it</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">the next session</div></div>
+  <div class="content statement">
+    <p>Next: values, loops and the first function</p>
+    <div class="after">The records on your card become real values in Python, and the repeated step gets a name so it can be used more than once.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+</div></div>
+<div class="nav"><button onclick="show(cur-1)">&lsaquo;</button><button onclick="show(cur+1)">&rsaquo;</button></div>
+<script>
+// Deck navigation. Arrow keys, space, or the buttons. Scales to any screen.
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+
+// Footer page numbers are filled here, so no slide carries a hand-typed number.
+slides.forEach((s, n) => {
+  const num = s.querySelector('.footer .num');
+  if (num) num.textContent = (n + 1) + ' / ' + slides.length;
+});
+
+function show(i){
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => s.classList.toggle('active', n === cur));
+  location.hash = cur + 1;
+}
+
+function fit(){
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  document.getElementById('deck').style.transform = 'scale(' + s + ')';
+}
+
+addEventListener('resize', fit);
+fit();
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+
+show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+
+</script>
+</body>
+</html>

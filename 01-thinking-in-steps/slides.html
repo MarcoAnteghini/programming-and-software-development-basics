@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Session 1, Thinking in Steps</title>
+<style>
+
+
+:root{
+  --navy:#2B3656;
+  --green:#77B165;
+  --red:#C93042;
+  --text:#4A5468;
+  --muted:#8A94A6;
+  --line:#DCE1E9;
+  --bg:#FFFFFF;
+  --soft:#F4F6FA;
+  --pad:120px;
+  --head:56px;
+  --foot:52px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1E2432;
+  font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:var(--text);
+  -webkit-font-smoothing:antialiased}
+.shell{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.deck{position:absolute;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .2s ease;background:var(--bg)}
+.slide.active{opacity:1;pointer-events:auto}
+
+
+.header{position:absolute;top:0;left:0;right:0;height:var(--head);
+  display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad) 0}
+.header .where{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.header img{height:30px}
+
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:30px;width:auto}
+.logos img.its{height:40px}
+.logos::before{content:'';display:none}
+.logos .sep{width:1px;height:26px;background:var(--line)}
+.footer{position:absolute;left:0;right:0;bottom:0;height:var(--foot);
+  display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);
+  border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.content{position:absolute;left:var(--pad);right:var(--pad);
+  top:calc(var(--head) + 46px);bottom:calc(var(--foot) + 30px);
+  display:flex;flex-direction:column;justify-content:center}
+
+
+h1{font-size:76px;line-height:1.02;letter-spacing:-.03em;font-weight:800;color:var(--navy);margin:0}
+h2{font-size:54px;line-height:1.06;letter-spacing:-.025em;font-weight:800;color:var(--navy);margin:0 0 18px}
+.sub{font-size:26px;line-height:1.35;font-weight:500;color:var(--text);margin:0 0 20px;max-width:1150px}
+.rule{width:72px;height:6px;border-radius:6px;background:var(--navy);margin:0 0 34px}
+.rule.g{background:var(--green)}
+.rule.r{background:var(--red)}
+.eyebrow{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--green);margin:0 0 14px}
+.eyebrow.r{color:var(--red)}
+
+
+.hero{height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero img.mark{height:76px;align-self:flex-start;margin-bottom:46px}
+.hero .marks{display:flex;align-items:center;gap:40px;margin-bottom:46px}
+.hero .marks img{height:70px;width:auto}
+.hero .marks img.its{height:80px}
+.hero .marks .sep{width:1px;height:58px;background:var(--line)}
+.hero h1{max-width:1280px}
+.hero .tag{margin-top:26px;font-size:30px;font-weight:600;color:var(--text)}
+.hero .who{margin-top:52px;font-size:22px;color:var(--muted);line-height:1.6}
+.hero .who b{color:var(--navy);font-weight:700;font-size:24px}
+
+
+.statement{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.statement p{font-size:62px;line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--navy);margin:0;max-width:1300px}
+.statement .after{margin-top:34px;font-size:28px;font-weight:500;color:var(--text);max-width:1100px}
+
+
+.ask{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ask p{font-size:58px;line-height:1.14;font-weight:800;color:var(--navy);margin:0;max-width:1250px}
+.ask .note{margin-top:38px;font-size:24px;color:var(--muted)}
+
+
+ul.points{list-style:none;padding:0;margin:0}
+ul.points li{font-size:32px;line-height:1.35;color:var(--navy);font-weight:600;
+  padding:0 0 0 44px;margin:0 0 28px;position:relative}
+ul.points li::before{content:'';position:absolute;left:0;top:14px;width:20px;height:6px;
+  border-radius:6px;background:var(--green)}
+ul.points li span{display:block;font-size:22px;font-weight:400;color:var(--text);margin-top:8px}
+
+
+.steps{display:grid;gap:26px;margin-top:10px}
+.steps.n3{grid-template-columns:repeat(3,1fr)}
+.steps.n4{grid-template-columns:repeat(4,1fr)}
+.steps .s{border-top:5px solid var(--navy);padding:18px 0 0}
+.steps .s:nth-child(even){border-top-color:var(--green)}
+.steps .s b{display:block;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.steps .s p{margin:0;font-size:25px;line-height:1.3;color:var(--navy);font-weight:600}
+.steps .s small{display:block;margin-top:10px;font-size:19px;line-height:1.35;color:var(--text);font-weight:400}
+
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;height:100%;align-content:start}
+.two h3{font-size:24px;margin:0 0 16px;color:var(--navy);font-weight:800;letter-spacing:.02em}
+.two p,.two li{font-size:23px;line-height:1.45;margin:0 0 12px}
+.two ul{padding-left:22px;margin:0}
+.col.soft{background:var(--soft);border-radius:12px;padding:30px 34px}
+
+
+pre.code{background:var(--navy);color:#E6EBF5;border-radius:12px;padding:28px 32px;margin:0;
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:22px;line-height:1.6;overflow:hidden}
+pre.code .c{color:#9AA8C4}
+pre.code .k{color:var(--green)}
+pre.code .hl{color:#FFD479}
+
+
+.task{background:var(--soft);border-left:8px solid var(--green);border-radius:12px;padding:34px 40px}
+.task b{display:block;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.task p{margin:0 0 14px;font-size:30px;line-height:1.3;color:var(--navy);font-weight:700}
+.task ol{margin:16px 0 0;padding-left:26px}
+.task li{font-size:22px;line-height:1.5;margin-bottom:8px}
+.task .meta{margin-top:22px;font-size:19px;color:var(--muted)}
+
+
+.prompt{background:#FFF;border:2px dashed var(--navy);border-radius:12px;padding:30px 36px;
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:26px;line-height:1.5;color:var(--navy)}
+
+
+.check{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.check .box{border-top:6px solid var(--navy);padding:22px 0 0}
+.check .box.b2{border-top-color:var(--red)}
+.check .box b{display:block;font-size:30px;color:var(--navy);margin-bottom:12px;font-weight:800}
+.check .box p{font-size:22px;line-height:1.45;margin:0 0 10px}
+
+
+.path{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:4px}
+.path .col h3{font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--navy);color:var(--navy)}
+.path .col.act h3{border-bottom-color:var(--green);color:var(--green)}
+.path ol{list-style:none;counter-reset:p;padding:0;margin:0}
+.path li{font-size:23px;line-height:1.35;color:var(--navy);font-weight:600;
+  padding:0 0 0 38px;margin:0 0 18px;position:relative;counter-increment:p}
+.path li::before{content:counter(p);position:absolute;left:0;top:1px;width:26px;height:26px;
+  border-radius:50%;background:var(--soft);color:var(--muted);font-size:15px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.path .col.act li::before{background:#E9F3E5;color:var(--green)}
+.path li.done{color:var(--muted);font-weight:500}
+.path li.done::before{content:'\2713';background:var(--green);color:#fff;font-size:15px}
+
+
+.slide.dark{background:var(--navy)}
+.slide.dark h1,.slide.dark h2,.slide.dark .statement p,.slide.dark .ask p{color:#FFF}
+.slide.dark .sub,.slide.dark .footer,.slide.dark .header .where{color:#AEB7C9}
+.slide.dark .footer{border-top-color:rgba(255,255,255,.18)}
+.slide.dark .logos .sep,.slide.dark .marks .sep{background:rgba(255,255,255,.3)}
+.slide.dark .rule{background:var(--green)}
+
+
+.nav{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;
+  font-size:14px;color:#AEB7C9;font-family:Arial,sans-serif}
+.nav button{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{background:#fff;width:1600px;height:auto;overflow:visible}
+  .nav{display:none}
+  .shell{position:static;display:block;inset:auto}
+  .deck{position:static;transform:none!important;width:1600px;height:auto}
+  .slide{opacity:1!important;position:relative;inset:auto;width:1600px;height:900px;
+    page-break-after:always;break-after:page;pointer-events:auto;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck>section.slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+</style>
+<style>
+  /* only for this deck: the figures */
+  .fig{display:flex;justify-content:center;align-items:center;margin:10px 0 0}
+  .fig svg{width:100%;height:auto;max-height:430px}
+  .figcap{margin-top:30px;font-size:21px;color:var(--muted);text-align:center}
+  .vote{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:18px}
+  .vote .v{border:3px solid var(--line);border-radius:14px;padding:30px 26px;text-align:center}
+  .vote .v b{display:block;font-size:40px;color:var(--navy);font-weight:800;margin-bottom:10px}
+  .vote .v span{font-size:21px;color:var(--text)}
+
+  /* from the games block, added the first session */
+  /* only for this deck */
+  .score{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:4px}
+  .score .s{border:3px solid var(--line);border-radius:16px;padding:34px 30px;text-align:center}
+  .score .s.win{border-color:var(--green)}
+  .score .s b{display:block;font-size:19px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:16px}
+  .score .s .n{font-size:108px;line-height:1;font-weight:800;color:var(--navy);letter-spacing:-.04em}
+  .score .s.win .n{color:var(--green)}
+  .score .s span{display:block;margin-top:14px;font-size:21px;color:var(--text)}
+  .big{font-size:150px;line-height:1;font-weight:800;color:var(--navy);letter-spacing:-.04em;text-align:center}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:14px}
+  .pair .p{background:var(--soft);border-radius:14px;padding:28px 32px;text-align:center}
+  .pair .p b{display:block;font-size:34px;color:var(--navy);font-weight:800;margin-bottom:10px}
+  .pair .p span{font-size:21px;color:var(--text)}
+  .cue{margin-top:30px;font-size:19px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+  .header{justify-content:flex-start}
+</style>
+
+</head>
+<body>
+<div class="shell"><div class="deck" id="deck">
+
+<section class="slide">
+  <div class="content hero">
+    
+    <h1>Programming and<br/>Software Development Basics</h1>
+    <div class="tag">Preparatory session. Today we think. No code yet.</div>
+    
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span>the first session</span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Learning path</div></div>
+  <div class="content">
+    <div class="eyebrow">Session 1 of 13</div>
+    <h2>Today in two lists</h2>
+    <div class="rule"></div>
+    <div class="path">
+      <div class="col"><h3>Objectives</h3>
+      <ol>
+        <li>Describe an everyday process as steps another person can follow</li>
+        <li>Recognise a repetition and a decision inside that process</li>
+        <li>Locate the point where an instruction stops being clear</li>
+        <li>Compare two methods for one problem by counting the moves</li>
+        <li>State what an AI assistant is good for, and where it stops</li>
+      </ol></div>
+      <div class="col act"><h3>Activities</h3>
+      <ol>
+        <li>The ice problem: vote, argue with a neighbour, build the rule together</li>
+        <li>Introductions round and the tools card, one sheet each</li>
+        <li>A daily routine written as numbered steps, swapped, then run by someone else</li>
+        <li>Two games: guessing with a method, sorting ten people by comparisons</li>
+        <li>The project preview, and one real problem chosen to bring back</li>
+      </ol></div>
+    </div>
+    <div class="figcap">The same two lists open and close every lesson of this module.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">A problem</div></div>
+  <div class="content">
+    <h2>A block of ice in a bathtub</h2>
+    <div class="rule"></div>
+    <div class="fig">
+      <svg viewBox="0 0 1180 400" role="img" aria-label="A bathtub filled to the rim, with a block of ice floating in it">
+        <defs>
+          <clipPath id="tubclip">
+            <path d="M 250 70 L 300 330 Q 302 352 326 352 L 854 352 Q 878 352 880 330 L 930 70 Z"/>
+          </clipPath>
+        </defs>
+        
+        <g clip-path="url(#tubclip)">
+          <rect x="240" y="70" width="700" height="300" fill="#BBD2EE"/>
+          <path d="M 250 70 q 40 10 80 0 q 40 -10 80 0 q 40 10 80 0 q 40 -10 80 0 q 40 10 80 0 q 40 -10 80 0 q 40 10 80 0 q 40 -10 80 0 l 0 20 l -720 0 Z" fill="#A8C6E8"/>
+        </g>
+        
+        <g>
+          <polygon points="496,38 672,38 700,150 646,222 520,222 470,146"
+                   fill="#F2F7FD" stroke="#2B3656" stroke-width="5" stroke-linejoin="round"/>
+          <text x="585" y="135" text-anchor="middle" font-family="Inter,Arial" font-size="30" font-weight="700" fill="#2B3656">ICE</text>
+        </g>
+        
+        <path d="M 250 70 L 300 330 Q 302 352 326 352 L 854 352 Q 878 352 880 330 L 930 70"
+              fill="none" stroke="#2B3656" stroke-width="9" stroke-linejoin="round"/>
+        <line x1="222" y1="70" x2="958" y2="70" stroke="#2B3656" stroke-width="9" stroke-linecap="round"/>
+        
+        <text x="1000" y="64" font-family="Inter,Arial" font-size="22" font-weight="700" fill="#8A94A6">rim</text>
+        <text x="1000" y="92" font-family="Inter,Arial" font-size="22" fill="#8A94A6">water up to here</text>
+      </svg>
+    </div>
+    <div class="figcap">The tub is full to the rim. The ice floats. Nothing is pushing it down.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">A problem</div></div>
+  <div class="content ask">
+    <p>The ice melts. Does the water go over the rim, drop below it, or stay exactly where it is?</p>
+    <div class="note">Decide alone. No talking, no phones. Thirty seconds.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">A problem</div></div>
+  <div class="content">
+    <h2>Hands up, all together</h2>
+    <div class="rule"></div>
+    <div class="vote">
+      <div class="v"><b>Up</b><span>It spills over the rim</span></div>
+      <div class="v"><b>Down</b><span>The level drops</span></div>
+      <div class="v"><b>Same</b><span>Nothing moves</span></div>
+    </div>
+    <div class="figcap">The three numbers go on the board. A wrong guess is worth more here than a right one. We come back to them in ten minutes.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">A problem</div></div>
+  <div class="content ask">
+    <p>Now convince the person next to you.</p>
+    <div class="note">Three minutes. You have to say why, not just which one you picked.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The answer</div></div>
+  <div class="content statement">
+    <p>The level stays exactly the same.</p>
+    <div class="after">Floating ice pushes away its own weight in water. When it melts it makes exactly that much water, so it fills the hole it was sitting in.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The answer</div></div>
+  <div class="content">
+    <h2>The path to that answer</h2>
+    <div class="rule"></div>
+    <div class="steps n4">
+      <div class="s"><b>Step 1</b><p>It floats</p><small>So it is not pressing on the bottom.</small></div>
+      <div class="s"><b>Step 2</b><p>It pushes water away</p><small>Exactly as much as the ice weighs.</small></div>
+      <div class="s"><b>Step 3</b><p>It sits in a hole</p><small>The hole has the size of the water it pushed away.</small></div>
+      <div class="s"><b>Step 4</b><p>It becomes that water</p><small>The hole is filled. The level does not move.</small></div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The real point</div></div>
+  <div class="content statement">
+    <p>Guessing right is worth little. Saying how you got there is worth everything.</p>
+    <div class="after">A machine will never accept your answer. It will only run your steps.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab, on paper</div></div>
+  <div class="content">
+    <h2>Explain the path, not the answer</h2>
+    <div class="rule g"></div>
+    <div class="task">
+      <b>Your turn</b>
+      <p>Pair up with somebody who voted differently from you.</p>
+      <ol>
+        <li>Whoever said "same" explains the four steps out loud, in their own words.</li>
+        <li>The other person has one job: find the step that was skipped.</li>
+        <li>Swap, and do it again with a different pair.</li>
+      </ol>
+      <div class="meta">8 minutes &middot; in pairs &middot; nothing to hand in, this one is listened to, not collected</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The shape underneath</div></div>
+  <div class="content">
+    <h2>Ice does not melt all at once</h2>
+    <div class="rule"></div>
+    <div class="fig">
+      <svg viewBox="0 0 1180 300" role="img" aria-label="Three bathtubs side by side: the ice gets smaller each time and the water level never moves">
+        <defs>
+          <clipPath id="pan">
+            <path d="M 40 70 L 58 212 Q 60 230 78 230 L 282 230 Q 300 230 302 212 L 320 70 Z"/>
+          </clipPath>
+        </defs>
+        <g font-family="Inter,Arial">
+          
+          <g transform="translate(20,0)">
+            <rect x="40" y="70" width="280" height="160" fill="#BBD2EE" clip-path="url(#pan)"/>
+            <polygon points="140,38 236,38 252,112 212,168 150,168 124,110" fill="#F2F7FD" stroke="#2B3656" stroke-width="4"/>
+            <path d="M 40 70 L 58 212 Q 60 230 78 230 L 282 230 Q 300 230 302 212 L 320 70" fill="none" stroke="#2B3656" stroke-width="7"/>
+            <line x1="22" y1="70" x2="338" y2="70" stroke="#2B3656" stroke-width="7" stroke-linecap="round"/>
+            <text x="180" y="276" text-anchor="middle" font-size="22" fill="#8A94A6">start</text>
+          </g>
+          
+          <g transform="translate(410,0)">
+            <rect x="40" y="70" width="280" height="160" fill="#BBD2EE" clip-path="url(#pan)"/>
+            <polygon points="152,58 222,58 234,112 204,156 158,156 140,110" fill="#F2F7FD" stroke="#2B3656" stroke-width="4"/>
+            <path d="M 40 70 L 58 212 Q 60 230 78 230 L 282 230 Q 300 230 302 212 L 320 70" fill="none" stroke="#2B3656" stroke-width="7"/>
+            <line x1="22" y1="70" x2="338" y2="70" stroke="#2B3656" stroke-width="7" stroke-linecap="round"/>
+            <text x="180" y="276" text-anchor="middle" font-size="22" fill="#8A94A6">a few minutes later</text>
+          </g>
+          
+          <g transform="translate(800,0)">
+            <rect x="40" y="70" width="280" height="160" fill="#BBD2EE" clip-path="url(#pan)"/>
+            <polygon points="166,76 206,76 214,108 198,134 168,134 158,106" fill="#F2F7FD" stroke="#2B3656" stroke-width="4"/>
+            <path d="M 40 70 L 58 212 Q 60 230 78 230 L 282 230 Q 300 230 302 212 L 320 70" fill="none" stroke="#2B3656" stroke-width="7"/>
+            <line x1="22" y1="70" x2="338" y2="70" stroke="#2B3656" stroke-width="7" stroke-linecap="round"/>
+            <text x="180" y="276" text-anchor="middle" font-size="22" fill="#8A94A6">later again</text>
+          </g>
+          
+          <line x1="20" y1="62" x2="1160" y2="62" stroke="#77B165" stroke-width="4" stroke-dasharray="14 10"/>
+          <text x="1160" y="46" text-anchor="end" font-size="20" font-weight="700" fill="#77B165">the level never moves</text>
+        </g>
+      </svg>
+    </div>
+    <div class="figcap">A small piece turns into water. You can stop and measure. Then it happens again.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The shape underneath</div></div>
+  <div class="content">
+    <h2>A small step, repeated, with a check in between</h2>
+    <div class="rule g"></div>
+    <div class="steps n4">
+      <div class="s"><b>1</b><p>Do one small step</p><small>A little ice becomes water.</small></div>
+      <div class="s"><b>2</b><p>Look at the result</p><small>Measure the level.</small></div>
+      <div class="s"><b>3</b><p>Decide</p><small>Is there still ice left?</small></div>
+      <div class="s"><b>4</b><p>Go back to 1</p><small>Until there is nothing left to do.</small></div>
+    </div>
+    <div class="figcap">In programming this shape has a name. It is called a loop, and it is in almost every program you will ever read.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The shape underneath</div></div>
+  <div class="content">
+    <h2>The same shape, twice</h2>
+    <div class="rule"></div>
+    <div class="two">
+      <div class="col">
+        <h3>The melting ice</h3>
+        <ul>
+          <li>A small piece becomes water</li>
+          <li>You measure the level</li>
+          <li>Ice left? Go again</li>
+          <li>No ice left? Stop</li>
+        </ul>
+      </div>
+      <div class="col soft">
+        <h3>Adding up a shopping list</h3>
+        <ul>
+          <li>Take the next price</li>
+          <li>Add it to the total</li>
+          <li>More prices? Go again</li>
+          <li>No more prices? Stop</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The shape underneath</div></div>
+  <div class="content statement">
+    <p>You already knew how to think this way. You just did it with a bathtub.</p>
+    <div class="after">The rest of the module is learning to write it down so a machine, or another person, can follow it.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Where the rest of the day goes</div></div>
+  <div class="content">
+    <h2>Three more moves, in this order</h2>
+    <div class="rule g"></div>
+    <ul class="points">
+      <li>The same reasoning, on something you do every day</li>
+      <li>The tools you already use, and the ones you have heard of</li>
+      <li>The small thing you will have built by the end of the module</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Who is in this room</div></div>
+  <div class="content">
+    <h2>One sentence each, around the room</h2>
+    <div class="rule g"></div>
+    <ul class="points">
+      <li>Your name, and the school you came from</li>
+      <li>One thing you have already built, fixed or set up<span>A PC, a phone, a bike, a spreadsheet, a game server, a website. "Nothing yet" is an honest answer and a common one.</span></li>
+      <li>One thing you would like to be able to do by the end of the module</li>
+    </ul>
+    <div class="figcap">15 minutes for all of us. Everything said here gets written down, and the course is built on it.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content statement">
+    <p>Something you already do</p>
+    <div class="after">Same thinking, on your own ground this time. You write the path down before anybody says it out loud.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">An example</div></div>
+  <div class="content">
+    <h2>An example, before you write yours</h2>
+    <div class="rule"></div>
+    <div class="two">
+      <div class="col">
+        <h3>One line, one action, one check</h3>
+        <ul>
+          <li>1. Fill the bottom with water, up to just under the valve. <b>Check:</b> the valve stays dry.</li>
+          <li>2. Fill the filter with ground coffee, level with the rim, not pressed. <b>Check:</b> the surface is flat.</li>
+          <li>3. Screw the top on until it stops turning by hand. <b>Check:</b> it does not move.</li>
+          <li>4. Medium flame, take it off when the gurgling stops. <b>Check:</b> the top chamber is full.</li>
+        </ul>
+      </div>
+      <div class="col soft">
+        <h3>The same thing, with holes in it</h3>
+        <ul>
+          <li>"Put in some water." How much, and where?</li>
+          <li>"Add the coffee." Pressed down or loose?</li>
+          <li>"Heat it." On what, and for how long?</li>
+          <li>"Take it off when it is ready." Ready how, and who says so?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab, on paper</div></div>
+  <div class="content">
+    <h2>Write down something you already do</h2>
+    <div class="rule g"></div>
+    <div class="task">
+      <b>Your turn</b>
+      <p>Pick something you do often, outside this room. Getting here this morning. Making a coffee. Topping up your phone. Booking a visit at the doctor.</p>
+      <ol>
+        <li>Write it as a numbered list. One action per line, in the order you really do it.</li>
+        <li>After each line, write how you know that step worked.</li>
+        <li>Code word on top, no name.</li>
+      </ol>
+      <div class="meta">15 minutes &middot; on your own &middot; hand in: one sheet with your numbered steps</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab, on paper</div></div>
+  <div class="content">
+    <h2>Run their steps, do not fix them</h2>
+    <div class="rule r"></div>
+    <div class="task">
+      <b>Your turn</b>
+      <p>Swap sheets with the person next to you. Follow their steps exactly as written.</p>
+      <ol>
+        <li>Do only what the line says. Do not add the obvious missing bit.</li>
+        <li>Mark the first line where you had to guess.</li>
+        <li>Give the sheet back with that one mark on it.</li>
+      </ol>
+      <div class="meta">10 minutes &middot; in pairs &middot; hand back: their sheet, with one mark</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The lesson</div></div>
+  <div class="content statement">
+    <p>A step that two people read differently is not a step. It is a guess.</p>
+    <div class="after">Most bugs you will meet are not clever. They are a line somebody read differently from you. Two sheets read out loud, and we find the guessed line together.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Break</div></div>
+  <div class="content statement">
+    <p>Ten minutes</p>
+    <div class="after">Then: the tools you already use, and a lot of questions about them.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your tools</div></div>
+  <div class="content ask">
+    <p>Hands up: who has used an AI assistant for school, for work, or for anything else?</p>
+    <div class="note">Then say which one, and the last thing it was asked to do.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your tools</div></div>
+  <div class="content">
+    <h2>On the card in front of you</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li>The AI tools you have used, and for what<span>Write "none" if that is the honest answer. Half the room will.</span></li>
+      <li>The device you will bring to class, and whether you can install things on it</li>
+      <li>The accounts you already have: Google, GitHub, anything else</li>
+      <li>One thing you would like to be able to build</li>
+    </ul>
+    <div class="figcap">10 minutes. No name on the card. Pick a code word and write it on top, you will use the same one at the end of the module.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your tools</div></div>
+  <div class="content ask">
+    <p>Vibe coding: write your own definition, before the official one appears.</p>
+    <div class="note">One sentence on the back of the card. Nobody here is wrong. This is a measurement, not a test.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your tools</div></div>
+  <div class="content statement">
+    <p>You describe what you want, the assistant writes the code, and you decide whether the result is right.</p>
+    <div class="after">The deciding is the part you learn here. The typing is the part the machine does.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your tools</div></div>
+  <div class="content">
+    <h2>The deal, honestly</h2>
+    <div class="rule"></div>
+    <div class="two">
+      <div class="col">
+        <h3>The assistant is very fast</h3>
+        <ul>
+          <li>It writes in seconds what takes you an hour</li>
+          <li>It knows languages you have never seen</li>
+          <li>It never gets tired of your questions</li>
+        </ul>
+      </div>
+      <div class="col soft">
+        <h3>The assistant sounds sure when it is wrong</h3>
+        <ul>
+          <li>It does not tell you which parts it invented</li>
+          <li>It agrees with you even when you are wrong</li>
+          <li>Only a check tells you which case you are in</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Working with AI</div></div>
+  <div class="content">
+    <h2>Ask for the steps, not the code</h2>
+    <div class="rule r"></div>
+    <div class="prompt">How would you do this as an expert?<br/>Steps first, no code yet.</div>
+    <div class="sub" style="margin-top:28px">You already know how to judge a list of steps. You did it twice this morning, with the ice and with the thing you do every day.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Working with AI</div></div>
+  <div class="content">
+    <h2>The order that keeps you in charge</h2>
+    <div class="rule"></div>
+    <div class="steps n4">
+      <div class="s"><b>Step 1</b><p>Ask for the plan</p><small>No code yet.</small></div>
+      <div class="s"><b>Step 2</b><p>Judge the plan</p><small>Can two people read it the same way?</small></div>
+      <div class="s"><b>Step 3</b><p>Fix the plan</p><small>You change it, not the model.</small></div>
+      <div class="s"><b>Step 4</b><p>Then ask for code</p><small>Now there is something to compare it against.</small></div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content statement">
+    <p>The thing you will build</p>
+    <div class="after">One small web page that solves a problem you actually have. You pick the problem today.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your project</div></div>
+  <div class="content statement">
+    <p>By the end of the module each of you has a page that works, and can say why it is right.</p>
+    <div class="after">It opens in a browser. Nothing to install, no server, no account. You can send it to anybody.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your project</div></div>
+  <div class="content">
+    <h2>Examples, if nothing comes to mind</h2>
+    <div class="rule g"></div>
+    <ul class="points">
+      <li>A task manager for your own study work<span>Due dates, and the one thing to do next.</span></li>
+      <li>An appointment book for a small shop<span>A hairdresser, a garage, a tattoo studio.</span></li>
+      <li>A tracker for the material of this course<span>Which topics you have reviewed, which ones you keep skipping.</span></li>
+      <li>Anything you currently keep in a notebook or in your head</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your project</div></div>
+  <div class="content">
+    <h2>The road from that problem to a page that runs</h2>
+    <div class="rule"></div>
+    <div class="steps n4">
+      <div class="s"><b>Stage one</b><p>Steps on paper</p><small>Then the same steps in Python.</small></div>
+      <div class="s"><b>Stage two</b><p>The logic, tested</p><small>Python that says yes or no, not just prints.</small></div>
+      <div class="s"><b>Stage three</b><p>The page</p><small>The assistant writes it. You check it against your Python.</small></div>
+      <div class="s"><b>Stage four</b><p>It runs</p><small>Published, with a test that proves it is right.</small></div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your project</div></div>
+  <div class="content statement">
+    <p>Every lab from now on adds one piece to your page.</p>
+    <div class="after">No exercise exists on its own. If you ever wonder why we are doing something, the answer is the problem you picked.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>Two games</h1>
+    <div class="sub">No machines. No writing. Stand up when asked.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game one</div></div>
+  <div class="content">
+    <h2>Guess the number</h2>
+    <div class="rule g"></div>
+    <ul class="points">
+      <li>A number between 1 and 100, already written down<span>It does not change during the game. No tricks.</span></li>
+      <li>You guess, the only answers are higher or lower</li>
+      <li>Every guess goes on the board<span>The count is the score, and the score is the whole point.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game one</div></div>
+  <div class="content">
+    <div class="eyebrow">Round one</div>
+    <h2>Shout out numbers</h2>
+    <div class="rule"></div>
+    <div class="sub">Anyone, any order, as fast as you like.</div>
+    <div class="cue">Guesses are tallied on the board. The count stays up there for round two.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game one</div></div>
+  <div class="content">
+    <div class="eyebrow">Round two</div>
+    <h2>New number, one rule added</h2>
+    <div class="rule g"></div>
+    <div class="sub">Agree on the guess before anyone says it. One guess at a time, out loud, from the whole room.</div>
+    <div class="cue">Same board, second column. Nothing else changes.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game one</div></div>
+  <div class="content">
+    <h2>The two counts</h2>
+    <div class="rule"></div>
+    <div class="score">
+      <div class="s">
+        <b>Round one</b>
+        <div class="n">&nbsp;</div>
+        <span>Guesses, shouting</span>
+      </div>
+      <div class="s win">
+        <b>Round two</b>
+        <div class="n">&nbsp;</div>
+        <span>Guesses, agreeing first</span>
+      </div>
+    </div>
+    <div class="cue">Numbers go in on the whiteboard, not on the slide.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>Same heads. Same problem. Same time.<br/>The method changed.</p>
+    <div class="after">That gap between the two numbers is the job. Not typing faster, not knowing more words. Choosing the next move better.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>Game two</h1>
+    <div class="sub">Ten volunteers to the front. Everyone else is the program.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game two</div></div>
+  <div class="content">
+    <h2>Ten people, ten numbers</h2>
+    <div class="rule g"></div>
+    <ul class="points">
+      <li>Ten volunteers stand in a line, facing the room<span>Each one holds a number, written big, where everyone can read it.</span></li>
+      <li>The line has to end up sorted, smallest on the left</li>
+      <li>The ten do not think<span>They only do what they are told, exactly, even when it looks stupid.</span></li>
+      <li>The rest of the room gives the orders</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game two</div></div>
+  <div class="content">
+    <h2>The only order allowed</h2>
+    <div class="rule r"></div>
+    <div class="prompt">Compare position 3 and position 4.<br/>If the left one is bigger, swap them.</div>
+    <div class="cue">One order at a time. Anything else is refused, including "just get in order" and anything pointing at a person by name.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game two</div></div>
+  <div class="content">
+    <div class="eyebrow">Round one</div>
+    <h2>Orders given</h2>
+    <div class="rule"></div>
+    <div class="big">&nbsp;</div>
+    <div class="figcap">Every order counts, including the ones that changed nothing.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game two</div></div>
+  <div class="content">
+    <div class="eyebrow">Round two</div>
+    <h2>Same line, shuffled, fewer orders</h2>
+    <div class="rule g"></div>
+    <div class="sub">Beat the first number. Thirty seconds to agree on a plan before the first order.</div>
+    <div class="cue">Second count goes next to the first.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>A sorting method is a list of comparisons</p>
+    <div class="after">Counting them is how two methods get compared, long before either one is written down. That count has a name in this course, and it comes back later in the module.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game three</div></div>
+  <div class="content">
+    <h2>Back to back</h2>
+    <div class="rule g"></div>
+    <div class="pair">
+      <div class="p"><b>The one who draws</b><span>Thirty seconds, a simple figure, kept hidden</span></div>
+      <div class="p"><b>The one who listens</b><span>Draws what is described, no questions allowed</span></div>
+    </div>
+    <div class="figcap">Chairs back to back. Two minutes of describing, then the two sheets go side by side.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Game three</div></div>
+  <div class="content">
+    <div class="eyebrow">Hold them up</div>
+    <h2>Find the sentence that broke it</h2>
+    <div class="rule r"></div>
+    <div class="sub">One sentence did the damage. Not the drawing, not the listener. Find it and say it out loud.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>A machine listens like that, every time</p>
+    <div class="after">Nothing filled in, nothing guessed, no question asked back. The gap between the two sheets is the gap between what was meant and what was said.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Learning path</div></div>
+  <div class="content">
+    <div class="eyebrow">Session 1 of 13</div>
+    <h2>Four hours, checked off</h2>
+    <div class="rule g"></div>
+    <div class="path">
+      <div class="col"><h3>Objectives</h3>
+      <ol>
+        <li class="done">Describe an everyday process as steps another person can follow</li>
+        <li class="done">Recognise a repetition and a decision inside that process</li>
+        <li class="done">Locate the point where an instruction stops being clear</li>
+        <li class="done">Compare two methods for one problem by counting the moves</li>
+        <li class="done">State what an AI assistant is good for, and where it stops</li>
+      </ol></div>
+      <div class="col act"><h3>Activities</h3>
+      <ol>
+        <li class="done">The ice problem: vote, argue with a neighbour, build the rule together</li>
+        <li class="done">Introductions round and the tools card, one sheet each</li>
+        <li class="done">A daily routine written as numbered steps, swapped, then run by someone else</li>
+        <li class="done">Two games: guessing with a method, sorting ten people by comparisons</li>
+        <li class="done">The project preview, and one real problem chosen to bring back</li>
+      </ol></div>
+    </div>
+    <div class="figcap">Anything on this page that still feels unclear belongs in the muddy point, next slide.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">From the next lesson on</div></div>
+  <div class="content">
+    <h2>Every lesson ends with the same three questions</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>1</b><p>The most interesting part</p><small>The topic of the day you would want more of.</small></div>
+      <div class="s"><b>2</b><p>The muddy point</p><small>The one thing that stayed unclear. A single line is enough.</small></div>
+      <div class="s"><b>3</b><p>The lecture overall</p><small>How easy it was to follow, from 1 to 5.</small></div>
+    </div>
+    <div class="figcap">The last part of every lesson is kept for this, on paper, anonymous, with enough time to write properly. The answers are read the same evening and the next lesson opens from them, so the muddy point is the most useful line on the sheet.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Before the next session</div></div>
+  <div class="content">
+    <h2>One problem, in your head, by the next session</h2>
+    <div class="rule g"></div>
+    <ul class="points">
+      <li>A problem you actually have, small and real<span>Look at the examples again if nothing comes. Anything you keep in a notebook, in a chat with yourself, or in your head counts.</span></li>
+      <li>The device you wrote on your card, charged</li>
+      <li>One question about this morning that you did not ask out loud</li>
+    </ul>
+    <div class="figcap">the next session opens with your problems. The first thing we do is write yours down properly, on a card you keep until the end of the module.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">the next session</div></div>
+  <div class="content statement">
+    <p>Next: steps a machine cannot misread</p>
+    <div class="after">We start from the problems you bring. Same kind of thinking, written tighter, and by the end of the day your first lines of Python.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+</div></div>
+<div class="nav"><button onclick="show(cur-1)">&lsaquo;</button><button onclick="show(cur+1)">&rsaquo;</button></div>
+<script>
+// Deck navigation. Arrow keys, space, or the buttons. Scales to any screen.
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+
+// Footer page numbers are filled here, so no slide carries a hand-typed number.
+slides.forEach((s, n) => {
+  const num = s.querySelector('.footer .num');
+  if (num) num.textContent = (n + 1) + ' / ' + slides.length;
+});
+
+function show(i){
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => s.classList.toggle('active', n === cur));
+  location.hash = cur + 1;
+}
+
+function fit(){
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  document.getElementById('deck').style.transform = 'scale(' + s + ')';
+}
+
+addEventListener('resize', fit);
+fit();
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+
+show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+
+</script>
+</body>
+</html>
