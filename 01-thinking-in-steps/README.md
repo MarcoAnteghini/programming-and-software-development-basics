@@ -16,7 +16,7 @@ Four hours. Nothing runs on a machine. The whole session is on paper and out lou
 - Introductions round and the tools card, one sheet each
 - A daily routine written as numbered steps, swapped, then run by someone else
 - Two games: guessing with a method, sorting ten people by comparisons
-- The project preview, and one task chosen to bring back
+- The project preview, one page doing one task, and a task chosen to bring back
 
 ## The ice problem
 
@@ -36,7 +36,14 @@ first. The two counts are the lesson: same heads, same problem, different method
 counted, including the ones that changed nothing.
 
 Neither game needs a machine, a handout or any preparation beyond ten sheets of
-paper with numbers on them.
+paper with numbers on them. Both are summarised in one slide each.
+
+## The thread that starts here
+
+A **problem** is the situation a learner is in: messy, large, partly somebody
+else's fault. A **task** is the single job they do by hand because of it, over
+and over, the same way. The page built over the module takes over the task, not
+the problem, and that is what makes it finishable.
 
 ## Files
 

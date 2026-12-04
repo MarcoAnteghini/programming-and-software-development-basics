@@ -99,6 +99,7 @@ ul.points li span{display:block;font-size:22px;font-weight:400;color:var(--text)
 
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;height:100%;align-content:start}
+.two.fit{height:auto;align-content:center}
 .two h3{font-size:24px;margin:0 0 16px;color:var(--navy);font-weight:800;letter-spacing:.02em}
 .two p,.two li{font-size:23px;line-height:1.45;margin:0 0 12px}
 .two ul{padding-left:22px;margin:0}
@@ -699,7 +700,7 @@ pre.code .hl{color:#FFD479}
 <section class="slide">
   <div class="header"><div class="where">Your project</div></div>
   <div class="content statement">
-    <p>By the end of the module each of you has a page that works, and can say why it is right.</p>
+    <p>By the end of the module each of you has a page that does one task, and can say why it is right.</p>
     <div class="after">It opens in a browser. Nothing to install, no server, no account. You can send it to anybody.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
@@ -708,7 +709,25 @@ pre.code .hl{color:#FFD479}
 <section class="slide">
   <div class="header"><div class="where">Your project</div></div>
   <div class="content">
-    <h2>Examples, if nothing comes to mind</h2>
+    <h2>One page, one task</h2>
+    <div class="rule g"></div>
+    <div class="two fit">
+      <div class="col soft"><h3>The problem</h3>
+        <p>The situation you are in. Messy, large, partly other people&rsquo;s fault.</p>
+        <p style="color:var(--muted);font-size:21px">Bookings at the shop are a mess.</p></div>
+      <div class="col soft"><h3>The task</h3>
+        <p>The single job you do by hand because of it, over and over, the same way.</p>
+        <p style="color:var(--muted);font-size:21px">Write down who is booked, and show tomorrow&rsquo;s list.</p></div>
+    </div>
+    <div class="figcap">The page takes over the task, not the problem. That is what makes it buildable by the end of the module.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Your project</div></div>
+  <div class="content">
+    <h2>Tasks a page can take over</h2>
     <div class="rule g"></div>
     <ul class="points">
       <li>A task manager for your own study work<span>Due dates, and the one thing to do next.</span></li>
@@ -723,7 +742,7 @@ pre.code .hl{color:#FFD479}
 <section class="slide">
   <div class="header"><div class="where">Your project</div></div>
   <div class="content">
-    <h2>The road from that problem to a page that runs</h2>
+    <h2>The road from that task to a page that runs</h2>
     <div class="rule"></div>
     <div class="steps n4">
       <div class="s"><b>Stage one</b><p>Steps on paper</p><small>Then the same steps in Python.</small></div>
@@ -739,7 +758,7 @@ pre.code .hl{color:#FFD479}
   <div class="header"><div class="where">Your project</div></div>
   <div class="content statement">
     <p>Every lab from now on adds one piece to your page.</p>
-    <div class="after">No exercise exists on its own. If you ever wonder why we are doing something, the answer is the problem you picked.</div>
+    <div class="after">No exercise exists on its own. If the point of something is ever unclear, the answer is the task you picked.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -758,76 +777,16 @@ pre.code .hl{color:#FFD479}
   <div class="header"><div class="where">Game one</div></div>
   <div class="content">
     <h2>Guess the number</h2>
-    <div class="rule g"></div>
-    <ul class="points">
-      <li>A number between 1 and 100, already written down<span>It does not change during the game. No tricks.</span></li>
-      <li>You guess, the only answers are higher or lower</li>
-      <li>Every guess goes on the board<span>The count is the score, and the score is the whole point.</span></li>
-    </ul>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Game one</div></div>
-  <div class="content">
-    <div class="eyebrow">Round one</div>
-    <h2>Shout out numbers</h2>
     <div class="rule"></div>
-    <div class="sub">Anyone, any order, as fast as you like.</div>
-    <div class="cue">Guesses are tallied on the board. The count stays up there for round two.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Game one</div></div>
-  <div class="content">
-    <div class="eyebrow">Round two</div>
-    <h2>New number, one rule added</h2>
-    <div class="rule g"></div>
-    <div class="sub">Agree on the guess before anyone says it. One guess at a time, out loud, from the whole room.</div>
-    <div class="cue">Same board, second column. Nothing else changes.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Game one</div></div>
-  <div class="content">
-    <h2>The two counts</h2>
-    <div class="rule"></div>
-    <div class="score">
-      <div class="s">
-        <b>Round one</b>
-        <div class="n">&nbsp;</div>
-        <span>Guesses, shouting</span>
-      </div>
-      <div class="s win">
-        <b>Round two</b>
-        <div class="n">&nbsp;</div>
-        <span>Guesses, agreeing first</span>
-      </div>
+    <div class="two fit">
+      <div><h3>Played like this</h3>
+        <p>A number between 1 and 100, written down in advance. The only answers allowed were higher or lower. Every guess was counted on the board.</p>
+        <p>First round: shouted, at random.<br/>Second round: agreed on before speaking.</p></div>
+      <div><h3>The two counts</h3>
+        <p>Guessing at random costs around fifteen to twenty tries. Halving what is left each time costs at most seven, every time, for any number up to 100.</p>
+        <p>Halving has a name, <b>binary search</b>, and it comes back later in the module.</p></div>
     </div>
-    <div class="cue">Numbers go in on the whiteboard, not on the slide.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="content statement">
-    <p>Same heads. Same problem. Same time.<br/>The method changed.</p>
-    <div class="after">That gap between the two numbers is the job. Not typing faster, not knowing more words. Choosing the next move better.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide dark">
-  <div class="header"><div class="where">Next</div></div>
-  <div class="content">
-    <div class="rule"></div>
-    <h1>Game two</h1>
-    <div class="sub">Ten volunteers to the front. Everyone else is the program.</div>
+    <div class="figcap">Same heads, same problem, same time. The method changed, and that gap is the job.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -835,90 +794,17 @@ pre.code .hl{color:#FFD479}
 <section class="slide">
   <div class="header"><div class="where">Game two</div></div>
   <div class="content">
-    <h2>Ten people, ten numbers</h2>
+    <h2>The human sort</h2>
     <div class="rule g"></div>
-    <ul class="points">
-      <li>Ten volunteers stand in a line, facing the room<span>Each one holds a number, written big, where everyone can read it.</span></li>
-      <li>The line has to end up sorted, smallest on the left</li>
-      <li>The ten do not think<span>They only do what they are told, exactly, even when it looks stupid.</span></li>
-      <li>The rest of the room gives the orders</li>
-    </ul>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Game two</div></div>
-  <div class="content">
-    <h2>The only order allowed</h2>
-    <div class="rule r"></div>
-    <div class="prompt">Compare position 3 and position 4.<br/>If the left one is bigger, swap them.</div>
-    <div class="cue">One order at a time. Anything else is refused, including "just get in order" and anything pointing at a person by name.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Game two</div></div>
-  <div class="content">
-    <div class="eyebrow">Round one</div>
-    <h2>Orders given</h2>
-    <div class="rule"></div>
-    <div class="big">&nbsp;</div>
-    <div class="figcap">Every order counts, including the ones that changed nothing.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Game two</div></div>
-  <div class="content">
-    <div class="eyebrow">Round two</div>
-    <h2>Same line, shuffled, fewer orders</h2>
-    <div class="rule g"></div>
-    <div class="sub">Beat the first number. Thirty seconds to agree on a plan before the first order.</div>
-    <div class="cue">Second count goes next to the first.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="content statement">
-    <p>A sorting method is a list of comparisons</p>
-    <div class="after">Counting them is how two methods get compared, long before either one is written down. That count has a name in this course, and it comes back later in the module.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Game three</div></div>
-  <div class="content">
-    <h2>Back to back</h2>
-    <div class="rule g"></div>
-    <div class="pair">
-      <div class="p"><b>The one who draws</b><span>Thirty seconds, a simple figure, kept hidden</span></div>
-      <div class="p"><b>The one who listens</b><span>Draws what is described, no questions allowed</span></div>
+    <div class="two fit">
+      <div><h3>Played like this</h3>
+        <p>Ten people held a number each and stood in a line. The room had to sort them, and could give one kind of order only:</p>
+        <div class="prompt" style="font-size:21px">Compare position 3 and position 4.<br/>If the left one is bigger, swap them.</div></div>
+      <div><h3>The count</h3>
+        <p>Every order counted, including the ones that changed nothing. Orders that point at a person by name, or that say get in order, were refused.</p>
+        <p>A sorting method <b>is</b> a list of comparisons. Counting them is how two methods get compared, long before either one is written down.</p></div>
     </div>
-    <div class="figcap">Chairs back to back. Two minutes of describing, then the two sheets go side by side.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Game three</div></div>
-  <div class="content">
-    <div class="eyebrow">Hold them up</div>
-    <h2>Find the sentence that broke it</h2>
-    <div class="rule r"></div>
-    <div class="sub">One sentence did the damage. Not the drawing, not the listener. Find it and say it out loud.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="content statement">
-    <p>A machine listens like that, every time</p>
-    <div class="after">Nothing filled in, nothing guessed, no question asked back. The gap between the two sheets is the gap between what was meant and what was said.</div>
+    <div class="figcap">The machine executes literally, even when it can see that the order is pointless.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -970,14 +856,14 @@ pre.code .hl{color:#FFD479}
 <section class="slide">
   <div class="header"><div class="where">Before the next session</div></div>
   <div class="content">
-    <h2>One problem, in your head, by the next session</h2>
+    <h2>One task, in your head, by the next session</h2>
     <div class="rule g"></div>
     <ul class="points">
-      <li>A problem you actually have, small and real<span>Look at the examples again if nothing comes. Anything you keep in a notebook, in a chat with yourself, or in your head counts.</span></li>
+      <li>One job you do by hand, small and real<span>Look at the examples again if nothing comes. Anything kept in a notebook, in a chat with yourself, or in your head counts.</span></li>
       <li>The device you wrote on your card, charged</li>
       <li>One question about this morning that you did not ask out loud</li>
     </ul>
-    <div class="figcap">the next session opens with your problems. The first thing we do is write yours down properly, on a card you keep until the end of the module.</div>
+    <div class="figcap">the next session opens with those tasks. The first thing of the day is writing yours down properly, on a card kept until the end of the module.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -986,7 +872,7 @@ pre.code .hl{color:#FFD479}
   <div class="header"><div class="where">the next session</div></div>
   <div class="content statement">
     <p>Next: steps a machine cannot misread</p>
-    <div class="after">We start from the problems you bring. Same kind of thinking, written tighter, and by the end of the day your first lines of Python.</div>
+    <div class="after">The day starts from the tasks you bring. Same kind of thinking, written tighter, and by the end of it your first lines of Python.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
