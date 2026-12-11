@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Session 3. Values, loops, and the first function</title>
+<style>
+
+
+:root{
+  --navy:#2B3656;
+  --green:#77B165;
+  --red:#C93042;
+  --text:#4A5468;
+  --muted:#8A94A6;
+  --line:#DCE1E9;
+  --bg:#FFFFFF;
+  --soft:#F4F6FA;
+  --pad:120px;
+  --head:56px;
+  --foot:52px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1E2432;
+  font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:var(--text);
+  -webkit-font-smoothing:antialiased}
+.shell{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.deck{position:absolute;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .2s ease;background:var(--bg)}
+.slide.active{opacity:1;pointer-events:auto}
+
+
+.header{position:absolute;top:0;left:0;right:0;height:var(--head);
+  display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad) 0}
+.header .where{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.header img{height:30px}
+
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:30px;width:auto}
+.logos img.its{height:40px}
+.logos::before{content:'';display:none}
+.logos .sep{width:1px;height:26px;background:var(--line)}
+.footer{position:absolute;left:0;right:0;bottom:0;height:var(--foot);
+  display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);
+  border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.content{position:absolute;left:var(--pad);right:var(--pad);
+  top:calc(var(--head) + 46px);bottom:calc(var(--foot) + 30px);
+  display:flex;flex-direction:column;justify-content:center}
+
+
+h1{font-size:76px;line-height:1.02;letter-spacing:-.03em;font-weight:800;color:var(--navy);margin:0}
+h2{font-size:54px;line-height:1.06;letter-spacing:-.025em;font-weight:800;color:var(--navy);margin:0 0 18px}
+.sub{font-size:26px;line-height:1.35;font-weight:500;color:var(--text);margin:0 0 20px;max-width:1150px}
+.rule{width:72px;height:6px;border-radius:6px;background:var(--navy);margin:0 0 34px}
+.rule.g{background:var(--green)}
+.rule.r{background:var(--red)}
+.eyebrow{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--green);margin:0 0 14px}
+.eyebrow.r{color:var(--red)}
+
+
+.hero{height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero img.mark{height:76px;align-self:flex-start;margin-bottom:46px}
+.hero .marks{display:flex;align-items:center;gap:40px;margin-bottom:46px}
+.hero .marks img{height:70px;width:auto}
+.hero .marks img.its{height:80px}
+.hero .marks .sep{width:1px;height:58px;background:var(--line)}
+.hero h1{max-width:1280px}
+.hero .tag{margin-top:26px;font-size:30px;font-weight:600;color:var(--text)}
+.hero .who{margin-top:52px;font-size:22px;color:var(--muted);line-height:1.6}
+.hero .who b{color:var(--navy);font-weight:700;font-size:24px}
+
+
+.statement{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.statement p{font-size:62px;line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--navy);margin:0;max-width:1300px}
+.statement .after{margin-top:34px;font-size:28px;font-weight:500;color:var(--text);max-width:1100px}
+
+
+.ask{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ask p{font-size:58px;line-height:1.14;font-weight:800;color:var(--navy);margin:0;max-width:1250px}
+.ask .note{margin-top:38px;font-size:24px;color:var(--muted)}
+
+
+ul.points{list-style:none;padding:0;margin:0}
+ul.points li{font-size:32px;line-height:1.35;color:var(--navy);font-weight:600;
+  padding:0 0 0 44px;margin:0 0 28px;position:relative}
+ul.points li::before{content:'';position:absolute;left:0;top:14px;width:20px;height:6px;
+  border-radius:6px;background:var(--green)}
+ul.points li span{display:block;font-size:22px;font-weight:400;color:var(--text);margin-top:8px}
+
+
+.steps{display:grid;gap:26px;margin-top:10px}
+.steps.n3{grid-template-columns:repeat(3,1fr)}
+.steps.n4{grid-template-columns:repeat(4,1fr)}
+.steps .s{border-top:5px solid var(--navy);padding:18px 0 0}
+.steps .s:nth-child(even){border-top-color:var(--green)}
+.steps .s b{display:block;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.steps .s p{margin:0;font-size:25px;line-height:1.3;color:var(--navy);font-weight:600}
+.steps .s small{display:block;margin-top:10px;font-size:19px;line-height:1.35;color:var(--text);font-weight:400}
+
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;height:100%;align-content:start}
+.two.fit{height:auto;align-content:center}
+.two h3{font-size:24px;margin:0 0 16px;color:var(--navy);font-weight:800;letter-spacing:.02em}
+.two p,.two li{font-size:23px;line-height:1.45;margin:0 0 12px}
+.two ul{padding-left:22px;margin:0}
+.col.soft{background:var(--soft);border-radius:12px;padding:30px 34px}
+
+
+pre.code{background:var(--navy);color:#E6EBF5;border-radius:12px;padding:28px 32px;margin:0;
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:22px;line-height:1.6;overflow:hidden}
+pre.code .c{color:#9AA8C4}
+pre.code .k{color:var(--green)}
+pre.code .hl{color:#FFD479}
+
+
+.task{background:var(--soft);border-left:8px solid var(--green);border-radius:12px;padding:34px 40px}
+.task b{display:block;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.task p{margin:0 0 14px;font-size:30px;line-height:1.3;color:var(--navy);font-weight:700}
+.task ol{margin:16px 0 0;padding-left:26px}
+.task li{font-size:22px;line-height:1.5;margin-bottom:8px}
+.task .meta{margin-top:22px;font-size:19px;color:var(--muted)}
+
+
+.prompt{background:#FFF;border:2px dashed var(--navy);border-radius:12px;padding:30px 36px;
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:26px;line-height:1.5;color:var(--navy)}
+
+
+.check{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.check .box{border-top:6px solid var(--navy);padding:22px 0 0}
+.check .box.b2{border-top-color:var(--red)}
+.check .box b{display:block;font-size:30px;color:var(--navy);margin-bottom:12px;font-weight:800}
+.check .box p{font-size:22px;line-height:1.45;margin:0 0 10px}
+
+
+.path{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:4px}
+.path .col h3{font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--navy);color:var(--navy)}
+.path .col.act h3{border-bottom-color:var(--green);color:var(--green)}
+.path ol{list-style:none;counter-reset:p;padding:0;margin:0}
+.path li{font-size:23px;line-height:1.35;color:var(--navy);font-weight:600;
+  padding:0 0 0 38px;margin:0 0 18px;position:relative;counter-increment:p}
+.path li::before{content:counter(p);position:absolute;left:0;top:1px;width:26px;height:26px;
+  border-radius:50%;background:var(--soft);color:var(--muted);font-size:15px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.path .col.act li::before{background:#E9F3E5;color:var(--green)}
+.path li.done{color:var(--muted);font-weight:500}
+.path li.done::before{content:'\2713';background:var(--green);color:#fff;font-size:15px}
+
+
+.slide.dark{background:var(--navy)}
+.slide.dark h1,.slide.dark h2,.slide.dark .statement p,.slide.dark .ask p{color:#FFF}
+.slide.dark .sub,.slide.dark .footer,.slide.dark .header .where{color:#AEB7C9}
+.slide.dark .footer{border-top-color:rgba(255,255,255,.18)}
+.slide.dark .logos .sep,.slide.dark .marks .sep{background:rgba(255,255,255,.3)}
+.slide.dark .rule{background:var(--green)}
+
+
+.nav{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;
+  font-size:14px;color:#AEB7C9;font-family:Arial,sans-serif}
+.nav button{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{background:#fff;width:1600px;height:auto;overflow:visible}
+  .nav{display:none}
+  .shell{position:static;display:block;inset:auto}
+  .deck{position:static;transform:none!important;width:1600px;height:auto}
+  .slide{opacity:1!important;position:relative;inset:auto;width:1600px;height:900px;
+    page-break-after:always;break-after:page;pointer-events:auto;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck>section.slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+</style>
+<style>
+  .figcap{margin-top:28px;font-size:21px;color:var(--muted);text-align:center}
+  table.dt{width:100%;border-collapse:collapse;margin-top:10px;font-size:23px}
+  table.dt th{text-align:left;font-size:16px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);font-weight:800;padding:0 16px 12px 0;border-bottom:3px solid var(--navy)}
+  table.dt td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);color:var(--navy);font-weight:600}
+  table.dt td.g{color:var(--green)}
+  table.dt td.r{color:var(--red)}
+  table.dt td.q{font-weight:400;font-size:20px;color:var(--text);font-style:italic}
+  table.dt tr.open td{color:var(--muted)}
+  table.dt tr.open td:first-child{color:var(--navy)}
+  pre.out{background:#F4F6FA;border-left:6px solid var(--muted);border-radius:10px;padding:22px 26px;margin:0;
+    font-family:'SF Mono',Menlo,Consolas,monospace;font-size:21px;line-height:1.5;color:var(--text)}
+  .side{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .side h3{font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+    color:var(--muted);margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--navy)}
+  .tick{font-size:24px;line-height:1.45;color:var(--navy);font-weight:600;margin-bottom:14px;padding-left:38px;position:relative}
+  .tick::before{content:'\2713';position:absolute;left:0;top:0;color:var(--green);font-weight:800}
+  .cross{font-size:24px;line-height:1.45;color:var(--muted);font-weight:500;margin-bottom:14px;padding-left:38px;position:relative}
+  .cross::before{content:'\2717';position:absolute;left:0;top:0;color:var(--red);font-weight:800}
+  .trace{width:100%;border-collapse:collapse;margin-top:10px;font-size:24px;
+    font-family:'SF Mono',Menlo,Consolas,monospace}
+  .trace td{padding:12px 18px 12px 0;border-bottom:1px solid var(--line);color:var(--navy)}
+  .trace td.lab{font-family:inherit;font-size:19px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+
+  .header{justify-content:flex-start}
+</style>
+
+<body>
+<div class="shell"><div class="deck" id="deck">
+
+<section class="slide">
+  <div class="content hero">
+    
+    <h1>Values, loops,<br/>and the first function</h1>
+    <div class="tag">Day 3. The rule on your card becomes code with a name.</div>
+    
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span>Session 3</span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Learning path</div></div>
+  <div class="content">
+    <div class="eyebrow">Session 3 of 13</div>
+    <h2>Today in two lists</h2>
+    <div class="rule"></div>
+    <div class="path">
+      <div class="col"><h3>Objectives</h3>
+      <ol>
+        <li>Pick the right type for a value, and convert it when the type is wrong</li>
+        <li>Write one rule as if, elif and else, one branch per case</li>
+        <li>Write a loop that stops on a condition instead of a list</li>
+        <li>Read a function by hand before running it</li>
+        <li>Wrap one rule in a function with a name, parameters and a return</li>
+      </ol></div>
+      <div class="col act"><h3>Activities</h3>
+      <ol>
+        <li>Dry run: last week's eight lines executed by hand, four numbers per pass</li>
+        <li>Budget lab: a total that survives a number typed as text</li>
+        <li>Higher or lower in Python, with the tries counted</li>
+        <li>The decision table of the card, turned into one function</li>
+        <li>Handed in: a notebook with three functions and one trace written by hand</li>
+      </ol></div>
+    </div>
+    <div class="figcap">The same two lists come back at the end, ticked off or not.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Warm up</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>Be the machine</h1>
+    <div class="sub">Fifteen minutes, no laptops. The eight lines of last week, executed by hand.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Be the machine</div></div>
+  <div class="content">
+    <div class="side">
+      <div>
+        <h3>The program</h3>
+        <pre class="code">ice = 100
+water = 900
+minutes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+<span class="k">for</span> minute <span class="k">in</span> minutes:
+    ice = ice - 10
+    water = water + 10
+    total = water + ice
+    <span class="k">print</span>(minute, ice, water, total)</pre>
+      </div>
+      <div>
+        <h3>The rules of the exercise</h3>
+        <div class="tick">One line at a time, top to bottom</div>
+        <div class="tick">At the end of each pass, write the four numbers on your sheet</div>
+        <div class="tick">Nothing is remembered: every value is read off the page</div>
+        <div class="cross">No laptop, no phone, no guessing the last row</div>
+      </div>
+    </div>
+    <div class="figcap">The computer has no memory of what was meant. It has the page, and the order of the lines.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Be the machine</div></div>
+  <div class="content">
+    <h2>Two passes done, eight to go</h2>
+    <div class="rule"></div>
+    <table class="dt">
+      <tr><th>Pass</th><th>minute</th><th>ice</th><th>water</th><th>total</th></tr>
+      <tr><td>1</td><td>1</td><td class="g">90</td><td class="g">910</td><td class="g">1000</td></tr>
+      <tr><td>2</td><td>2</td><td class="g">80</td><td class="g">920</td><td class="g">1000</td></tr>
+      <tr class="open"><td>3</td><td>&middot;</td><td>&middot;</td><td>&middot;</td><td>&middot;</td></tr>
+      <tr class="open"><td>4</td><td>&middot;</td><td>&middot;</td><td>&middot;</td><td>&middot;</td></tr>
+      <tr class="open"><td>&hellip;</td><td>&middot;</td><td>&middot;</td><td>&middot;</td><td>&middot;</td></tr>
+      <tr class="open"><td>10</td><td>&middot;</td><td>&middot;</td><td>&middot;</td><td>&middot;</td></tr>
+    </table>
+    <div class="figcap">Pass 3 is filled by the room out loud. Passes 4 to 10 are filled alone, then compared with your neighbour.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>The loop repeats once per item,<br/>and never looks at the ice</p>
+    <div class="after">Ten items in the list, ten passes, whatever the numbers do. That is why starting from 95 grams ends at minus 5: the list decides how many times, the lines decide what happens each time. Today a second kind of loop arrives, one that watches a value instead of counting items.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>Values that look alike</h1>
+    <div class="sub">Two numbers, or two pieces of text. The screen shows the same thing, Python does not.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Values that look alike</div></div>
+  <div class="content">
+    <h2>One plus sign, two meanings</h2>
+    <div class="rule g"></div>
+    <div class="side">
+      <div>
+        <pre class="code">2 + 3</pre>
+        <pre class="out">5</pre>
+      </div>
+      <div>
+        <pre class="code"><span class="hl">'2'</span> + <span class="hl">'3'</span></pre>
+        <pre class="out">'23'</pre>
+      </div>
+    </div>
+    <ul class="points" style="margin-top:30px">
+      <li>The quotes are the whole difference<span>With quotes it is text, and the plus sign glues. Without quotes it is a number, and the plus sign adds.</span></li>
+      <li>Anything typed by a person arrives as text<span>A form, a keyboard, a file: the number 23 comes in as the two characters 2 and 3.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Reading an error</div></div>
+  <div class="content">
+    <h2>The message names both types</h2>
+    <div class="rule r"></div>
+    <pre class="code">shifts = <span class="hl">'3'</span>
+<span class="k">print</span>(shifts + 1)</pre>
+    <pre class="out" style="margin-top:22px">Traceback (most recent call last):
+  File "budget.py", line 2, in &lt;module&gt;
+    print(shifts + 1)
+          ~~~~~~~^~~
+<span style="color:#C93042">TypeError: can only concatenate str (not "int") to str</span></pre>
+    <div class="figcap">Read it backwards: str is text, int is a whole number, concatenate means glue. Python was asked to glue a number onto text and refused.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Values that look alike</div></div>
+  <div class="content">
+    <h2>Three names that change the type</h2>
+    <div class="rule"></div>
+    <div class="steps n3">
+      <div class="s"><b>int</b><p><code>int('3')</code> gives <code>3</code></p><small>Text into a whole number. Use it on anything typed by a person.</small></div>
+      <div class="s"><b>float</b><p><code>float('12.5')</code> gives <code>12.5</code></p><small>Text into a number with decimals. Prices, weights, averages.</small></div>
+      <div class="s"><b>str</b><p><code>str(3)</code> gives <code>'3'</code></p><small>A number into text, for gluing it into a sentence.</small></div>
+    </div>
+    <pre class="code" style="margin-top:28px">shifts = <span class="k">int</span>(<span class="hl">'3'</span>)
+<span class="k">print</span>(shifts + 1)</pre>
+    <pre class="out" style="margin-top:14px">4</pre>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <div class="task"><b>Thirty minutes</b>
+      <p>The field trip budget</p>
+      <ol>
+        <li>Open the notebook posted for today and run the first cell before anything else</li>
+        <li>The start is already written in the cell: three lines, one of them wrong on purpose</li>
+        <li>Make the total come out right, using one of the three conversions</li>
+        <li>Print one line that a teacher could read: the people, the total, the currency</li>
+        <li>Change the cost per person to 12.5 and run it again, without touching the rest</li>
+      </ol>
+      <div class="meta">Last step, for whoever gets there: add the bus, a fixed cost that does not depend on the number of people, and say out loud which line changed.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <h2>The cell is not empty</h2>
+    <div class="rule g"></div>
+    <div class="side">
+      <div>
+        <h3>In the notebook</h3>
+        <pre class="code"><span class="c"># the cost of one person</span>
+cost_per_person = 10
+<span class="c"># how many people answered the form</span>
+people = <span class="hl">'23'</span>
+total = cost_per_person * people
+<span class="k">print</span>(total)</pre>
+      </div>
+      <div>
+        <h3>Its behaviour today</h3>
+        <div class="cross">It runs, and the total is nonsense</div>
+        <div class="tick">One line is wrong, and it is not the last one</div>
+        <div class="tick">The fix is one of int, float or str</div>
+        <div class="tick">After the fix, 23 people at 12.5 comes to 287.5</div>
+      </div>
+    </div>
+    <div class="figcap">No exercise in this course starts from a blank page. It starts from something that runs and is wrong.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One rule, four branches</div></div>
+  <div class="content">
+    <h2>The table of last week, now running</h2>
+    <div class="rule g"></div>
+    <div class="side">
+      <div>
+        <pre class="code"><span class="k">if not</span> free:
+    <span class="k">print</span>(<span class="hl">'not available'</span>)
+<span class="k">elif</span> asked_by == <span class="hl">'nobody'</span>:
+    <span class="k">print</span>(<span class="hl">'leave it open, flag it'</span>)
+<span class="k">elif</span> asked_by == <span class="hl">'two people'</span>:
+    <span class="k">print</span>(<span class="hl">'earliest message wins'</span>)
+<span class="k">elif</span> already_on_shift:
+    <span class="k">print</span>(<span class="hl">'refuse, say why'</span>)
+<span class="k">else</span>:
+    <span class="k">print</span>(<span class="hl">'assign it'</span>)</pre>
+      </div>
+      <div>
+        <h3>The three values, set above</h3>
+        <pre class="code">free = <span class="k">True</span>
+asked_by = <span class="hl">'two people'</span>
+already_on_shift = <span class="k">False</span></pre>
+        <h3 style="margin-top:34px">The answer</h3>
+        <pre class="out">earliest message wins</pre>
+        <div class="tick" style="margin-top:28px">The third branch fits, so the fourth and the fifth are never read</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One rule, four branches</div></div>
+  <div class="content">
+    <h2>The three words of last week, in code</h2>
+    <div class="rule"></div>
+    <table class="dt">
+      <tr><th>Last week, on paper</th><th>Today, in Python</th><th>Rule to remember</th></tr>
+      <tr><td>Condition</td><td><code>free</code>, <code>asked_by == 'nobody'</code></td><td>A question that gives True or False, nothing else</td></tr>
+      <tr><td>Branch</td><td><code>if</code>, <code>elif</code>, <code>else</code></td><td>Only the first branch that fits is taken</td></tr>
+      <tr><td>Case</td><td>One row of your decision table</td><td>One row, one branch. A row with no branch is a bug</td></tr>
+      <tr><td>The forgotten row</td><td><code>else</code></td><td>Whatever the table failed to foresee lands here</td></tr>
+    </table>
+    <div class="figcap">Two equals signs ask, one equals sign stores. That one character is the most common mistake of the first week.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="content statement">
+    <p>The order of the branches<br/>is part of the rule</p>
+    <div class="after">Python stops at the first condition that fits and ignores the rest. Move the row about nobody below the row about two people and the program still runs, still prints something, and answers the wrong question. That is the difference between code that runs and code that is right.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Loops that wait</div></div>
+  <div class="content">
+    <h2>The same ten minutes, no list</h2>
+    <div class="rule g"></div>
+    <div class="side">
+      <div>
+        <pre class="code">ice = 100
+water = 900
+minute = 1
+
+<span class="k">while</span> minute &lt;= 10:
+    ice = ice - 10
+    water = water + 10
+    <span class="k">print</span>(minute, ice, water, water + ice)
+    minute = minute + 1</pre>
+      </div>
+      <div>
+        <pre class="out">1 90 910 1000
+2 80 920 1000
+3 70 930 1000
+4 60 940 1000
+5 50 950 1000
+6 40 960 1000
+7 30 970 1000
+8 20 980 1000
+9 10 990 1000
+10 0 1000 1000</pre>
+      </div>
+    </div>
+    <div class="figcap">The same ten rows as the dry run of an hour ago. The list is gone, and one line now does its job: <code>minute = minute + 1</code>.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Loops that wait</div></div>
+  <div class="content">
+    <h2>Two loops, two promises</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <h3>for</h3>
+        <div class="tick">Once per item, and the items are known in advance</div>
+        <div class="tick">The count is decided before the loop starts</div>
+        <div class="tick">Every record of your card, one by one</div>
+      </div>
+      <div>
+        <h3>while</h3>
+        <div class="tick">Again and again, as long as a condition holds</div>
+        <div class="tick">The count is discovered while running</div>
+        <div class="tick">Keep asking until the answer is right</div>
+      </div>
+    </div>
+    <div class="figcap">The question that picks one: is the number of passes known before starting, or does it depend on what happens inside?</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Loops that wait</div></div>
+  <div class="content">
+    <h2>Counting what was never counted</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <pre class="code">ice = 100
+minute = 0
+
+<span class="k">while</span> ice &gt; 0:
+    ice = ice - 10
+    minute = minute + 1
+
+<span class="k">print</span>(minute, ice)</pre>
+        <pre class="out" style="margin-top:16px">10 0</pre>
+      </div>
+      <div>
+        <pre class="code">ice = <span class="hl">95</span>
+minute = 0
+
+<span class="k">while</span> ice &gt; 0:
+    ice = ice - 10
+    minute = minute + 1
+
+<span class="k">print</span>(minute, ice)</pre>
+        <pre class="out" style="margin-top:16px">10 <span style="color:#C93042">-5</span></pre>
+      </div>
+    </div>
+    <div class="figcap">Nobody wrote the number ten. The loop found it. On the right, the condition is checked before each pass, so the last pass still runs and the ice ends below zero.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Loops that wait</div></div>
+  <div class="content">
+    <h2>The loop that never ends</h2>
+    <div class="rule r"></div>
+    <pre class="code" style="padding-bottom:34px">ice = 100
+
+<span class="k">while</span> ice &gt; 0:
+    <span class="k">print</span>(ice)
+    <span class="c"># the line that lowers the ice is missing</span></pre>
+    <ul class="points" style="margin-top:26px">
+      <li>A while loop with nothing changing inside runs forever<span>The condition is true, stays true, and is asked again for ever.</span></li>
+      <li>In Colab, the square stop button on the left of the cell ends it<span>The circle keeps spinning until it is pressed. Nothing is broken.</span></li>
+      <li>Before writing a while loop, name the line that will end it<span>Which value moves, and in which direction. If no value moves, the loop is a mistake.</span></li>
+    </ul>
+    <div class="figcap">Everybody writes one today. Writing it on purpose, once, is cheaper than meeting it by accident later in the course.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Break</div></div>
+  <div class="content statement">
+    <p>Ten minutes</p>
+    <div class="after">Laptops open and the notebook of today loaded when the room comes back. The next block is the game of the first lesson, written in Python.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <div class="task"><b>Thirty-five minutes</b>
+      <p>Higher or lower, now in Python</p>
+      <ol>
+        <li>The secret number and the first two guesses are already in the cell</li>
+        <li>Make the program answer higher, lower or correct for one guess</li>
+        <li>Turn it into a while loop that keeps guessing until the answer is correct</li>
+        <li>Count the tries in a variable, and print the count at the end</li>
+        <li>Replace the random guess with the middle of what is left, and count again</li>
+      </ol>
+      <div class="meta">Write the number of tries of both versions on the board. The first lesson claimed halving never costs more than seven tries up to 100. The board decides whether that was true.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab, debrief</div></div>
+  <div class="content">
+    <h2>Seven tries, every time</h2>
+    <div class="rule g"></div>
+    <div class="side">
+      <div>
+        <pre class="code">secret = 42
+low = 1
+high = 100
+guess = 0
+tries = 0
+
+<span class="k">while</span> guess != secret:
+    guess = (low + high) // 2
+    tries = tries + 1
+    <span class="k">print</span>(tries, guess)
+    <span class="k">if</span> guess &lt; secret:
+        low = guess + 1
+    <span class="k">elif</span> guess &gt; secret:
+        high = guess - 1</pre>
+      </div>
+      <div>
+        <pre class="out">1 50
+2 25
+3 37
+4 43
+5 40
+6 41
+7 42</pre>
+        <div class="tick" style="margin-top:24px">The loop stops because the condition is checked before every pass</div>
+        <div class="tick">Two slashes divide and throw the decimals away</div>
+      </div>
+    </div>
+    <div class="figcap">The method of the first lesson, measured by the room. Guessing at random took fifteen to twenty tries. Halving took seven, and it takes seven for any number up to 100.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>Giving a name to a piece of work</h1>
+    <div class="sub">Read first, by hand. The code comes after.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Giving a name to a piece of work</div></div>
+  <div class="content">
+    <h2>The same line, three times, with three mistakes waiting</h2>
+    <div class="rule r"></div>
+    <pre class="code">monday = 100 - 3 * 10
+tuesday = 95 - 10 * 10
+wednesday = 60 - 4 * 10
+<span class="k">print</span>(monday, tuesday, wednesday)</pre>
+    <pre class="out" style="margin-top:16px">70 -5 20</pre>
+    <ul class="points" style="margin-top:26px">
+      <li>The melting rule is written three times<span>Three places to change when the rule changes, and three places to get it wrong.</span></li>
+      <li>The rule is not visible anywhere<span>A reader sees numbers. Nobody can see that these three lines are the same idea.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Read it before running it</div></div>
+  <div class="content">
+    <div class="eyebrow">Nothing is run on this slide</div>
+    <h2>One call, traced by hand</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <pre class="code"><span class="k">def</span> ice_left(start, minutes):
+    <span class="k">return</span> start - minutes * 10
+
+<span class="k">print</span>(ice_left(100, 3))</pre>
+      </div>
+      <div>
+        <table class="trace">
+          <tr><td class="lab">The call</td><td>ice_left(100, 3)</td></tr>
+          <tr><td class="lab">start becomes</td><td>100</td></tr>
+          <tr><td class="lab">minutes becomes</td><td>3</td></tr>
+          <tr><td class="lab">minutes * 10</td><td>30</td></tr>
+          <tr><td class="lab">start - 30</td><td>70</td></tr>
+          <tr><td class="lab">comes back</td><td>70</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="figcap">The two names in the brackets are empty boxes until somebody calls the function. The call fills them, in order, and the answer travels back to the line that asked.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Giving a name to a piece of work</div></div>
+  <div class="content">
+    <h2>Three pieces, and the run</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>Piece one</b><p><code>def</code> and a name</p><small>The name is what a reader will see from outside. Pick a verb.</small></div>
+      <div class="s"><b>Piece two</b><p>The names in brackets</p><small>The values the work needs in order to start. Filled by whoever calls.</small></div>
+      <div class="s"><b>Piece three</b><p><code>return</code></p><small>The answer travelling back. One line can hand it to a variable.</small></div>
+    </div>
+    <pre class="code" style="margin-top:28px"><span class="k">print</span>(ice_left(100, 3), ice_left(95, 10), ice_left(60, 4))</pre>
+    <pre class="out" style="margin-top:14px">70 -5 20</pre>
+    <div class="figcap">The same three answers as the three repeated lines, and now the melting rule lives in one place.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The mistake of the afternoon</div></div>
+  <div class="content">
+    <h2>Printing is showing, returning is handing over</h2>
+    <div class="rule r"></div>
+    <div class="side">
+      <div>
+        <pre class="code"><span class="k">def</span> show(n):
+    <span class="k">print</span>(n * 2)
+
+answer = show(5)
+<span class="k">print</span>(answer)</pre>
+        <pre class="out" style="margin-top:16px">10
+<span style="color:#C93042">None</span></pre>
+      </div>
+      <div>
+        <pre class="code"><span class="k">def</span> double(n):
+    <span class="k">return</span> n * 2
+
+answer = double(5)
+<span class="k">print</span>(answer)</pre>
+        <pre class="out" style="margin-top:16px">10</pre>
+      </div>
+    </div>
+    <div class="figcap">On the left the screen shows 10 and the variable holds nothing: <code>None</code> is Python saying that no answer was handed back. A function that only prints cannot be used by another line.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The card, running</div></div>
+  <div class="content">
+    <h2>Five rows, five calls, one function</h2>
+    <div class="rule g"></div>
+    <div class="side">
+      <div>
+        <pre class="code"><span class="k">def</span> decide(free, asked_by, on_shift):
+    <span class="k">if not</span> free:
+        <span class="k">return</span> <span class="hl">'not available'</span>
+    <span class="k">if</span> asked_by == <span class="hl">'nobody'</span>:
+        <span class="k">return</span> <span class="hl">'leave it open, flag it'</span>
+    <span class="k">if</span> asked_by == <span class="hl">'two people'</span>:
+        <span class="k">return</span> <span class="hl">'earliest message wins'</span>
+    <span class="k">if</span> on_shift:
+        <span class="k">return</span> <span class="hl">'refuse, say why'</span>
+    <span class="k">return</span> <span class="hl">'assign it'</span></pre>
+      </div>
+      <div>
+        <pre class="code"><span class="k">print</span>(decide(<span class="k">True</span>, <span class="hl">'one person'</span>, <span class="k">False</span>))
+<span class="k">print</span>(decide(<span class="k">True</span>, <span class="hl">'one person'</span>, <span class="k">True</span>))
+<span class="k">print</span>(decide(<span class="k">True</span>, <span class="hl">'two people'</span>, <span class="k">False</span>))
+<span class="k">print</span>(decide(<span class="k">True</span>, <span class="hl">'nobody'</span>, <span class="k">False</span>))
+<span class="k">print</span>(decide(<span class="k">False</span>, <span class="hl">'one person'</span>, <span class="k">False</span>))</pre>
+        <pre class="out" style="margin-top:16px">assign it
+refuse, say why
+earliest message wins
+leave it open, flag it
+not available</pre>
+      </div>
+    </div>
+    <div class="figcap">Five rows of the table of last week, five calls, five answers. The table was the specification, and the function is the same table with brackets.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <div class="task"><b>Thirty minutes</b>
+      <p>One rule of your card, one function</p>
+      <ol>
+        <li>Open your Task Card and pick the rule whose table was hardest to fill</li>
+        <li>Write the function first on paper: the name, what goes in the brackets, what comes back</li>
+        <li>Trace one call by hand, value by value, as on the slide. Keep the trace</li>
+        <li>Type it in the notebook, then call it once per row of your table</li>
+        <li>Compare each answer with the decision written in that row. Any difference is the work</li>
+      </ol>
+      <div class="meta">Stuck on the rule itself, and not on Python, is the normal case today. The pair next to you reads your table out loud, and the row nobody can answer is the row to fix first.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Before the end of the session</div></div>
+  <div class="content">
+    <h2>Four things handed in</h2>
+    <div class="rule"></div>
+    <div class="steps n4">
+      <div class="s"><b>One</b><p>The budget, fixed</p><small>The right total, and one readable line printed.</small></div>
+      <div class="s"><b>Two</b><p>The guessing loop</p><small>With the number of tries printed at the end.</small></div>
+      <div class="s"><b>Three</b><p>One function of your card</p><small>Called once per row of your decision table.</small></div>
+      <div class="s"><b>Four</b><p>The trace on paper</p><small>Photographed and attached, as it was written by hand.</small></div>
+    </div>
+    <div class="figcap">The notebook is handed in once, with all three cells inside it. The trace is the fourth file.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Learning path</div></div>
+  <div class="content">
+    <div class="eyebrow">Session 3 of 13</div>
+    <h2>Three and a half hours, checked off</h2>
+    <div class="rule g"></div>
+    <div class="path">
+      <div class="col"><h3>Objectives</h3>
+      <ol>
+        <li class="done">Pick the right type for a value, and convert it when the type is wrong</li>
+        <li class="done">Write one rule as if, elif and else, one branch per case</li>
+        <li class="done">Write a loop that stops on a condition instead of a list</li>
+        <li class="done">Read a function by hand before running it</li>
+        <li class="done">Wrap one rule in a function with a name, parameters and a return</li>
+      </ol></div>
+      <div class="col act"><h3>Activities</h3>
+      <ol>
+        <li class="done">Dry run: last week's eight lines executed by hand, four numbers per pass</li>
+        <li class="done">Budget lab: a total that survives a number typed as text</li>
+        <li class="done">Higher or lower in Python, with the tries counted</li>
+        <li class="done">The decision table of the card, turned into one function</li>
+        <li class="done">Handed in: a notebook with three functions and one trace written by hand</li>
+      </ol></div>
+    </div>
+    <div class="figcap">Anything on this page that is still not true for you belongs in the muddy point.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Every lesson, from now on</div></div>
+  <div class="content">
+    <h2>The same three questions</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>1</b><p>The most interesting part</p><small>The topic you would want more of.</small></div>
+      <div class="s"><b>2</b><p>The muddy point</p><small>The one thing that stayed unclear. A question is enough.</small></div>
+      <div class="s"><b>3</b><p>The lesson overall</p><small>How easy it was to follow, from 1 to 5.</small></div>
+    </div>
+    <div class="figcap">The form is in the course space, it is anonymous, and the answers are read the same evening. The first fifteen minutes of today came out of it.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Before the next session</div></div>
+  <div class="content">
+    <h2>Two small things</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li>Write a second function for another rule of your card, and trace one call by hand<span>The trace is worth more than the code. Bring the paper.</span></li>
+      <li>Write down, in one line, where the records of your app would come from<span>A file, a form, a page, a person typing. the next session starts from those records.</span></li>
+    </ul>
+    <div class="figcap">the next session is a full day, morning and afternoon, and the records of your card stop being imaginary.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">the next session</div></div>
+  <div class="content statement">
+    <p>Next: records, files<br/>and the first real errors</p>
+    <div class="after">Many records in one box, a record with named fields, and the same records read from a file that lives on the disk instead of inside the code.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+</div></div>
+<div class="nav"><button onclick="show(cur-1)">&lsaquo;</button><button onclick="show(cur+1)">&rsaquo;</button></div>
+<script>
+// Deck navigation. Arrow keys, space, or the buttons. Scales to any screen.
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+
+// Footer page numbers are filled here, so no slide carries a hand-typed number.
+slides.forEach((s, n) => {
+  const num = s.querySelector('.footer .num');
+  if (num) num.textContent = (n + 1) + ' / ' + slides.length;
+});
+
+function show(i){
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => s.classList.toggle('active', n === cur));
+  location.hash = cur + 1;
+}
+
+function fit(){
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  document.getElementById('deck').style.transform = 'scale(' + s + ')';
+}
+
+addEventListener('resize', fit);
+fit();
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+
+show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+
+</script>
+</body>
+</html>

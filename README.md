@@ -42,7 +42,7 @@ Every session has the same frame, and the frame is not decoration:
 |---|---|---|---|
 | 1 | Thinking in Steps | 4 | [01](01-thinking-in-steps) |
 | 2 | Your Task, and the First Python | 4 | [02](02-your-task-and-the-first-python) &middot; [notebook](https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/02-your-task-and-the-first-python/ice-block.ipynb) |
-| 3 | Values, Loops, Functions | 3.5 | |
+| 3 | Values, Loops, Functions | 3.5 | [03](03-values-loops-and-the-first-function) |
 | 4 | Records, Files, First Errors | 7 | |
 | 5 | The Engine, Taken Home | 3.5 | |
 | 6 | Cold Start and Version Control | 3.5 | |
