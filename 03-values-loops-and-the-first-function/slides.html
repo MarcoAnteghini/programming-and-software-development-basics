@@ -224,17 +224,17 @@ pre.code .hl{color:#FFD479}
       <ol>
         <li>Pick the right type for a value, and convert it when the type is wrong</li>
         <li>Write one rule as if, elif and else, one branch per case</li>
-        <li>Write a loop that stops on a condition instead of a list</li>
         <li>Read a function by hand before running it</li>
         <li>Wrap one rule in a function with a name, parameters and a return</li>
+        <li>Save a folder of work as a repository on your own machine</li>
       </ol></div>
       <div class="col act"><h3>Activities</h3>
       <ol>
         <li>Dry run: last week's eight lines executed by hand, four numbers per pass</li>
         <li>Budget lab: a total that survives a number typed as text</li>
-        <li>Higher or lower in Python, with the tries counted</li>
         <li>The decision table of the card, turned into one function</li>
-        <li>Handed in: a notebook with three functions and one trace written by hand</li>
+        <li>The first terminal: a folder made, a file run, a repository started</li>
+        <li>Handed in: a function, a trace on paper, and a repository with three commits</li>
       </ol></div>
     </div>
     <div class="figcap">The same two lists come back at the end, ticked off or not.</div>
@@ -303,7 +303,7 @@ minutes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 <section class="slide">
   <div class="content statement">
     <p>The loop repeats once per item,<br/>and never looks at the ice</p>
-    <div class="after">Ten items in the list, ten passes, whatever the numbers do. That is why starting from 95 grams ends at minus 5: the list decides how many times, the lines decide what happens each time. Today a second kind of loop arrives, one that watches a value instead of counting items.</div>
+    <div class="after">Ten items in the list, ten passes, whatever the numbers do. That is why starting from 95 grams ends at minus 5: the list decides how many times, the lines decide what happens each time. The next session adds a second kind of loop, one that watches a value instead of counting items.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -479,180 +479,10 @@ already_on_shift = <span class="k">False</span></pre>
 </section>
 
 <section class="slide">
-  <div class="header"><div class="where">Loops that wait</div></div>
-  <div class="content">
-    <h2>The same ten minutes, no list</h2>
-    <div class="rule g"></div>
-    <div class="side">
-      <div>
-        <pre class="code">ice = 100
-water = 900
-minute = 1
-
-<span class="k">while</span> minute &lt;= 10:
-    ice = ice - 10
-    water = water + 10
-    <span class="k">print</span>(minute, ice, water, water + ice)
-    minute = minute + 1</pre>
-      </div>
-      <div>
-        <pre class="out">1 90 910 1000
-2 80 920 1000
-3 70 930 1000
-4 60 940 1000
-5 50 950 1000
-6 40 960 1000
-7 30 970 1000
-8 20 980 1000
-9 10 990 1000
-10 0 1000 1000</pre>
-      </div>
-    </div>
-    <div class="figcap">The same ten rows as the dry run of an hour ago. The list is gone, and one line now does its job: <code>minute = minute + 1</code>.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Loops that wait</div></div>
-  <div class="content">
-    <h2>Two loops, two promises</h2>
-    <div class="rule"></div>
-    <div class="side">
-      <div>
-        <h3>for</h3>
-        <div class="tick">Once per item, and the items are known in advance</div>
-        <div class="tick">The count is decided before the loop starts</div>
-        <div class="tick">Every record of your card, one by one</div>
-      </div>
-      <div>
-        <h3>while</h3>
-        <div class="tick">Again and again, as long as a condition holds</div>
-        <div class="tick">The count is discovered while running</div>
-        <div class="tick">Keep asking until the answer is right</div>
-      </div>
-    </div>
-    <div class="figcap">The question that picks one: is the number of passes known before starting, or does it depend on what happens inside?</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Loops that wait</div></div>
-  <div class="content">
-    <h2>Counting what was never counted</h2>
-    <div class="rule"></div>
-    <div class="side">
-      <div>
-        <pre class="code">ice = 100
-minute = 0
-
-<span class="k">while</span> ice &gt; 0:
-    ice = ice - 10
-    minute = minute + 1
-
-<span class="k">print</span>(minute, ice)</pre>
-        <pre class="out" style="margin-top:16px">10 0</pre>
-      </div>
-      <div>
-        <pre class="code">ice = <span class="hl">95</span>
-minute = 0
-
-<span class="k">while</span> ice &gt; 0:
-    ice = ice - 10
-    minute = minute + 1
-
-<span class="k">print</span>(minute, ice)</pre>
-        <pre class="out" style="margin-top:16px">10 <span style="color:#C93042">-5</span></pre>
-      </div>
-    </div>
-    <div class="figcap">Nobody wrote the number ten. The loop found it. On the right, the condition is checked before each pass, so the last pass still runs and the ice ends below zero.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Loops that wait</div></div>
-  <div class="content">
-    <h2>The loop that never ends</h2>
-    <div class="rule r"></div>
-    <pre class="code" style="padding-bottom:34px">ice = 100
-
-<span class="k">while</span> ice &gt; 0:
-    <span class="k">print</span>(ice)
-    <span class="c"># the line that lowers the ice is missing</span></pre>
-    <ul class="points" style="margin-top:26px">
-      <li>A while loop with nothing changing inside runs forever<span>The condition is true, stays true, and is asked again for ever.</span></li>
-      <li>In Colab, the square stop button on the left of the cell ends it<span>The circle keeps spinning until it is pressed. Nothing is broken.</span></li>
-      <li>Before writing a while loop, name the line that will end it<span>Which value moves, and in which direction. If no value moves, the loop is a mistake.</span></li>
-    </ul>
-    <div class="figcap">Everybody writes one today. Writing it on purpose, once, is cheaper than meeting it by accident later in the course.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
   <div class="header"><div class="where">Break</div></div>
   <div class="content statement">
     <p>Ten minutes</p>
     <div class="after">Laptops open and the notebook of today loaded when the room comes back. The next block is the game of the first lesson, written in Python.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Lab</div></div>
-  <div class="content">
-    <div class="task"><b>Thirty-five minutes</b>
-      <p>Higher or lower, now in Python</p>
-      <ol>
-        <li>The secret number and the first two guesses are already in the cell</li>
-        <li>Make the program answer higher, lower or correct for one guess</li>
-        <li>Turn it into a while loop that keeps guessing until the answer is correct</li>
-        <li>Count the tries in a variable, and print the count at the end</li>
-        <li>Replace the random guess with the middle of what is left, and count again</li>
-      </ol>
-      <div class="meta">Write the number of tries of both versions on the board. The first lesson claimed halving never costs more than seven tries up to 100. The board decides whether that was true.</div>
-    </div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Lab, debrief</div></div>
-  <div class="content">
-    <h2>Seven tries, every time</h2>
-    <div class="rule g"></div>
-    <div class="side">
-      <div>
-        <pre class="code">secret = 42
-low = 1
-high = 100
-guess = 0
-tries = 0
-
-<span class="k">while</span> guess != secret:
-    guess = (low + high) // 2
-    tries = tries + 1
-    <span class="k">print</span>(tries, guess)
-    <span class="k">if</span> guess &lt; secret:
-        low = guess + 1
-    <span class="k">elif</span> guess &gt; secret:
-        high = guess - 1</pre>
-      </div>
-      <div>
-        <pre class="out">1 50
-2 25
-3 37
-4 43
-5 40
-6 41
-7 42</pre>
-        <div class="tick" style="margin-top:24px">The loop stops because the condition is checked before every pass</div>
-        <div class="tick">Two slashes divide and throw the decimals away</div>
-      </div>
-    </div>
-    <div class="figcap">The method of the first lesson, measured by the room. Guessing at random took fifteen to twenty tries. Halving took seven, and it takes seven for any number up to 100.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -814,6 +644,172 @@ not available</pre>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
 
+<section class="slide dark">
+  <div class="header"><div class="where">Next</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>Out of the browser</h1>
+    <div class="sub">Fifty minutes. The code leaves Colab and lands in a folder on your own machine.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Out of the browser</div></div>
+  <div class="content">
+    <h2>The work has to live somewhere</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li>Colab keeps the notebook inside a Google account<span>Good for a first hour of Python, and not where a project lives.</span></li>
+      <li>From the next session the records arrive from files<span>A file sits in a folder on a disk, and that folder has a name you can type.</span></li>
+      <li>A folder that remembers its own history is called a repository<span>The first one is made today, on your own machine and nowhere else.</span></li>
+    </ul>
+    <div class="figcap">Putting a repository online needs an account and a few more commands. That part arrives later in the module.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Out of the browser</div></div>
+  <div class="content">
+    <h2>The window where commands are typed</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>macOS</b><p>Terminal</p><small>Spotlight, type Terminal, enter. A window with a prompt opens.</small></div>
+      <div class="s"><b>Windows</b><p>Git Bash</p><small>Installed with Git for Windows. Not PowerShell, so the commands below match.</small></div>
+      <div class="s"><b>Linux</b><p>Terminal</p><small>Whatever the distribution calls it. The commands are the same.</small></div>
+    </div>
+    <pre class="out" style="margin-top:28px">$ git --version
+$ python3 --version</pre>
+    <div class="figcap">Two version numbers come back. Anything that says <code>command not found</code> is a hand up, now and not later.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Out of the browser</div></div>
+  <div class="content">
+    <h2>Four commands, and nothing else for now</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <pre class="out">$ pwd
+/Users/you
+$ mkdir its-project
+$ cd its-project
+$ pwd
+/Users/you/its-project
+$ ls</pre>
+      </div>
+      <div>
+        <div class="tick"><code>pwd</code> prints the folder you are standing in</div>
+        <div class="tick"><code>ls</code> lists what is in it, and says nothing when it is empty</div>
+        <div class="tick"><code>cd</code> walks into a folder, <code>cd ..</code> walks back out</div>
+        <div class="tick"><code>mkdir</code> makes a new folder, here and now</div>
+      </div>
+    </div>
+    <div class="figcap">The dollar sign is the prompt, printed by the terminal. It is never typed. Everything after it is.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Out of the browser</div></div>
+  <div class="content">
+    <h2>From the notebook to a file</h2>
+    <div class="rule g"></div>
+    <div class="side">
+      <div>
+        <pre class="out">$ mv ~/Downloads/rules.py .
+$ ls
+rules.py
+$ python3 rules.py
+assign it
+earliest message wins
+not available</pre>
+      </div>
+      <div>
+        <div class="tick">In Colab: File, then Download, then Download .py</div>
+        <div class="tick"><code>mv</code> moves the file, and the dot means right here</div>
+        <div class="tick"><code>python3 rules.py</code> runs the file top to bottom</div>
+        <div class="tick">On Windows the last one is <code>python rules.py</code></div>
+      </div>
+    </div>
+    <div class="figcap">The same function as an hour ago, the same three answers, and no browser anywhere in the picture.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">A folder that remembers</div></div>
+  <div class="content">
+    <h2>Three commands make the first save point</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <pre class="out">$ git init -b main
+Initialized empty Git repository
+in /Users/you/its-project/.git/
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+	rules.py</pre>
+      </div>
+      <div>
+        <pre class="out">$ git add rules.py
+$ git commit -m "the rule of the cafe, first version"
+[main (root-commit) 835ba03] the rule of the cafe,
+ first version
+ 1 file changed, 15 insertions(+)
+ create mode 100644 rules.py</pre>
+        <div class="tick" style="margin-top:24px"><code>add</code> chooses what goes in</div>
+        <div class="tick"><code>commit</code> writes it down, with a message</div>
+      </div>
+    </div>
+    <div class="figcap">Untracked means the folder has noticed the file and is not following it yet. The hint lines of <code>git status</code> are cut here for space, and they say exactly this.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">A folder that remembers</div></div>
+  <div class="content">
+    <h2>The history, one line each</h2>
+    <div class="rule g"></div>
+    <pre class="out">$ git log --oneline
+a74bdbd add the row about somebody already on a shift
+e2d5964 add the row about nobody asking
+1f7f9fa the rule of the cafe, first version</pre>
+    <ul class="points" style="margin-top:26px">
+      <li>A commit is a save point with a message<span>Written by a person, for a person, including yourself at the end of the module.</span></li>
+      <li>The short code names it, and never changes<span>Any one of those three states can be brought back later.</span></li>
+      <li>Nothing has left your machine<span>No account, no internet, no upload. The folder is simply honest about its past.</span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <div class="task"><b>Thirty minutes</b>
+      <p>Your first repository</p>
+      <ol>
+        <li>Open the terminal and run the two version checks. Hands up on anything missing</li>
+        <li>Make a folder called <code>its-project</code> in your home folder, and go into it</li>
+        <li>Download your notebook from Colab as .py, move it into the folder, run it there</li>
+        <li><code>git init -b main</code>, then <code>git add</code>, then a first commit whose message a stranger could read</li>
+        <li>Change one line, commit again, twice. Then <code>git log --oneline</code></li>
+      </ol>
+      <div class="meta">Nothing goes online today, and no account is needed. The folder stays on your machine, already in the shape that GitHub expects later in the module.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
 <section class="slide">
   <div class="header"><div class="where">Before the end of the session</div></div>
   <div class="content">
@@ -821,11 +817,11 @@ not available</pre>
     <div class="rule"></div>
     <div class="steps n4">
       <div class="s"><b>One</b><p>The budget, fixed</p><small>The right total, and one readable line printed.</small></div>
-      <div class="s"><b>Two</b><p>The guessing loop</p><small>With the number of tries printed at the end.</small></div>
-      <div class="s"><b>Three</b><p>One function of your card</p><small>Called once per row of your decision table.</small></div>
-      <div class="s"><b>Four</b><p>The trace on paper</p><small>Photographed and attached, as it was written by hand.</small></div>
+      <div class="s"><b>Two</b><p>One function of your card</p><small>Called once per row of your decision table.</small></div>
+      <div class="s"><b>Three</b><p>The trace on paper</p><small>Photographed and attached, as it was written by hand.</small></div>
+      <div class="s"><b>Four</b><p>Three commits</p><small>The output of git log, copied as text.</small></div>
     </div>
-    <div class="figcap">The notebook is handed in once, with all three cells inside it. The trace is the fourth file.</div>
+    <div class="figcap">The notebook is handed in once, with both cells inside it. The repository stays on your machine: only its history is handed in, as three lines of text.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -841,17 +837,17 @@ not available</pre>
       <ol>
         <li class="done">Pick the right type for a value, and convert it when the type is wrong</li>
         <li class="done">Write one rule as if, elif and else, one branch per case</li>
-        <li class="done">Write a loop that stops on a condition instead of a list</li>
         <li class="done">Read a function by hand before running it</li>
         <li class="done">Wrap one rule in a function with a name, parameters and a return</li>
+        <li class="done">Save a folder of work as a repository on your own machine</li>
       </ol></div>
       <div class="col act"><h3>Activities</h3>
       <ol>
         <li class="done">Dry run: last week's eight lines executed by hand, four numbers per pass</li>
         <li class="done">Budget lab: a total that survives a number typed as text</li>
-        <li class="done">Higher or lower in Python, with the tries counted</li>
         <li class="done">The decision table of the card, turned into one function</li>
-        <li class="done">Handed in: a notebook with three functions and one trace written by hand</li>
+        <li class="done">The first terminal: a folder made, a file run, a repository started</li>
+        <li class="done">Handed in: a function, a trace on paper, and a repository with three commits</li>
       </ol></div>
     </div>
     <div class="figcap">Anything on this page that is still not true for you belongs in the muddy point.</div>
@@ -881,6 +877,7 @@ not available</pre>
     <div class="rule"></div>
     <ul class="points">
       <li>Write a second function for another rule of your card, and trace one call by hand<span>The trace is worth more than the code. Bring the paper.</span></li>
+      <li>Change one line of the file, commit it, and bring the output of git log<span>Three lines of history on the next session, four on the next session. The habit is the point.</span></li>
       <li>Write down, in one line, where the records of your app would come from<span>A file, a form, a page, a person typing. the next session starts from those records.</span></li>
     </ul>
     <div class="figcap">the next session is a full day, morning and afternoon, and the records of your card stop being imaginary.</div>
@@ -892,7 +889,7 @@ not available</pre>
   <div class="header"><div class="where">the next session</div></div>
   <div class="content statement">
     <p>Next: records, files<br/>and the first real errors</p>
-    <div class="after">Many records in one box, a record with named fields, and the same records read from a file that lives on the disk instead of inside the code.</div>
+    <div class="after">Many records in one box, a record with named fields, and the same records read from a file on the disk instead of from inside the code. The second kind of loop arrives with them, the one that watches a condition instead of counting items.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>

@@ -8,17 +8,17 @@ arrives. Python still runs in Google Colab, in the browser.
 
 - Pick the right type for a value, and convert it when the type is wrong
 - Write one rule as if, elif and else, one branch per case
-- Write a loop that stops on a condition instead of a list
 - Read a function by hand before running it
 - Wrap one rule in a function with a name, parameters and a return
+- Save a folder of work as a repository on your own machine
 
 ## Activities
 
 - Dry run: the eight lines of the previous session executed by hand, four numbers per pass
 - Budget lab: a total that survives a number typed as text
-- Higher or lower in Python, with the tries counted
 - The decision table of the card, turned into one function
-- Handed in: a notebook with three functions and one trace written by hand
+- The first terminal: a folder made, a file run, a repository started
+- Handed in: a function, a trace on paper, and a repository with three commits
 
 ## Running order
 
@@ -28,14 +28,15 @@ arrives. Python still runs in Google Colab, in the browser.
 | 15 | Values: the glued sum, the type error, three conversions |
 | 30 | Lab: the field trip budget, from a start already written |
 | 20 | One rule written as if, elif and else |
-| 15 | Loops that wait: the same ten minutes written with while |
 | 10 | Break |
-| 35 | Lab: higher or lower, now in Python |
-| 20 | Functions: read by hand first, then def and return |
+| 25 | Functions: read by hand first, then def and return |
 | 30 | Lab: one rule of the card, one function |
-| 15 | Handed in, checked off, the three questions |
+| 20 | The terminal and the first repository, typed along |
+| 30 | Lab: your first repository |
+| 10 | Handed in, the three questions |
 
-Of the 210 minutes, 115 are hands on the keyboard or on paper.
+Of the 210 minutes, 125 are hands on the keyboard or on paper. Every command in
+the terminal block is typed by everybody as it appears, not watched.
 
 ## The dry run instead of a game
 
@@ -61,17 +62,27 @@ on paper first, one call is traced by hand, and only then is anything typed.
 
 ## Nothing starts from a blank page
 
-Both labs start from a cell that already runs and is already wrong.
+The budget lab starts from four lines that already run and are already wrong:
+the number of people is text rather than a number, so the multiplication
+silently produces nonsense instead of failing. The fix is one of `int`, `float`
+or `str`, and it is not on the last line.
 
-The budget lab starts from four lines where the number of people is text rather
-than a number, so the multiplication silently produces nonsense instead of
-failing. The fix is one of `int`, `float` or `str`, and it is not on the last
-line.
+The function lab starts from a decision table each learner wrote in the previous
+session, so the specification exists before the code. The repository lab starts
+from the file that lab produced.
 
-The guessing lab starts with the secret number and the first guesses already
-written, and grows into a `while` loop that counts its own tries. The count is
-compared with the claim made in the first session: halving never costs more than
-seven tries for a number up to 100.
+## Out of the browser
+
+The last hour leaves Colab. The function written in the previous block is
+downloaded as a `.py` file, moved into a folder made from the terminal, and run
+there. Then the folder becomes a repository: `git init -b main`, `add`, three
+commits with messages a stranger could read, and `git log --oneline`.
+
+Nothing goes online and no account is needed. The remote half of Git, with
+branches, pull requests and published pages, belongs to a later session.
+
+Prerequisite: git on every machine. On Windows, Git for Windows brings Git Bash,
+and the commands in the deck are written for Git Bash rather than PowerShell.
 
 ## Files
 
