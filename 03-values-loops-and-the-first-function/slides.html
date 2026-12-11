@@ -226,18 +226,58 @@ pre.code .hl{color:#FFD479}
         <li>Write one rule as if, elif and else, one branch per case</li>
         <li>Read a function by hand before running it</li>
         <li>Wrap one rule in a function with a name, parameters and a return</li>
-        <li>Save a folder of work as a repository on your own machine</li>
+        <li>Build a project folder with a clear shape, from the command line</li>
       </ol></div>
       <div class="col act"><h3>Activities</h3>
       <ol>
         <li>Dry run: last week's eight lines executed by hand, four numbers per pass</li>
         <li>Budget lab: a total that survives a number typed as text</li>
         <li>The decision table of the card, turned into one function</li>
-        <li>The first terminal: a folder made, a file run, a repository started</li>
-        <li>Handed in: a function, a trace on paper, and a repository with three commits</li>
+        <li>Ubuntu installed on Windows, and a project folder built command by command</li>
+        <li>Handed in: a function, a trace on paper, and the folder on the screen</li>
       </ol></div>
     </div>
     <div class="figcap">The same two lists come back at the end, ticked off or not.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">First thing, before anything else</div></div>
+  <div class="content">
+    <h2>One command now, Ubuntu by the break</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>Step one</b><p>Open PowerShell as administrator</p><small>Right click on the Start button, then Terminal (Admin) or Windows PowerShell (Admin).</small></div>
+      <div class="s"><b>Step two</b><p>Type the command, press enter</p><small>Then leave the window alone. The download runs by itself.</small></div>
+      <div class="s"><b>Step three</b><p>Restart at the break</p><small>At 15:45, not before. Ubuntu asks for a name and a password at the first start.</small></div>
+    </div>
+    <pre class="code" style="margin-top:26px;letter-spacing:.08em">wsl --install</pre>
+    <div class="figcap">Two hyphens before install, with no space between them. Ubuntu runs beside Windows, not instead of it. Nothing is replaced and nothing is erased. On a Mac there is nothing to install: the Terminal is already there.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">First thing, before anything else</div></div>
+  <div class="content">
+    <h2>The four ways it goes wrong</h2>
+    <div class="rule r"></div>
+    <div class="side">
+      <div>
+        <div class="cross"><code>wsl</code> is not recognised: the Windows on that machine is too old</div>
+        <div class="cross">It asks for a password it will not take: the window is not the administrator one</div>
+        <div class="cross">It stops on virtualisation: that switch lives in the BIOS, not today</div>
+        <div class="cross">It crawls: twenty machines are downloading at once, and it keeps going in the background</div>
+      </div>
+      <div>
+        <h3>The way round, for today</h3>
+        <div class="tick">Sit with a neighbour whose install worked</div>
+        <div class="tick">Or do the last hour inside Colab, where <code>!mkdir</code> and <code>!ls</code> run on a Linux machine in the browser</div>
+        <div class="tick">Either way nothing is lost: the folder gets built again at home in five minutes</div>
+      </div>
+    </div>
+    <div class="figcap">Hands up now, not at a quarter to five. Whatever is still broken at the break is sorted during the break.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -304,6 +344,24 @@ minutes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   <div class="content statement">
     <p>The loop repeats once per item,<br/>and never looks at the ice</p>
     <div class="after">Ten items in the list, ten passes, whatever the numbers do. That is why starting from 95 grams ends at minus 5: the list decides how many times, the lines decide what happens each time. The next session adds a second kind of loop, one that watches a value instead of counting items.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The Task Card, picked up</div></div>
+  <div class="content">
+    <h2>The card, on one page</h2>
+    <div class="rule"></div>
+    <table class="dt">
+      <tr><th>Box</th><th>What goes in it</th><th>The card of the cafe</th></tr>
+      <tr><td class="g">1. The problem</td><td>Who has it, and when. One sentence</td><td class="q">Every the next session the owner copies shift requests out of a group chat by hand</td></tr>
+      <tr><td class="g">2. The task</td><td>The one job the page does. One sentence</td><td class="q">Show the shifts of the week and let one person take one</td></tr>
+      <tr><td class="g">3. The records</td><td>The things the page remembers. Nouns, with their fields</td><td class="q">Shift: day, hour, taken by. Person: name, hours this week</td></tr>
+      <tr><td class="g">4. Three actions</td><td>Each one checkable, with the test that proves it</td><td class="q">Take a shift, free a shift, show who is missing</td></tr>
+      <tr><td class="g">5. One rule, every case</td><td>A decision table with one row per case</td><td class="q">Free or not, asked by how many, already on a shift</td></tr>
+    </table>
+    <div class="figcap">Nothing new is added to the card today. Anybody without one writes boxes 1 to 3 during the next lab, and uses the cafe card for the afternoon. The card is due, finished, on the next session.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -648,146 +706,87 @@ not available</pre>
   <div class="header"><div class="where">Next</div></div>
   <div class="content">
     <div class="rule"></div>
-    <h1>Out of the browser</h1>
-    <div class="sub">Fifty minutes. The code leaves Colab and lands in a folder on your own machine.</div>
+    <h1>Your own machine, and a folder with a shape</h1>
+    <div class="sub">Thirty minutes. A project is a folder, and a good folder can be read before it is opened.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
 
 <section class="slide">
-  <div class="header"><div class="where">Out of the browser</div></div>
+  <div class="header"><div class="where">Your own machine</div></div>
   <div class="content">
-    <h2>The work has to live somewhere</h2>
-    <div class="rule"></div>
-    <ul class="points">
-      <li>Colab keeps the notebook inside a Google account<span>Good for a first hour of Python, and not where a project lives.</span></li>
-      <li>From the next session the records arrive from files<span>A file sits in a folder on a disk, and that folder has a name you can type.</span></li>
-      <li>A folder that remembers its own history is called a repository<span>The first one is made today, on your own machine and nowhere else.</span></li>
-    </ul>
-    <div class="figcap">Putting a repository online needs an account and a few more commands. That part arrives later in the module.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Out of the browser</div></div>
-  <div class="content">
-    <h2>The window where commands are typed</h2>
+    <h2>Three commands, and where you are standing</h2>
     <div class="rule g"></div>
-    <div class="steps n3">
-      <div class="s"><b>macOS</b><p>Terminal</p><small>Spotlight, type Terminal, enter. A window with a prompt opens.</small></div>
-      <div class="s"><b>Windows</b><p>Git Bash</p><small>Installed with Git for Windows. Not PowerShell, so the commands below match.</small></div>
-      <div class="s"><b>Linux</b><p>Terminal</p><small>Whatever the distribution calls it. The commands are the same.</small></div>
-    </div>
-    <pre class="out" style="margin-top:28px">$ git --version
-$ python3 --version</pre>
-    <div class="figcap">Two version numbers come back. Anything that says <code>command not found</code> is a hand up, now and not later.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">Out of the browser</div></div>
-  <div class="content">
-    <h2>Four commands, and nothing else for now</h2>
-    <div class="rule"></div>
     <div class="side">
       <div>
         <pre class="out">$ pwd
-/Users/you
+/home/you
+$ ls
 $ mkdir its-project
 $ cd its-project
 $ pwd
-/Users/you/its-project
-$ ls</pre>
+/home/you/its-project</pre>
       </div>
       <div>
         <div class="tick"><code>pwd</code> prints the folder you are standing in</div>
-        <div class="tick"><code>ls</code> lists what is in it, and says nothing when it is empty</div>
-        <div class="tick"><code>cd</code> walks into a folder, <code>cd ..</code> walks back out</div>
-        <div class="tick"><code>mkdir</code> makes a new folder, here and now</div>
+        <div class="tick"><code>ls</code> lists what is there, and says nothing when it is empty</div>
+        <div class="tick"><code>cd</code> walks in, <code>cd ..</code> walks back out</div>
+        <div class="tick"><code>mkdir</code> makes a folder, right where you are standing</div>
       </div>
     </div>
-    <div class="figcap">The dollar sign is the prompt, printed by the terminal. It is never typed. Everything after it is.</div>
+    <div class="figcap">The dollar sign is printed by the terminal, it is never typed. On Ubuntu the home folder is <code>/home/you</code>, and that is where everything of this course will live.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
 
 <section class="slide">
-  <div class="header"><div class="where">Out of the browser</div></div>
+  <div class="header"><div class="where">A folder with a shape</div></div>
   <div class="content">
-    <h2>From the notebook to a file</h2>
-    <div class="rule g"></div>
-    <div class="side">
-      <div>
-        <pre class="out">$ mv ~/Downloads/rules.py .
-$ ls
-rules.py
-$ python3 rules.py
-assign it
-earliest message wins
-not available</pre>
-      </div>
-      <div>
-        <div class="tick">In Colab: File, then Download, then Download .py</div>
-        <div class="tick"><code>mv</code> moves the file, and the dot means right here</div>
-        <div class="tick"><code>python3 rules.py</code> runs the file top to bottom</div>
-        <div class="tick">On Windows the last one is <code>python rules.py</code></div>
-      </div>
-    </div>
-    <div class="figcap">The same function as an hour ago, the same three answers, and no browser anywhere in the picture.</div>
-  </div>
-  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
-</section>
-
-<section class="slide">
-  <div class="header"><div class="where">A folder that remembers</div></div>
-  <div class="content">
-    <h2>Three commands make the first save point</h2>
+    <h2>Four names, chosen once and kept</h2>
     <div class="rule"></div>
     <div class="side">
       <div>
-        <pre class="out">$ git init -b main
-Initialized empty Git repository
-in /Users/you/its-project/.git/
-$ git status
-On branch main
-
-No commits yet
-
-Untracked files:
-	rules.py</pre>
+        <pre class="out">its-project/
+    README.md
+    data/
+    docs/
+    src/</pre>
       </div>
       <div>
-        <pre class="out">$ git add rules.py
-$ git commit -m "the rule of the cafe, first version"
-[main (root-commit) 835ba03] the rule of the cafe,
- first version
- 1 file changed, 15 insertions(+)
- create mode 100644 rules.py</pre>
-        <div class="tick" style="margin-top:24px"><code>add</code> chooses what goes in</div>
-        <div class="tick"><code>commit</code> writes it down, with a message</div>
+        <div class="tick"><code>README.md</code> says what the project is, in one page</div>
+        <div class="tick"><code>data/</code> holds the records, as files</div>
+        <div class="tick"><code>src/</code> holds the Python</div>
+        <div class="tick"><code>docs/</code> holds the Task Card and the decision table</div>
       </div>
     </div>
-    <div class="figcap">Untracked means the folder has noticed the file and is not following it yet. The hint lines of <code>git status</code> are cut here for space, and they say exactly this.</div>
+    <div class="figcap">This shape is not an opinion: it is what a reader, a tool, and a public repository all expect to find. The folder built today is already the one that goes online later in the module.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
 
 <section class="slide">
-  <div class="header"><div class="where">A folder that remembers</div></div>
+  <div class="header"><div class="where">A folder with a shape</div></div>
   <div class="content">
-    <h2>The history, one line each</h2>
-    <div class="rule g"></div>
-    <pre class="out">$ git log --oneline
-a74bdbd add the row about somebody already on a shift
-e2d5964 add the row about nobody asking
-1f7f9fa the rule of the cafe, first version</pre>
-    <ul class="points" style="margin-top:26px">
-      <li>A commit is a save point with a message<span>Written by a person, for a person, including yourself at the end of the module.</span></li>
-      <li>The short code names it, and never changes<span>Any one of those three states can be brought back later.</span></li>
-      <li>Nothing has left your machine<span>No account, no internet, no upload. The folder is simply honest about its past.</span></li>
-    </ul>
+    <h2>Names with no spaces, and the reason</h2>
+    <div class="rule r"></div>
+    <div class="side">
+      <div>
+        <pre class="out">$ mkdir data docs src
+$ echo "# Shift planner" &gt; README.md
+$ ls
+README.md  data  docs  src
+$ cat README.md
+# Shift planner</pre>
+      </div>
+      <div>
+        <pre class="out">$ cd my project
+<span style="color:#C93042">bash: cd: my: No such file or directory</span></pre>
+        <div class="tick" style="margin-top:22px">A space separates two arguments, so <code>my project</code> is two things</div>
+        <div class="tick">Lowercase, no accents, a hyphen where a space would go</div>
+        <div class="tick">English names: the folder will be read by people who are not in this room</div>
+      </div>
+    </div>
+    <div class="figcap">One <code>mkdir</code> makes three folders at once. The arrow in <code>echo</code> sends the text into a file instead of onto the screen.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -795,16 +794,16 @@ e2d5964 add the row about nobody asking
 <section class="slide">
   <div class="header"><div class="where">Lab</div></div>
   <div class="content">
-    <div class="task"><b>Thirty minutes</b>
-      <p>Your first repository</p>
+    <div class="task"><b>Twenty minutes</b>
+      <p>Build the folder of your project</p>
       <ol>
-        <li>Open the terminal and run the two version checks. Hands up on anything missing</li>
-        <li>Make a folder called <code>its-project</code> in your home folder, and go into it</li>
-        <li>Download your notebook from Colab as .py, move it into the folder, run it there</li>
-        <li><code>git init -b main</code>, then <code>git add</code>, then a first commit whose message a stranger could read</li>
-        <li>Change one line, commit again, twice. Then <code>git log --oneline</code></li>
+        <li>Open Ubuntu, run <code>pwd</code>, and say out loud where you are standing</li>
+        <li>Make <code>its-project</code> in your home folder and go into it</li>
+        <li>Make <code>data</code>, <code>docs</code> and <code>src</code> with one command</li>
+        <li>Write a README with one line: the name of your app, from box 2 of your card</li>
+        <li><code>ls</code> and <code>cat README.md</code>, then show the screen to your neighbour</li>
       </ol>
-      <div class="meta">Nothing goes online today, and no account is needed. The folder stays on your machine, already in the shape that GitHub expects later in the module.</div>
+      <div class="meta">Last step, for whoever gets there: download today's notebook from Colab as .py and put it in <code>src</code>. From Ubuntu the Windows downloads folder is <code>/mnt/c/Users/yourname/Downloads</code>.</div>
     </div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
@@ -819,9 +818,9 @@ e2d5964 add the row about nobody asking
       <div class="s"><b>One</b><p>The budget, fixed</p><small>The right total, and one readable line printed.</small></div>
       <div class="s"><b>Two</b><p>One function of your card</p><small>Called once per row of your decision table.</small></div>
       <div class="s"><b>Three</b><p>The trace on paper</p><small>Photographed and attached, as it was written by hand.</small></div>
-      <div class="s"><b>Four</b><p>Three commits</p><small>The output of git log, copied as text.</small></div>
+      <div class="s"><b>Four</b><p>The folder, built</p><small>A photo of the screen after ls, with the four names in it.</small></div>
     </div>
-    <div class="figcap">The notebook is handed in once, with both cells inside it. The repository stays on your machine: only its history is handed in, as three lines of text.</div>
+    <div class="figcap">The notebook is handed in once, with both cells inside it. The folder stays on your machine: only the photo of the screen is handed in.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
@@ -839,15 +838,15 @@ e2d5964 add the row about nobody asking
         <li class="done">Write one rule as if, elif and else, one branch per case</li>
         <li class="done">Read a function by hand before running it</li>
         <li class="done">Wrap one rule in a function with a name, parameters and a return</li>
-        <li class="done">Save a folder of work as a repository on your own machine</li>
+        <li class="done">Build a project folder with a clear shape, from the command line</li>
       </ol></div>
       <div class="col act"><h3>Activities</h3>
       <ol>
         <li class="done">Dry run: last week's eight lines executed by hand, four numbers per pass</li>
         <li class="done">Budget lab: a total that survives a number typed as text</li>
         <li class="done">The decision table of the card, turned into one function</li>
-        <li class="done">The first terminal: a folder made, a file run, a repository started</li>
-        <li class="done">Handed in: a function, a trace on paper, and a repository with three commits</li>
+        <li class="done">Ubuntu installed on Windows, and a project folder built command by command</li>
+        <li class="done">Handed in: a function, a trace on paper, and the folder on the screen</li>
       </ol></div>
     </div>
     <div class="figcap">Anything on this page that is still not true for you belongs in the muddy point.</div>
@@ -873,14 +872,14 @@ e2d5964 add the row about nobody asking
 <section class="slide">
   <div class="header"><div class="where">Before the next session</div></div>
   <div class="content">
-    <h2>Two small things</h2>
+    <h2>Three small things</h2>
     <div class="rule"></div>
     <ul class="points">
       <li>Write a second function for another rule of your card, and trace one call by hand<span>The trace is worth more than the code. Bring the paper.</span></li>
-      <li>Change one line of the file, commit it, and bring the output of git log<span>Three lines of history on the next session, four on the next session. The habit is the point.</span></li>
+      <li>Finish the Task Card, all five boxes<span>the next session works on your records, so the card has to be done, not started.</span></li>
       <li>Write down, in one line, where the records of your app would come from<span>A file, a form, a page, a person typing. the next session starts from those records.</span></li>
     </ul>
-    <div class="figcap">the next session is a full day, morning and afternoon, and the records of your card stop being imaginary.</div>
+    <div class="figcap">Whoever could not install Ubuntu today: try again at home, and write down the message it gives. the next session is a full day, morning and afternoon, and the records of your card stop being imaginary.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>

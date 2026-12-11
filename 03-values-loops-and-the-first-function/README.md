@@ -10,33 +10,40 @@ arrives. Python still runs in Google Colab, in the browser.
 - Write one rule as if, elif and else, one branch per case
 - Read a function by hand before running it
 - Wrap one rule in a function with a name, parameters and a return
-- Save a folder of work as a repository on your own machine
+- Build a project folder with a clear shape, from the command line
 
 ## Activities
 
 - Dry run: the eight lines of the previous session executed by hand, four numbers per pass
 - Budget lab: a total that survives a number typed as text
 - The decision table of the card, turned into one function
-- The first terminal: a folder made, a file run, a repository started
-- Handed in: a function, a trace on paper, and a repository with three commits
+- A Linux shell installed, and a project folder built command by command
+- Handed in: a function, a trace on paper, and the folder on the screen
 
 ## Running order
 
 | Minutes | Block |
 |---|---|
+| 10 | The shell: the install started now, left running |
 | 15 | Dry run: the eight lines executed by hand, no laptops |
+| 10 | The Task Card on one page, for whoever has not got one |
 | 15 | Values: the glued sum, the type error, three conversions |
 | 30 | Lab: the field trip budget, from a start already written |
 | 20 | One rule written as if, elif and else |
-| 10 | Break |
+| 10 | Break, and the restart that finishes the install |
 | 25 | Functions: read by hand first, then def and return |
 | 30 | Lab: one rule of the card, one function |
-| 20 | The terminal and the first repository, typed along |
-| 30 | Lab: your first repository |
+| 10 | The terminal, and the shape of a project folder |
+| 20 | Lab: build the folder of your project |
 | 10 | Handed in, the three questions |
 
-Of the 210 minutes, 125 are hands on the keyboard or on paper. Every command in
+Of the 210 minutes, 115 are hands on the keyboard or on paper. Every command in
 the terminal block is typed by everybody as it appears, not watched.
+
+The install runs in the background, which is the point of its position: the
+command goes in ten minutes into the session, the download runs through three
+blocks of other work, and the restart happens at the break. Started at the end
+instead, it eats the hour it was meant to fill.
 
 ## The dry run instead of a game
 
@@ -68,21 +75,25 @@ silently produces nonsense instead of failing. The fix is one of `int`, `float`
 or `str`, and it is not on the last line.
 
 The function lab starts from a decision table each learner wrote in the previous
-session, so the specification exists before the code. The repository lab starts
-from the file that lab produced.
+session, so the specification exists before the code. The folder lab starts from
+a shape given on the slide, not from a naming decision made under time.
 
 ## Out of the browser
 
-The last hour leaves Colab. The function written in the previous block is
-downloaded as a `.py` file, moved into a folder made from the terminal, and run
-there. Then the folder becomes a repository: `git init -b main`, `add`, three
-commits with messages a stranger could read, and `git log --oneline`.
+The last half hour leaves Colab for a terminal. On Windows machines a Linux
+shell is installed first, so that one set of commands works for the whole room
+whatever the laptops are.
 
-Nothing goes online and no account is needed. The remote half of Git, with
-branches, pull requests and published pages, belongs to a later session.
+Four commands are enough for the day: `pwd`, `ls`, `cd`, `mkdir`. They build one
+folder with a fixed shape, `README.md` beside `data/`, `docs/` and `src/`, which
+is what a reader, a tool and a public repository all expect to find. Names are
+lowercase, English, and have no spaces, and the reason is shown rather than
+asserted: a space separates two arguments, so `cd my project` fails in front of
+the room.
 
-Prerequisite: git on every machine. On Windows, Git for Windows brings Git Bash,
-and the commands in the deck are written for Git Bash rather than PowerShell.
+No version control today: the commits need a session with more hours. The folder
+built here is the one that goes online later in the module, which is why the
+names are fixed now.
 
 ## Files
 
