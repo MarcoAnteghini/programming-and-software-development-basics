@@ -125,6 +125,19 @@ names are fixed now.
 
 - `slides.html`, the deck, one file, no dependencies
 - `slides.pdf`, the same deck for printing or reading offline
+- `notebook.ipynb`, the notebook of the session, with nothing solved
+
+## The notebook
+
+[Open it in Colab](https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/03-values-loops-and-the-first-function/notebook.ipynb)
+
+That link opens a copy of its own for whoever clicks it, with no account to grant
+and nothing shared. The first thing to do inside it is `File`, then `Save a copy
+in Drive`, or nothing typed in it is kept. It can also be downloaded from this
+folder and run locally with Jupyter.
+
+Thirteen code cells, all of them run before publication. One fails on purpose and
+the notebook says so: reading the message is the exercise.
 
 The deck closes on the end-of-session form, projected while the room fills it
 in. Three questions, anonymous: the most interesting part, the muddy point, and
