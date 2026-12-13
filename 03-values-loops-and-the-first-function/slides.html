@@ -195,6 +195,7 @@ pre.code .hl{color:#FFD479}
   .trace{width:100%;border-collapse:collapse;margin-top:10px;font-size:24px;
     font-family:'SF Mono',Menlo,Consolas,monospace}
   .trace td{padding:12px 18px 12px 0;border-bottom:1px solid var(--line);color:var(--navy)}
+  .recall{font-size:22px;line-height:1.5;color:var(--muted);margin:0 0 22px;max-width:1180px}
   .trace td.lab{font-family:inherit;font-size:19px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 
   .header{justify-content:flex-start}
@@ -475,6 +476,26 @@ total = cost_per_person * people
       </div>
     </div>
     <div class="figcap">No exercise in this course starts from a blank page. It starts from something that runs and is wrong.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One rule, four branches</div></div>
+  <div class="content">
+    <h2>The cafe, and the rule that forgot a case</h2>
+    <div class="rule"></div>
+    <div class="recall">Eight students work there part time. Every the next session the owner posts the shifts of the week in the group chat, reads the answers one by one and copies the names into a table by hand.</div>
+    <div class="prompt" style="margin-top:0">If the shift is free, assign it to whoever asked first.</div>
+    <table class="dt" style="margin-top:22px">
+      <tr><th>Shift is free</th><th>Asked by</th><th>Already on a shift</th><th>Decision</th></tr>
+      <tr><td>yes</td><td>one person</td><td>no</td><td class="g">assign it</td></tr>
+      <tr><td>yes</td><td>one person</td><td>yes</td><td class="r">refuse, say why</td></tr>
+      <tr><td>yes</td><td>two people</td><td>no</td><td class="g">earliest message wins</td></tr>
+      <tr><td>yes</td><td>nobody</td><td>&ndash;</td><td class="r">leave it open, flag it</td></tr>
+      <tr><td>no</td><td>&ndash;</td><td>&ndash;</td><td class="r">not available</td></tr>
+    </table>
+    <div class="figcap">The sentence above is not wrong, it is incomplete: it says nothing about two people answering at the same second, about the first of them already having a shift, or about nobody answering. The last row is the one the room found. This table is the example of the whole afternoon.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>

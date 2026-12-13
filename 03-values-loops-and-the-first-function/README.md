@@ -26,10 +26,10 @@ arrives. Python still runs in Google Colab, in the browser.
 |---|---|
 | 10 | The shell: the install started now, left running |
 | 15 | Dry run: the eight lines executed by hand, no laptops |
-| 10 | The Task Card on one page, for whoever has not got one |
+| 5 | The task card on one page, for whoever has not got one |
 | 15 | Values: the glued sum, the type error, three conversions |
 | 30 | Lab: the field trip budget, from a start already written |
-| 20 | One rule written as if, elif and else |
+| 25 | The worked example recalled, then its table as if, elif and else |
 | 10 | Break, and the restart that finishes the install |
 | 25 | Functions: read by hand first, then def and return |
 | 30 | Lab: one rule of the card, one function |
@@ -44,6 +44,14 @@ The install runs in the background, which is the point of its position: the
 command goes in ten minutes into the session, the download runs through three
 blocks of other work, and the restart happens at the break. Started at the end
 instead, it eats the hour it was meant to fill.
+
+## The worked example, recalled before it is used
+
+The decision table of the previous session carries the whole afternoon: the
+branches block, the function block and the notebook all run on it. A class three
+days later does not remember it well enough to use it, so one slide puts it back
+in full before any code: the situation, the rule as it was first written, and
+every row of the table including the one the room found missing.
 
 ## The dry run instead of a game
 
