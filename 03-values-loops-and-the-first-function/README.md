@@ -28,14 +28,14 @@ arrives. Python still runs in Google Colab, in the browser.
 | 15 | Dry run: the eight lines executed by hand, no laptops |
 | 5 | The task card on one page, for whoever has not got one |
 | 15 | Values: the glued sum, the type error, three conversions |
-| 30 | Lab: the field trip budget, from a start already written |
+| 30 | Lab: the field trip budget, and the star explained after it |
 | 25 | The worked example recalled, then its table as if, elif and else |
 | 10 | Break, and the restart that finishes the install |
 | 25 | Functions: read by hand first, then def and return |
 | 30 | Lab: one rule of the card, one function |
 | 10 | The terminal, and the shape of a project folder |
 | 20 | Lab: build the folder of your project |
-| 10 | Handed in, the three questions |
+| 10 | Handed in, what to bring, then the form filled in the room |
 
 Of the 210 minutes, 115 are hands on the keyboard or on paper. Every command in
 the terminal block is typed by everybody as it appears, not watched.
@@ -44,6 +44,18 @@ The install runs in the background, which is the point of its position: the
 command goes in ten minutes into the session, the download runs through three
 blocks of other work, and the restart happens at the break. Started at the end
 instead, it eats the hour it was meant to fill.
+
+## The debrief comes after the lab, not before
+
+The broken cell multiplies a number by a text, so Python repeats the text instead
+of multiplying, and the total prints without any error at all. The slide before
+the lab hints at it, the slide after it answers: a class told in advance that
+`10 * '23'` repeats the text has nothing left to find. The debrief sits in the
+last two minutes of the lab block, so the running order does not move.
+
+The pair of mistakes is the point of the hour. `'3' + 1` refuses and names both
+kinds in red. `10 * '23'` accepts and says nothing, and a wrong total that prints
+quietly is harder to catch than an error.
 
 ## The worked example, recalled before it is used
 
@@ -107,6 +119,11 @@ names are fixed now.
 
 - `slides.html`, the deck, one file, no dependencies
 - `slides.pdf`, the same deck for printing or reading offline
+
+The deck closes on the end-of-session form, projected while the room fills it
+in. Three questions, anonymous: the most interesting part, the muddy point, and
+the session from 1 to 5. Filled in the room it comes back usable; sent home it
+comes back empty or polite.
 
 Every line of Python in the deck was run before being put there, and every
 output was copied from the real run.

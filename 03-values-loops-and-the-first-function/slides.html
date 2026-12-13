@@ -481,6 +481,34 @@ total = cost_per_person * people
 </section>
 
 <section class="slide">
+  <div class="header"><div class="where">The budget, explained</div></div>
+  <div class="content">
+    <h2>The star has two jobs as well</h2>
+    <div class="rule r"></div>
+    <div class="side">
+      <div>
+        <pre class="out">&gt;&gt;&gt; 10 * 23
+230
+&gt;&gt;&gt; 10 * '23'
+'23232323232323232323'
+&gt;&gt;&gt; len(10 * '23')
+20
+&gt;&gt;&gt; type(10 * '23')
+&lt;class 'str'&gt;</pre>
+      </div>
+      <div>
+        <h3>The two jobs</h3>
+        <div class="recall" style="font-size:24px;color:var(--navy);margin-bottom:24px">With two numbers the star multiplies. With a number and a text it repeats the text, that many times over.</div>
+        <div class="cross">So the total was never a price: it was twenty characters</div>
+        <div class="tick">The fix: <code>10 * int(people)</code> gives 230, and <code>12.5 * int(people)</code> gives 287.5</div>
+      </div>
+    </div>
+    <div class="figcap">The plus sign refused and said so. The star accepted and said nothing, which is worse: a wrong number that prints quietly is harder to catch than an error. Reading the kind of a value, before trusting the result, is the habit this hour is for.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
   <div class="header"><div class="where">One rule, four branches</div></div>
   <div class="content">
     <h2>The cafe, and the rule that forgot a case</h2>
@@ -910,6 +938,18 @@ $ cat README.md
   <div class="content statement">
     <p>Next: records, files<br/>and the first real errors</p>
     <div class="after">Many records in one box, a record with named fields, and the same records read from a file on the disk instead of from inside the code. The second kind of loop arrives with them, the one that watches a condition instead of counting items.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Before anybody leaves</div></div>
+  <div class="content">
+    <div class="rule"></div>
+    <h1>Three questions, two minutes,<br/>while everyone is still here</h1>
+    <div class="sub" style="margin-top:26px;max-width:1150px">The form is the first link in the course space. It is anonymous, and the answers are read this evening.</div>
+    <div class="sub" style="margin-top:38px;max-width:1150px;color:#FFF;font-weight:600">The most interesting part &nbsp;&middot;&nbsp; The muddy point &nbsp;&middot;&nbsp; The lesson from 1 to 5</div>
+    <div class="sub" style="margin-top:44px;max-width:1150px">Twenty answers arrived last time, and they changed this lesson: the slow run by hand at the start, the example put back on the screen in full, and one notebook instead of three. The muddy point is the one that does the work, so a question written badly is worth more than a blank.</div>
   </div>
   <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
 </section>
