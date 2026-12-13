@@ -28,7 +28,7 @@ arrives. Python still runs in Google Colab, in the browser.
 | 15 | Dry run: the eight lines executed by hand, no laptops |
 | 5 | The task card on one page, for whoever has not got one |
 | 15 | Values: the glued sum, the type error, three conversions |
-| 30 | Lab: the field trip budget, and the star explained after it |
+| 30 | The trip, the budget lab, and the star explained after it |
 | 25 | The worked example recalled, then its table as if, elif and else |
 | 10 | Break, and the restart that finishes the install |
 | 25 | Functions: read by hand first, then def and return |
@@ -88,6 +88,12 @@ The same order is asked of the learners in the last lab: the function is written
 on paper first, one call is traced by hand, and only then is anything typed.
 
 ## Nothing starts from a blank page
+
+Both labs start from a situation told before any code. The budget lab is a class
+trip: a form went round asking who is coming, twenty three said yes, the ticket
+is ten euro a head and the bus is one price for the whole group. A form hands
+back every answer as text, even the answers that look like numbers, which is
+where the broken line comes from.
 
 The budget lab starts from four lines that already run and are already wrong:
 the number of people is text rather than a number, so the multiplication
