@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Session 4. Records, files, and the loop that stops</title>
+<style>
+
+
+:root{
+  --navy:#2B3656;
+  --green:#77B165;
+  --red:#C93042;
+  --text:#4A5468;
+  --muted:#8A94A6;
+  --line:#DCE1E9;
+  --bg:#FFFFFF;
+  --soft:#F4F6FA;
+  --pad:120px;
+  --head:56px;
+  --foot:52px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1E2432;
+  font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:var(--text);
+  -webkit-font-smoothing:antialiased}
+.shell{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.deck{position:absolute;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .2s ease;background:var(--bg)}
+.slide.active{opacity:1;pointer-events:auto}
+
+
+.header{position:absolute;top:0;left:0;right:0;height:var(--head);
+  display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad) 0}
+.header .where{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.header img{height:30px}
+
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:30px;width:auto}
+.logos img.its{height:40px}
+.logos::before{content:'';display:none}
+.logos .sep{width:1px;height:26px;background:var(--line)}
+.footer{position:absolute;left:0;right:0;bottom:0;height:var(--foot);
+  display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);
+  border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.content{position:absolute;left:var(--pad);right:var(--pad);
+  top:calc(var(--head) + 46px);bottom:calc(var(--foot) + 30px);
+  display:flex;flex-direction:column;justify-content:center}
+
+
+h1{font-size:76px;line-height:1.02;letter-spacing:-.03em;font-weight:800;color:var(--navy);margin:0}
+h2{font-size:54px;line-height:1.06;letter-spacing:-.025em;font-weight:800;color:var(--navy);margin:0 0 18px}
+.sub{font-size:26px;line-height:1.35;font-weight:500;color:var(--text);margin:0 0 20px;max-width:1150px}
+.rule{width:72px;height:6px;border-radius:6px;background:var(--navy);margin:0 0 34px}
+.rule.g{background:var(--green)}
+.rule.r{background:var(--red)}
+.eyebrow{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--green);margin:0 0 14px}
+.eyebrow.r{color:var(--red)}
+
+
+.hero{height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero img.mark{height:76px;align-self:flex-start;margin-bottom:46px}
+.hero .marks{display:flex;align-items:center;gap:40px;margin-bottom:46px}
+.hero .marks img{height:70px;width:auto}
+.hero .marks img.its{height:80px}
+.hero .marks .sep{width:1px;height:58px;background:var(--line)}
+.hero h1{max-width:1280px}
+.hero .tag{margin-top:26px;font-size:30px;font-weight:600;color:var(--text)}
+.hero .who{margin-top:52px;font-size:22px;color:var(--muted);line-height:1.6}
+.hero .who b{color:var(--navy);font-weight:700;font-size:24px}
+
+
+.statement{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.statement p{font-size:62px;line-height:1.12;letter-spacing:-.025em;font-weight:800;color:var(--navy);margin:0;max-width:1300px}
+.statement .after{margin-top:34px;font-size:28px;font-weight:500;color:var(--text);max-width:1100px}
+
+
+.ask{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ask p{font-size:58px;line-height:1.14;font-weight:800;color:var(--navy);margin:0;max-width:1250px}
+.ask .note{margin-top:38px;font-size:24px;color:var(--muted)}
+
+
+ul.points{list-style:none;padding:0;margin:0}
+ul.points li{font-size:32px;line-height:1.35;color:var(--navy);font-weight:600;
+  padding:0 0 0 44px;margin:0 0 28px;position:relative}
+ul.points li::before{content:'';position:absolute;left:0;top:14px;width:20px;height:6px;
+  border-radius:6px;background:var(--green)}
+ul.points li span{display:block;font-size:22px;font-weight:400;color:var(--text);margin-top:8px}
+
+
+.steps{display:grid;gap:26px;margin-top:10px}
+.steps.n3{grid-template-columns:repeat(3,1fr)}
+.steps.n4{grid-template-columns:repeat(4,1fr)}
+.steps .s{border-top:5px solid var(--navy);padding:18px 0 0}
+.steps .s:nth-child(even){border-top-color:var(--green)}
+.steps .s b{display:block;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.steps .s p{margin:0;font-size:25px;line-height:1.3;color:var(--navy);font-weight:600}
+.steps .s small{display:block;margin-top:10px;font-size:19px;line-height:1.35;color:var(--text);font-weight:400}
+
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;height:100%;align-content:start}
+.two.fit{height:auto;align-content:center}
+.two h3{font-size:24px;margin:0 0 16px;color:var(--navy);font-weight:800;letter-spacing:.02em}
+.two p,.two li{font-size:23px;line-height:1.45;margin:0 0 12px}
+.two ul{padding-left:22px;margin:0}
+.col.soft{background:var(--soft);border-radius:12px;padding:30px 34px}
+
+
+pre.code{background:var(--navy);color:#E6EBF5;border-radius:12px;padding:28px 32px;margin:0;
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:22px;line-height:1.6;overflow:hidden}
+pre.code .c{color:#9AA8C4}
+pre.code .k{color:var(--green)}
+pre.code .hl{color:#FFD479}
+
+
+.task{background:var(--soft);border-left:8px solid var(--green);border-radius:12px;padding:34px 40px}
+.task b{display:block;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.task p{margin:0 0 14px;font-size:30px;line-height:1.3;color:var(--navy);font-weight:700}
+.task ol{margin:16px 0 0;padding-left:26px}
+.task li{font-size:22px;line-height:1.5;margin-bottom:8px}
+.task .meta{margin-top:22px;font-size:19px;color:var(--muted)}
+
+
+.prompt{background:#FFF;border:2px dashed var(--navy);border-radius:12px;padding:30px 36px;
+  font-family:'SF Mono',Menlo,Consolas,monospace;font-size:26px;line-height:1.5;color:var(--navy)}
+
+
+.check{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.check .box{border-top:6px solid var(--navy);padding:22px 0 0}
+.check .box.b2{border-top-color:var(--red)}
+.check .box b{display:block;font-size:30px;color:var(--navy);margin-bottom:12px;font-weight:800}
+.check .box p{font-size:22px;line-height:1.45;margin:0 0 10px}
+
+
+.path{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:4px}
+.path .col h3{font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--navy);color:var(--navy)}
+.path .col.act h3{border-bottom-color:var(--green);color:var(--green)}
+.path ol{list-style:none;counter-reset:p;padding:0;margin:0}
+.path li{font-size:23px;line-height:1.35;color:var(--navy);font-weight:600;
+  padding:0 0 0 38px;margin:0 0 18px;position:relative;counter-increment:p}
+.path li::before{content:counter(p);position:absolute;left:0;top:1px;width:26px;height:26px;
+  border-radius:50%;background:var(--soft);color:var(--muted);font-size:15px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.path .col.act li::before{background:#E9F3E5;color:var(--green)}
+.path li.done{color:var(--muted);font-weight:500}
+.path li.done::before{content:'\2713';background:var(--green);color:#fff;font-size:15px}
+
+
+.slide.dark{background:var(--navy)}
+.slide.dark h1,.slide.dark h2,.slide.dark .statement p,.slide.dark .ask p{color:#FFF}
+.slide.dark .sub,.slide.dark .footer,.slide.dark .header .where{color:#AEB7C9}
+.slide.dark .footer{border-top-color:rgba(255,255,255,.18)}
+.slide.dark .logos .sep,.slide.dark .marks .sep{background:rgba(255,255,255,.3)}
+.slide.dark .rule{background:var(--green)}
+
+
+.nav{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;
+  font-size:14px;color:#AEB7C9;font-family:Arial,sans-serif}
+.nav button{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{background:#fff;width:1600px;height:auto;overflow:visible}
+  .nav{display:none}
+  .shell{position:static;display:block;inset:auto}
+  .deck{position:static;transform:none!important;width:1600px;height:auto}
+  .slide{opacity:1!important;position:relative;inset:auto;width:1600px;height:900px;
+    page-break-after:always;break-after:page;pointer-events:auto;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck>section.slide:last-of-type{page-break-after:auto;break-after:auto}
+}
+
+</style>
+<style>
+  .figcap{margin-top:28px;font-size:21px;color:var(--muted);text-align:center}
+  table.dt{width:100%;border-collapse:collapse;margin-top:10px;font-size:23px}
+  table.dt th{text-align:left;font-size:16px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);font-weight:800;padding:0 16px 12px 0;border-bottom:3px solid var(--navy)}
+  table.dt td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);color:var(--navy);font-weight:600}
+  table.dt td.g{color:var(--green)}
+  table.dt td.r{color:var(--red)}
+  table.dt td.q{font-weight:400;font-size:20px;color:var(--text);font-style:italic}
+  table.dt td.m{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:21px}
+  table.dt tr.open td{color:var(--muted)}
+  table.dt tr.open td:first-child{color:var(--navy)}
+  pre.out{background:#F4F6FA;border-left:6px solid var(--muted);border-radius:10px;padding:20px 24px;margin:0;
+    font-family:'SF Mono',Menlo,Consolas,monospace;font-size:21px;line-height:1.5;color:var(--text)}
+  pre.out.err{border-left-color:var(--red)}
+  .side{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .side h3{font-size:17px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+    color:var(--muted);margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--navy)}
+  .tick{font-size:24px;line-height:1.45;color:var(--navy);font-weight:600;margin-bottom:14px;padding-left:38px;position:relative}
+  .tick::before{content:'\2713';position:absolute;left:0;top:0;color:var(--green);font-weight:800}
+  .cross{font-size:24px;line-height:1.45;color:var(--muted);font-weight:500;margin-bottom:14px;padding-left:38px;position:relative}
+  .cross::before{content:'\2717';position:absolute;left:0;top:0;color:var(--red);font-weight:800}
+  .trace{width:100%;border-collapse:collapse;margin-top:10px;font-size:24px;
+    font-family:'SF Mono',Menlo,Consolas,monospace}
+  .trace td{padding:11px 18px 11px 0;border-bottom:1px solid var(--line);color:var(--navy)}
+  .trace td.lab{font-family:inherit;font-size:19px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .recall{font-size:22px;line-height:1.5;color:var(--muted);margin:0 0 22px;max-width:1180px}
+  .scor{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:10px}
+  .scor .s{background:#F4F7FB;border-radius:14px;padding:22px 24px}
+  .scor .s b{display:block;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .scor .s p{margin:0;font-size:25px;font-weight:700;color:var(--navy);line-height:1.3}
+  .scor .s small{display:block;margin-top:10px;font-size:19px;color:var(--muted);font-weight:400;line-height:1.4}
+  .scor .s.one{background:#EDF5EA}
+.link{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:23px;line-height:1.45;
+  color:var(--navy);background:#F4F7FB;border:2px solid var(--navy);border-radius:12px;
+  padding:16px 22px;margin:0 0 16px;word-break:break-all;letter-spacing:.01em}
+.link b{font-weight:800;color:var(--green)}
+.link.dk{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#FFF}
+.link.dk b{color:#8FD6A8}
+
+  .header{justify-content:flex-start}
+</style>
+
+<body>
+<div class="shell"><div class="deck" id="deck">
+
+<section class="slide">
+  <div class="content hero">
+    
+    <h1>Records, files,<br/>and the loop that stops</h1>
+    <div class="tag">Day 4. Many things in one box, each one with named fields, kept in a file.</div>
+    
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span>Session 4</span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Learning path</div></div>
+  <div class="content">
+    <div class="eyebrow">Session 4 of 13</div>
+    <h2>Today in two lists</h2>
+    <div class="rule"></div>
+    <div class="path">
+      <div class="col"><h3>Objectives</h3>
+      <ol>
+        <li>Hold many records in a list, and reach any one of them</li>
+        <li>Describe one record as a dictionary with named fields</li>
+        <li>Read records from a file, and write a result back to a file</li>
+        <li>Write a loop that stops on a condition instead of counting items</li>
+        <li>Read a traceback and point at the line that broke</li>
+      </ol></div>
+      <div class="col act"><h3>Activities</h3>
+      <ol>
+        <li>Challenge, row against row: five faults in one rule, and six tests to pass</li>
+        <li>List lab: the real records of your task, counted and filtered</li>
+        <li>Dictionary lab: one record per line, printed by field name</li>
+        <li>File lab: records read from a file, a result written back and reopened</li>
+        <li>Challenge, row against row: the trip closed off, checked on a file you never saw</li>
+      </ol></div>
+    </div>
+    <div class="figcap">The same two lists come back at the end, ticked off or not.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Opening game</div></div>
+  <div class="content statement">
+    <p>A pile of cards,<br/>and one question</p>
+    <div class="after">Twelve minutes, no laptops. One volunteer holds the cards and does exactly what the room says, one card at a time.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Opening game</div></div>
+  <div class="content">
+    <h2>Round one: how many worked more than eight hours?</h2>
+    <div class="rule g"></div>
+    <div class="side" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="tick">Each card holds one person: a name, then two numbers</div>
+        <div class="tick">The volunteer reads one card at a time, out loud</div>
+        <div class="tick">The room may only give instructions, never look</div>
+        <div class="tick">The answer has to be a number, and it has to be right</div>
+      </div>
+      <div>
+        <pre class="out">Ana      3    6
+Beppe    1    9
+Carla    5    4
+Dario    2   11</pre>
+      </div>
+    </div>
+    <div class="figcap">The instruction that works sounds like this: take the second number, and if it is bigger than eight, count it.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Opening game</div></div>
+  <div class="content">
+    <h2>Round two: the same question, new cards</h2>
+    <div class="rule r"></div>
+    <div class="side" style="grid-template-columns:1fr 1fr">
+      <div>
+        <pre class="out">Ana      3   12   6
+Beppe    1    7   9
+Carla    5    3   4
+Dario    2    8  11</pre>
+      </div>
+      <div>
+        <div class="recall" style="font-size:25px;color:var(--navy);font-weight:600">A day of the month was added to every card, in the middle.</div>
+        <div class="cross">The old instruction still runs</div>
+        <div class="cross">It gives an answer, and nobody is told it changed</div>
+      </div>
+    </div>
+    <div class="figcap">Same instruction, same confidence, different answer. Nothing in the room says that anything moved.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Opening game</div></div>
+  <div class="content statement">
+    <p>A position is a guess<br/>about the shape. A name is not.</p>
+    <div class="after">Both ways of holding records arrive today. The first one is quick and breaks quietly. The second one costs four more words and survives a new field.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Yesterday, fast</div></div>
+  <div class="content statement">
+    <p>Predict first,<br/>then run</p>
+    <div class="after">Forty minutes on everything of last time. Every slide asks before it answers. Say the answer out loud, even when it is wrong, because a wrong prediction is the only thing that teaches anything here.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Values and types</div></div>
+  <div class="content">
+    <div class="eyebrow">Predict</div>
+    <h2>Two lines, two answers</h2>
+    <div class="rule"></div>
+    <pre class="code"><span class="k">print</span>('3' + '4')
+<span class="k">print</span>(3 + 4)</pre>
+    <div class="figcap">Thirty seconds. Write both answers down before anybody runs anything.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Values and types</div></div>
+  <div class="content">
+    <div class="eyebrow">Answer</div>
+    <h2>One plus sign, two jobs</h2>
+    <div class="rule g"></div>
+    <pre class="out">34
+7</pre>
+    <div class="side" style="margin-top:26px">
+      <div>
+        <div class="tick">Between two texts, the plus sign glues</div>
+        <div class="tick">Between two numbers, it adds</div>
+      </div>
+      <div>
+        <div class="tick">The type decides, not the sign</div>
+        <div class="tick">A form always hands back text</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Values and types</div></div>
+  <div class="content">
+    <div class="eyebrow">Predict, then answer</div>
+    <h2>The trip, and the number that came back as text</h2>
+    <div class="rule r"></div>
+    <div class="side">
+      <div>
+        <pre class="code">people = '23'
+<span class="k">print</span>(10 * people)</pre>
+        <pre class="out err" style="margin-top:16px">23232323232323232323</pre>
+      </div>
+      <div>
+        <pre class="code">people = '23'
+<span class="k">print</span>(10 * <span class="k">int</span>(people))</pre>
+        <pre class="out" style="margin-top:16px">230</pre>
+      </div>
+    </div>
+    <div class="figcap">The first one is not an error. It is an answer, and it is wrong, and nobody is told.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Conditions</div></div>
+  <div class="content">
+    <div class="eyebrow">Predict: true or false</div>
+    <h2>Three comparisons, one trap</h2>
+    <div class="rule"></div>
+    <table class="dt">
+      <tr><td class="m">8 &gt;= 8</td><td class="q">Eight hours is already enough for a long shift</td><td class="g">True</td></tr>
+      <tr><td class="m">'8' == 8</td><td class="q">The text eight and the number eight</td><td class="r">False</td></tr>
+      <tr><td class="m">'ana' == 'Ana'</td><td class="q">The same name, typed by two different people</td><td class="r">False</td></tr>
+    </table>
+    <div class="figcap">The last two are the reason a filter can return nothing at all while every record looks right on the screen.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The cafe, again</div></div>
+  <div class="content">
+    <h2>The reminder rule of last time, in four lines of English</h2>
+    <div class="rule"></div>
+    <table class="dt">
+      <tr><td>1</td><td>Nobody on the shift</td><td class="g">nobody to remind</td></tr>
+      <tr><td>2</td><td>Otherwise, the reminder went out already</td><td class="g">already sent</td></tr>
+      <tr><td>3</td><td>Otherwise, the shift starts in 14 hours or less</td><td class="g">send it now</td></tr>
+      <tr><td>4</td><td>Otherwise</td><td class="g">too early, wait</td></tr>
+    </table>
+    <div class="figcap">Four cases, no gaps, one line each. Keep this slide in mind, the rule comes back later.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Order of the branches</div></div>
+  <div class="content">
+    <div class="eyebrow">Predict</div>
+    <h2>Four cases for a seat on the bus</h2>
+    <div class="rule r"></div>
+    <pre class="code"><span class="k">def</span> seat(signed_up, paid, hours_to_go):
+    <span class="k">if</span> hours_to_go &lt;= 48:
+        <span class="k">return</span> 'too late to change'
+    <span class="k">elif</span> paid:
+        <span class="k">return</span> 'seat confirmed'
+    <span class="k">elif</span> <span class="k">not</span> signed_up:
+        <span class="k">return</span> 'not coming'
+    <span class="k">else</span>:
+        <span class="k">return</span> 'seat on hold'
+
+<span class="k">print</span>(seat(<span class="k">False</span>, <span class="k">False</span>, 12))</pre>
+    <div class="figcap">This person never signed up for the trip. What comes out?</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Order of the branches</div></div>
+  <div class="content">
+    <div class="eyebrow">Answer</div>
+    <h2>A seat for somebody who is not coming</h2>
+    <div class="rule r"></div>
+    <pre class="out err">too late to change</pre>
+    <table class="dt" style="margin-top:26px">
+      <tr><td class="m">seat(False, False, 12)</td><td class="r">too late to change</td><td class="q">this person never signed up, and the branch for it never runs</td></tr>
+      <tr><td class="m">seat(True, True, 12)</td><td class="r">too late to change</td><td class="q">this seat is paid for, and that branch never runs either</td></tr>
+    </table>
+    <div class="figcap">The first branch that matches wins. Two of the four cases are now unreachable, and Python reports nothing.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Indentation</div></div>
+  <div class="content">
+    <div class="eyebrow">Predict</div>
+    <h2>Four lines, two shapes</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <h3>Left</h3>
+        <pre class="code">total = 0
+<span class="k">for</span> h <span class="k">in</span> hours:
+    total = total + h
+<span class="k">print</span>('total', total)</pre>
+      </div>
+      <div>
+        <h3>Right</h3>
+        <pre class="code">total = 0
+<span class="k">for</span> h <span class="k">in</span> hours:
+    total = total + h
+    <span class="k">print</span>('total', total)</pre>
+      </div>
+    </div>
+    <div class="figcap">The hours are 6, 9, 4 and 11. How many lines does each one print?</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Indentation</div></div>
+  <div class="content">
+    <div class="eyebrow">Answer</div>
+    <h2>One total, or the total so far</h2>
+    <div class="rule g"></div>
+    <div class="side">
+      <div>
+        <pre class="out">total 30</pre>
+        <div class="tick" style="margin-top:20px">Printed once, after the loop</div>
+      </div>
+      <div>
+        <pre class="out">total 6
+total 15
+total 19
+total 30</pre>
+        <div class="tick" style="margin-top:20px">Printed inside, once per record</div>
+      </div>
+    </div>
+    <div class="figcap">Four spaces are the whole difference. The right one is how a program shows its work when a total looks wrong.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Functions</div></div>
+  <div class="content">
+    <div class="eyebrow">Predict, then answer</div>
+    <h2>Showing is not handing over</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <pre class="code"><span class="k">def</span> show(n):
+    <span class="k">print</span>(n * 2)
+
+a = show(5)
+<span class="k">print</span>(a)</pre>
+        <pre class="out err" style="margin-top:16px">10
+None</pre>
+      </div>
+      <div>
+        <pre class="code"><span class="k">def</span> double(n):
+    <span class="k">return</span> n * 2
+
+b = double(5)
+<span class="k">print</span>(b + 1)</pre>
+        <pre class="out" style="margin-top:16px">11</pre>
+      </div>
+    </div>
+    <div class="figcap">A function with no return hands back None. Every rule you write today hands something back, because something else has to use it.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The ice, again</div></div>
+  <div class="content">
+    <h2>Ten minutes counted, and nobody looked at the ice</h2>
+    <div class="rule r"></div>
+    <div class="side">
+      <div>
+        <pre class="code">ice = 95
+minutes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+<span class="k">for</span> minute <span class="k">in</span> minutes:
+    ice = ice - 10
+    <span class="k">print</span>(minute, ice)</pre>
+      </div>
+      <div>
+        <pre class="out">1 85
+2 75
+...
+9 5
+<span style="color:#B91C1C">10 -5</span></pre>
+      </div>
+    </div>
+    <div class="figcap">A for loop runs once per item on the list, and the list was written by hand. Negative ice is the price of knowing the number of passes in advance.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The terminal</div></div>
+  <div class="content">
+    <h2>Four commands, and nothing else for now</h2>
+    <div class="rule"></div>
+    <table class="dt">
+      <tr><td class="m">pwd</td><td class="q">The folder you are standing in right now</td></tr>
+      <tr><td class="m">ls</td><td class="q">The things that are in here</td></tr>
+      <tr><td class="m">cd data</td><td class="q">Walk into that folder</td></tr>
+      <tr><td class="m">mkdir notes</td><td class="q">Make a folder here</td></tr>
+    </table>
+    <div class="figcap">This afternoon these four stop being a demonstration: they are how a file written by a program gets found again.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Challenge 1</div></div>
+  <div class="content statement">
+    <p>Row against row:<br/>the rule that broke</p>
+    <div class="after">One row is one team. Same file for everybody, same six tests, forty minutes. Correctness first, the explanation second, speed only to break a tie.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 1</div></div>
+  <div class="content">
+    <h2>Five faults, one rule, no hints</h2>
+    <div class="rule r"></div>
+    <pre class="code" style="font-size:24px"><span class="c"># The reminder rule of the cafe. Five things are wrong in this file.</span>
+
+<span class="k">def</span> reminder(on_shift, hours_before, already_sent)
+    <span class="k">if</span> hours_before &lt; 14:
+        <span class="k">return</span> 'send it now'
+    <span class="k">elif</span> already_sent:
+        <span class="k">return</span> 'already sent'
+    <span class="k">elif</span> <span class="k">not</span> on_shift:
+        <span class="k">print</span>('nobody to remind')
+    <span class="k">else</span>:
+        <span class="k">return</span> 'too early, wait'</pre>
+    <div class="figcap">The file is in the notebook, section Challenge 1. The four lines of English on the earlier slide are the rule it has to obey.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 1</div></div>
+  <div class="content">
+    <h2>Six calls, six answers, all of them have to match</h2>
+    <div class="rule g"></div>
+    <table class="dt" style="font-size:22px">
+      <tr><td class="m">reminder(False, 12, False)</td><td class="g">nobody to remind</td><td class="q">nobody on the shift</td></tr>
+      <tr><td class="m">reminder(True, 12, True)</td><td class="g">already sent</td><td class="q">it went out already</td></tr>
+      <tr><td class="m">reminder(True, 12, False)</td><td class="g">send it now</td><td class="q">twelve hours to go</td></tr>
+      <tr><td class="m">reminder(True, 14, False)</td><td class="g">send it now</td><td class="q">exactly fourteen, the edge</td></tr>
+      <tr><td class="m">reminder(True, 20, False)</td><td class="g">too early, wait</td><td class="q">still far away</td></tr>
+      <tr><td class="m">reminder(False, 30, True)</td><td class="g">nobody to remind</td><td class="q">two reasons at once, the first wins</td></tr>
+    </table>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 1</div></div>
+  <div class="content">
+    <h2>How a row wins</h2>
+    <div class="rule"></div>
+    <div class="scor">
+      <div class="s one"><b>First, correct</b><p>Six tests out of six</p><small>Five faults are in there. Four of them change an answer, one of them hides a whole case.</small></div>
+      <div class="s"><b>Then, explained</b><p>One person, picked from the row</p><small>Not a volunteer. Anybody in the row may be asked to explain one fix.</small></div>
+      <div class="s"><b>Last, fast</b><p>Only to break a tie</p><small>Finishing first with four tests passing beats nothing at all.</small></div>
+    </div>
+    <div class="figcap">Hand in one sheet for the row: the five faults, one line each, and the line number the message pointed at. No machine needed to start: the first two faults are visible on paper.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 1</div></div>
+  <div class="content">
+    <h2>Forty minutes, starting now</h2>
+    <div class="rule g"></div>
+    <div class="task">
+      <b>Your row</b>
+      <p>Make the six tests pass, and know why each change was needed.</p>
+      <ol>
+        <li>Read the whole file out loud in the row before touching anything.</li>
+        <li>Run it. Fix the fault the message points at, and only that one.</li>
+        <li>Run it again. Every fix uncovers the next fault.</li>
+        <li>When the six tests pass, write the five lines on the sheet.</li>
+      </ol>
+      <div class="meta">40 minutes &middot; one row, one team, one sheet &middot; notebook section: Challenge 1</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Break</div></div>
+  <div class="content statement">
+    <p>Ten minutes</p>
+    <div class="after">Leave the notebook open on the challenge. The debrief starts from your own screen.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 1, debrief</div></div>
+  <div class="content">
+    <h2>The five faults, and how each one announced itself</h2>
+    <div class="rule"></div>
+    <table class="dt" style="font-size:21px">
+      <tr><td class="r">1</td><td>No colon after the def line</td><td class="q">SyntaxError, and it names the line</td></tr>
+      <tr><td class="r">2</td><td>Hours compared while still text</td><td class="q">TypeError, and it names both types</td></tr>
+      <tr><td class="r">3</td><td>The order puts the time first</td><td class="q">no message at all, two cases unreachable</td></tr>
+      <tr><td class="r">4</td><td>Less than 14 instead of 14 or less</td><td class="q">no message at all, one call out of six</td></tr>
+      <tr><td class="r">5</td><td>One branch prints instead of returning</td><td class="q">None comes back, and only when that branch runs</td></tr>
+    </table>
+    <div class="figcap">Two faults shouted. Three stayed quiet. The quiet ones are why the six tests exist.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 1, debrief</div></div>
+  <div class="content">
+    <h2>Two faults shouted, three said nothing</h2>
+    <div class="rule g"></div>
+    <table class="dt" style="font-size:21px">
+      <tr><td class="m">1</td><td class="r">the header has no colon</td><td class="q">loud: the file does not even start</td></tr>
+      <tr><td class="m">2</td><td class="r">hours still text when compared</td><td class="q">loud: a TypeError naming both kinds</td></tr>
+      <tr><td class="m">3</td><td class="r">the branches are in the wrong order</td><td class="q">silent: two cases can never be reached</td></tr>
+      <tr><td class="m">4</td><td class="r">the edge value falls outside the rule</td><td class="q">silent: wrong on one call out of six</td></tr>
+      <tr><td class="m">5</td><td class="r">one branch shows instead of handing back</td><td class="q">silent: the test reads None</td></tr>
+    </table>
+    <div class="figcap">The repaired rule stays in your own notebook, not on this screen. Count how many of the five you found, and say out loud which one took longest.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Reading an error</div></div>
+  <div class="content">
+    <h2>A traceback is read from the bottom</h2>
+    <div class="rule"></div>
+    <pre class="out err" style="font-size:20px">Traceback (most recent call last):
+  File "reminder.py", line 18, in &lt;module&gt;
+    print(reminder(True, '20', False))
+  File "reminder.py", line 5, in reminder
+    if hours_before &lt; 14:
+TypeError: '&lt;' not supported between instances of 'str' and 'int'</pre>
+    <div class="side" style="margin-top:24px">
+      <div>
+        <div class="tick">Last line: the kind of error, and what it refused to do</div>
+        <div class="tick">Above it: the line that broke, printed out</div>
+      </div>
+      <div>
+        <div class="tick">Above that: who called it, and from which line</div>
+        <div class="tick">The top line is the oldest news on the screen</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Reading an error</div></div>
+  <div class="content">
+    <div class="eyebrow">One sign, two jobs</div>
+    <h2>One equals stores, two equals ask</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <pre class="code" style="font-size:21px">hours = 12
+<span class="c"># stores 12 in the name hours</span>
+
+<span class="k">if</span> hours == 12:
+<span class="c"># asks: is it 12 right now?</span></pre>
+      </div>
+      <div>
+        <pre class="out err" style="font-size:18px">  File "reminder.py", line 3
+    if hours = 12:
+       ^^^^^^^^^^
+SyntaxError: invalid syntax. Maybe you
+meant '==' or ':=' instead of '='?</pre>
+      </div>
+    </div>
+    <div class="figcap">The one that stores answers nothing, so it cannot sit where a question belongs. This error is loud, and Python even names the sign it expected. The quiet version is the one to fear: a question written where a name was meant to be stored.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Reading an error</div></div>
+  <div class="content statement">
+    <p>The errors that print<br/>are the easy half</p>
+    <div class="after">Two of the five faults were announced by a message with a line number. The other three produced a confident, wrong answer. Tests are what catch those, and a test is nothing more than a call whose answer is known in advance.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Records</div></div>
+  <div class="content statement">
+    <p>Many things,<br/>one name</p>
+    <div class="after">So far every value had its own name. A task with twenty shifts, forty signups or three hundred rows needs one name that holds all of them.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lists</div></div>
+  <div class="content">
+    <h2>One box, four things, in order</h2>
+    <div class="rule"></div>
+    <div class="side" style="grid-template-columns:1.1fr 1fr">
+      <div>
+        <pre class="code">names = ['Ana', 'Beppe', 'Carla', 'Dario']
+
+<span class="k">print</span>(names[0])
+<span class="k">print</span>(names[3])
+<span class="k">print</span>(<span class="k">len</span>(names))</pre>
+      </div>
+      <div>
+        <pre class="out">Ana
+Dario
+4</pre>
+      </div>
+    </div>
+    <div class="figcap">Counting starts at zero, so the last one of four sits at three. This is the single most common first error of the day.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lists</div></div>
+  <div class="content">
+    <h2>Asking for the fifth of four</h2>
+    <div class="rule r"></div>
+    <pre class="code">names = ['Ana', 'Beppe', 'Carla', 'Dario']
+
+<span class="k">print</span>('the last name is')
+<span class="k">print</span>(names[4])</pre>
+    <pre class="out err" style="margin-top:18px;font-size:20px">the last name is
+Traceback (most recent call last):
+  File "shifts.py", line 4, in &lt;module&gt;
+    print(names[4])
+IndexError: list index out of range</pre>
+    <div class="figcap">The first line printed. The program was running fine until the exact moment it was not.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lists</div></div>
+  <div class="content">
+    <h2>Adding one, and walking all of them</h2>
+    <div class="rule g"></div>
+    <div class="side" style="grid-template-columns:1.2fr 1fr">
+      <div>
+        <pre class="code">hours = [6, 9, 4, 11]
+hours.append(7)
+
+total = 0
+<span class="k">for</span> h <span class="k">in</span> hours:
+    total = total + h
+<span class="k">print</span>('total hours', total)</pre>
+      </div>
+      <div>
+        <pre class="out">total hours 37</pre>
+        <div class="tick" style="margin-top:22px">append puts one more at the end</div>
+        <div class="tick">the for loop asks nothing about how many</div>
+      </div>
+    </div>
+    <div class="figcap">This is the loop of last week, and now the list is not four numbers typed by hand. It is the records of a real task.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lists</div></div>
+  <div class="content">
+    <h2>A loop and a rule, together</h2>
+    <div class="rule"></div>
+    <div class="side" style="grid-template-columns:1.2fr 1fr">
+      <div>
+        <pre class="code">hours = [6, 9, 4, 11, 7]
+
+long_shifts = 0
+<span class="k">for</span> h <span class="k">in</span> hours:
+    <span class="k">if</span> h &gt;= 8:
+        long_shifts = long_shifts + 1
+
+<span class="k">print</span>(long_shifts, 'shifts of eight hours or more')</pre>
+      </div>
+      <div>
+        <pre class="out">2 shifts of eight hours or more</pre>
+      </div>
+    </div>
+    <div class="figcap">Loop, condition, counter. Three things from three different days, and the first real question a task can answer.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lists</div></div>
+  <div class="content">
+    <h2>Two lists that have to stay in step</h2>
+    <div class="rule r"></div>
+    <div class="side" style="grid-template-columns:1.2fr 1fr">
+      <div>
+        <pre class="code">names = ['Ana', 'Beppe', 'Carla', 'Dario']
+hours = [6, 9, 4, 11]
+
+i = 0
+<span class="k">for</span> name <span class="k">in</span> names:
+    <span class="k">print</span>(name, 'works', hours[i], 'hours')
+    i = i + 1</pre>
+      </div>
+      <div>
+        <pre class="out">Ana works 6 hours
+Beppe works 9 hours
+Carla works 4 hours
+Dario works 11 hours</pre>
+      </div>
+    </div>
+    <div class="figcap">It works, and it is a promise: these two lists must never be sorted, filtered or added to separately. The afternoon removes the promise.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <h2>Your records, loaded</h2>
+    <div class="rule g"></div>
+    <div class="task">
+      <b>Your turn</b>
+      <p>Take the task on your card and put its real records into two lists.</p>
+      <ol>
+        <li>At least six records, real ones, typed by hand. Names in one list, one number in the other.</li>
+        <li>Print how many records there are, and the total of the numbers.</li>
+        <li>Count how many records pass one condition of your own rule.</li>
+        <li>Print one readable line per record, with the name and the number together.</li>
+      </ol>
+      <div class="meta">55 minutes &middot; on your own, neighbour allowed &middot; hand in before lunch: the notebook, one line per record plus one total</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Before lunch</div></div>
+  <div class="content">
+    <h2>One thing handed in, one question left open</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <h3>Handed in now</h3>
+        <div class="tick">The notebook, saved, with your records inside</div>
+        <div class="tick">One line per record, one total, one count</div>
+        <div class="tick">The challenge sheet of your row</div>
+      </div>
+      <div>
+        <h3>Open until 14:00</h3>
+        <div class="recall" style="font-size:24px;color:var(--navy);font-weight:600">A day of the month has to go on every record. Where does it go, in two lists that must stay in step?</div>
+      </div>
+    </div>
+    <div class="figcap">That is the question the cards asked this morning, and the first thing the afternoon answers.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Afternoon</div></div>
+  <div class="content statement">
+    <p>The field that moved,<br/>and the one that did not</p>
+    <div class="after">This morning the records went into a box in a fixed order. This afternoon every field gets a name, the records go into a file, and a loop learns to stop on its own.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One record</div></div>
+  <div class="content">
+    <div class="eyebrow">Predict</div>
+    <h2>One shift, written as a list</h2>
+    <div class="rule"></div>
+    <pre class="code">record = ['Ana', 'Monday', 6]
+<span class="k">print</span>(record[2], 'hours')
+
+<span class="c"># the day of the month is added, in the middle</span>
+record = ['Ana', 'Monday', 12, 6]
+<span class="k">print</span>(record[2], 'hours')</pre>
+    <div class="figcap">Same line twice. What does the second one print, and does Python complain?</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One record</div></div>
+  <div class="content">
+    <div class="eyebrow">Answer</div>
+    <h2>Six hours, then twelve hours</h2>
+    <div class="rule r"></div>
+    <pre class="out err">6 hours
+12 hours</pre>
+    <div class="side" style="margin-top:26px">
+      <div>
+        <div class="cross">No error, no warning, no line number</div>
+        <div class="cross">Position two now means something else</div>
+      </div>
+      <div>
+        <div class="cross">Every line that read by position is now wrong</div>
+        <div class="cross">Twelve is a believable number of hours</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One record</div></div>
+  <div class="content">
+    <h2>The same shift, with the fields named</h2>
+    <div class="rule g"></div>
+    <div class="side" style="grid-template-columns:1.25fr 1fr">
+      <div>
+        <pre class="code">shift = {'name': 'Ana', 'day': 'Monday', 'hours': 6}
+
+<span class="k">print</span>(shift['name'])
+<span class="k">print</span>(shift['hours'])</pre>
+      </div>
+      <div>
+        <pre class="out">Ana
+6</pre>
+      </div>
+    </div>
+    <div class="figcap">Curly brackets instead of square ones, and a name in front of every value. The field keeps its meaning wherever it sits.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">One record</div></div>
+  <div class="content">
+    <h2>A new field, and nothing else breaks</h2>
+    <div class="rule"></div>
+    <div class="side" style="grid-template-columns:1.1fr 1fr">
+      <div>
+        <pre class="code">shift['paid'] = <span class="k">False</span>
+<span class="k">print</span>(shift)
+
+shift['hours'] = 8
+<span class="k">print</span>(shift['hours'])</pre>
+      </div>
+      <div>
+        <pre class="out" style="font-size:19px">{'name': 'Ana', 'day': 'Monday',
+ 'hours': 6, 'paid': False}
+8</pre>
+      </div>
+    </div>
+    <div class="figcap">The same two lines add a field that was never there and change one that was. Every other line of the program keeps working.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Many records</div></div>
+  <div class="content">
+    <h2>Many records, each one named</h2>
+    <div class="rule g"></div>
+    <div class="side" style="grid-template-columns:1.35fr 1fr">
+      <div>
+        <pre class="code" style="font-size:22px">shifts = [
+    {'name': 'Ana', 'day': 'Monday', 'hours': 6},
+    {'name': 'Beppe', 'day': 'Monday', 'hours': 9},
+    {'name': 'Carla', 'day': 'Tuesday', 'hours': 4},
+]
+
+<span class="k">for</span> s <span class="k">in</span> shifts:
+    <span class="k">print</span>(s['name'], 'works', s['hours'], 'hours on', s['day'])</pre>
+      </div>
+      <div>
+        <pre class="out" style="font-size:19px">Ana works 6 hours on Monday
+Beppe works 9 hours on Monday
+Carla works 4 hours on Tuesday</pre>
+      </div>
+    </div>
+    <div class="figcap">One list, one dictionary per record. No counter, no second list, no promise to keep.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Reading an error</div></div>
+  <div class="content">
+    <h2>Asking for a field that is not there</h2>
+    <div class="rule r"></div>
+    <div class="side" style="grid-template-columns:1fr 1.1fr">
+      <div>
+        <pre class="code">shift = {'name': 'Ana', 'hours': 6}
+<span class="k">print</span>(shift['day'])</pre>
+      </div>
+      <div>
+        <pre class="out err" style="font-size:19px">Traceback (most recent call last):
+  File "shifts.py", line 2, in &lt;module&gt;
+    print(shift['day'])
+KeyError: 'day'</pre>
+      </div>
+    </div>
+    <div class="figcap">This one is loud, and it names the field. Compare it with the twelve hours of three slides ago, which named nothing at all.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <h2>The records of your app, named</h2>
+    <div class="rule g"></div>
+    <div class="task">
+      <b>Your turn</b>
+      <p>Rewrite this morning's two lists as one list of dictionaries.</p>
+      <ol>
+        <li>Three field names at least, and they come from your own card.</li>
+        <li>Same results as the morning: the count, the total, the filtered count.</li>
+        <li>Add one field to every record that was not there before lunch.</li>
+        <li>Print a report: one readable line per record, every value reached by name.</li>
+      </ol>
+      <div class="meta">40 minutes &middot; on your own &middot; hand in: the record set of your app, as a list of dictionaries</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Files</div></div>
+  <div class="content statement">
+    <p>Everything you typed today<br/>disappears when the page closes</p>
+    <div class="after">Records written inside the program are typed again tomorrow by hand. Records in a file are opened again. The difference is three lines.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Files</div></div>
+  <div class="content">
+    <h2>Three lines put a result on the disk</h2>
+    <div class="rule g"></div>
+    <pre class="code">out = <span class="k">open</span>('long-shifts.txt', 'w')
+<span class="k">for</span> name <span class="k">in</span> long_ones:
+    out.write(name + '\n')
+out.close()</pre>
+    <div class="side" style="margin-top:24px">
+      <div>
+        <div class="tick">The w means writing, and it empties the file first</div>
+        <div class="tick">Every write needs its own \n, or the lines glue together</div>
+      </div>
+      <div>
+        <div class="tick">close finishes the job, and without it the file can stay empty</div>
+        <div class="tick">The file is now a thing that exists somewhere</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Files</div></div>
+  <div class="content">
+    <h2>One line of the file, one record</h2>
+    <div class="rule"></div>
+    <div class="side" style="grid-template-columns:1.35fr 1fr">
+      <div>
+        <pre class="code" style="font-size:22px">signups = []
+
+<span class="k">for</span> line <span class="k">in</span> <span class="k">open</span>('signups.txt'):
+    parts = line.strip().split(',')
+    signups.append({'family': parts[0],
+                    'people': <span class="k">int</span>(parts[1]),
+                    'paid': parts[2]})
+
+<span class="k">print</span>(<span class="k">len</span>(signups), 'families')
+<span class="k">print</span>(signups[0])</pre>
+      </div>
+      <div>
+        <pre class="out" style="font-size:19px">12 families
+{'family': 'Rossi',
+ 'people': 4,
+ 'paid': 'yes'}</pre>
+        <div class="tick" style="margin-top:20px">strip removes the invisible newline</div>
+        <div class="tick">split cuts the line at every comma</div>
+        <div class="tick">int, because a file is text</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Where a file lives</div></div>
+  <div class="content">
+    <h2>The same four commands, inside the browser</h2>
+    <div class="rule"></div>
+    <div class="side" style="grid-template-columns:1fr 1fr">
+      <div>
+        <pre class="code">!pwd
+!ls</pre>
+        <div class="recall" style="margin-top:18px">The first one answers with the folder the notebook is standing in. The second one lists what is in it, and it is the same list as the panel on the left.</div>
+      </div>
+      <div>
+        <div class="tick">An exclamation mark sends the line to a Linux machine</div>
+        <div class="tick">That machine is the one running your notebook</div>
+        <div class="tick">The file panel on the left shows the same thing</div>
+        <div class="tick">Everything there is gone when the session ends</div>
+      </div>
+    </div>
+    <div class="figcap">Whoever has no working Ubuntu does the whole afternoon here, with the same four commands and one extra character.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Where a file lives</div></div>
+  <div class="content">
+    <h2>The same four commands, on your own machine</h2>
+    <div class="rule g"></div>
+    <pre class="out" style="font-size:20px">$ pwd
+/home/you/its-project
+
+$ ls
+README.md  data  docs  src
+
+$ cd data
+$ ls
+signups.txt
+
+$ pwd
+/home/you/its-project/data</pre>
+    <div class="figcap">The folder built on the next session, with something in it at last. Downloads from the browser land in /mnt/c/Users/yourname/Downloads.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Where a file lives</div></div>
+  <div class="content">
+    <h2>Four names, and now a reason for each</h2>
+    <div class="rule"></div>
+    <table class="dt">
+      <tr><td class="m">README.md</td><td class="q">what this task is, in five lines, for whoever opens it months from now</td></tr>
+      <tr><td class="m">data/</td><td class="q">the records that go in: signups.txt lives here</td></tr>
+      <tr><td class="m">src/</td><td class="q">the program itself, the .py file downloaded from the notebook</td></tr>
+      <tr><td class="m">docs/</td><td class="q">the card, the decision table, the notes</td></tr>
+    </table>
+    <div class="figcap">The same four folders of the next session. Nothing new is invented, because later in the module this folder goes online exactly as it is.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Files</div></div>
+  <div class="content">
+    <h2>Written, then opened again</h2>
+    <div class="rule g"></div>
+    <div class="side" style="grid-template-columns:1fr 1fr">
+      <div>
+        <pre class="code"><span class="k">print</span>(<span class="k">open</span>('long-shifts.txt').read())</pre>
+      </div>
+      <div>
+        <pre class="out">Beppe
+Dario</pre>
+      </div>
+    </div>
+    <div class="figcap">Reading it back is not a formality. A file that was never reopened has never been checked.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">A loop that stops</div></div>
+  <div class="content statement">
+    <p>Repeat until,<br/>instead of repeat for each</p>
+    <div class="after">Every loop so far needed the list of passes written in advance. The ice went to minus five because of it, and the number game of the first day cannot be written at all with a for.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">while</div></div>
+  <div class="content">
+    <h2>The ice, melted until there is none</h2>
+    <div class="rule g"></div>
+    <div class="side" style="grid-template-columns:1.25fr 1fr">
+      <div>
+        <pre class="code">ice = 100
+minute = 0
+
+<span class="k">while</span> ice &gt; 0:
+    minute = minute + 1
+    ice = ice - 10
+
+<span class="k">print</span>('all melted after', minute, 'minutes')</pre>
+      </div>
+      <div>
+        <pre class="out">all melted after 10 minutes</pre>
+        <div class="tick" style="margin-top:22px">Nobody wrote the number ten</div>
+        <div class="tick">The condition is checked before every pass</div>
+        <div class="tick">Something inside has to change, or it never ends</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">while</div></div>
+  <div class="content">
+    <div class="eyebrow">Predict, then answer</div>
+    <h2>Change one number: the ice starts at 137</h2>
+    <div class="rule r"></div>
+    <div class="side">
+      <div>
+        <h3>while ice &gt; 0</h3>
+        <pre class="out err">14 minutes, ice at -3</pre>
+        <div class="recall" style="margin-top:18px">The loop stopped on its own, and still went past zero. The check happens before the minute, not during it.</div>
+      </div>
+      <div>
+        <h3>while ice &gt;= 10</h3>
+        <pre class="out">13 minutes, 7 grams left</pre>
+        <div class="recall" style="margin-top:18px">Now nothing goes negative, and the leftover is visible instead of hidden.</div>
+      </div>
+    </div>
+    <div class="figcap">Neither version is wrong by itself. The condition is the rule, so changing it changes what the program means.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The number game, from day one</div></div>
+  <div class="content">
+    <h2>The game of the first day, written down</h2>
+    <div class="rule"></div>
+    <div class="recall" style="margin:0 0 12px;font-size:20px">One new sign: <code>!=</code> reads as is not equal to. The loop keeps going while the guess is not the secret.</div>
+    <pre class="code" style="font-size:20px;line-height:1.4">secret = 73
+low = 1
+high = 100
+guess = 0
+tries = 0
+
+<span class="k">while</span> guess != secret:
+    guess = (low + high) // 2
+    tries = tries + 1
+    <span class="k">print</span>('try', tries, 'guess', guess)
+    <span class="k">if</span> guess &lt; secret:
+        low = guess + 1
+    <span class="k">elif</span> guess &gt; secret:
+        high = guess - 1
+
+<span class="k">print</span>('found in', tries, 'tries')</pre>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">The number game, from day one</div></div>
+  <div class="content">
+    <h2>Six tries for seventy-three</h2>
+    <div class="rule g"></div>
+    <div class="side" style="grid-template-columns:1fr 1fr">
+      <div>
+        <pre class="out">try 1 guess 50
+try 2 guess 75
+try 3 guess 62
+try 4 guess 68
+try 5 guess 71
+try 6 guess 73
+found in 6 tries</pre>
+      </div>
+      <div>
+        <table class="dt">
+          <tr><td class="m">1 to 10</td><td class="g">4 tries at worst</td></tr>
+          <tr><td class="m">1 to 101</td><td class="g">7 tries at worst</td></tr>
+          <tr><td class="m">1 to 1001</td><td class="g">10 tries at worst</td></tr>
+        </table>
+        <div class="recall" style="margin-top:20px">Ten times as many numbers, three more tries. Not thirty more.</div>
+      </div>
+    </div>
+    <div class="figcap">The same halving the room did out loud on the first day, now counted by the machine instead of by hand.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Choosing a loop</div></div>
+  <div class="content">
+    <h2>One question decides which loop</h2>
+    <div class="rule"></div>
+    <div class="side">
+      <div>
+        <h3>for</h3>
+        <div class="tick">One pass per record, every record</div>
+        <div class="tick">The number of passes is known before it starts</div>
+        <div class="tick">Counting, totalling, filtering a list</div>
+      </div>
+      <div>
+        <h3>while</h3>
+        <div class="tick">Passes until something becomes true</div>
+        <div class="tick">The number of passes is not known in advance</div>
+        <div class="tick">Melting, guessing, filling up to a limit</div>
+      </div>
+    </div>
+    <div class="figcap">The question: is there a list, or is there a condition? A loop with no way to end is the one mistake that does not print anything at all.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">while</div></div>
+  <div class="content">
+    <h2>The one that hangs</h2>
+    <div class="rule r"></div>
+    <div class="side" style="grid-template-columns:1fr 1fr">
+      <div>
+        <pre class="code">ice = 100
+
+<span class="k">while</span> ice &gt; 0:
+    <span class="k">print</span>('melting')</pre>
+      </div>
+      <div>
+        <div class="cross">Nothing inside changes the ice</div>
+        <div class="cross">No error, no end, no output worth reading</div>
+        <div class="tick">Stop it: the square button next to the cell</div>
+      </div>
+    </div>
+    <div class="figcap">Before running any while loop, point at the line that moves the condition closer to false. If there is none, do not run it.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Break</div></div>
+  <div class="content statement">
+    <p>Ten minutes</p>
+    <div class="after">After the break, the loop from the first day finally gets to decide when to stop.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">Challenge 2</div></div>
+  <div class="content statement">
+    <p>Row against row:<br/>the trip, closed off</p>
+    <div class="after">A full hour. The same file for every row, and at the end a second file nobody has seen. A program that only works on the first file does not count.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 2</div></div>
+  <div class="content">
+    <h2>Four answers and one file, from signups.txt</h2>
+    <div class="rule g"></div>
+    <div class="side" style="grid-template-columns:1fr 1.2fr">
+      <div>
+        <pre class="out" style="font-size:20px">Rossi,4,yes
+Bianchi,2,no
+Conti,3,yes
+Ferrari,5,no
+Greco,2,yes
+...</pre>
+        <div class="recall" style="margin-top:18px">family, people, paid. One line per family. The ticket is 10 euro a head. The twenty-three of last time were the people who answered first, and more families signed up since.</div>
+      </div>
+      <div>
+        <div class="tick">How many people are going</div>
+        <div class="tick">How much money that is, in euro</div>
+        <div class="tick">How many families, taken from the top of the file, are needed before 250 euro is reached</div>
+        <div class="tick">A file with one unpaid family per line, written and reopened</div>
+        <div class="tick">The name of the family bringing the most people</div>
+      </div>
+    </div>
+    <div class="figcap">The third answer is the one that needs a loop which stops on a condition. The deposit is due today, the trip is not.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 2</div></div>
+  <div class="content">
+    <h2>Nobody starts from an empty cell</h2>
+    <div class="rule"></div>
+    <pre class="code" style="font-size:23px">DEPOSIT = 250
+TICKET = 10
+
+signups = []
+<span class="k">for</span> line <span class="k">in</span> <span class="k">open</span>('signups.txt'):
+    parts = line.strip().split(',')
+    signups.append({'family': parts[0], 'people': <span class="k">int</span>(parts[1]), 'paid': parts[2]})
+
+<span class="c"># 1. people going</span>
+<span class="c"># 2. money expected</span>
+<span class="c"># 3. families needed to cover the deposit, with a while loop</span>
+<span class="c"># 4. write the unpaid families to unpaid.txt, then read it back</span>
+<span class="c"># 5. the family bringing the most people, by name</span></pre>
+    <div class="figcap">The reading is done for you, because it was done together before the break. The five comments are the five things to write.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 2</div></div>
+  <div class="content">
+    <h2>How a row wins this one</h2>
+    <div class="rule"></div>
+    <div class="scor">
+      <div class="s one"><b>First, correct</b><p>Right on both files</p><small>The second file arrives with fifteen minutes to go. One line changes: the name of the file.</small></div>
+      <div class="s"><b>Then, explained</b><p>The reason the while loop stops</p><small>Picked from the row, not volunteered. The answer names the line that moves the condition.</small></div>
+      <div class="s"><b>Last, fast</b><p>Only to break a tie</p><small>A number typed in by hand instead of computed scores zero on both files.</small></div>
+    </div>
+    <div class="figcap">60 minutes. One row, one team, one notebook handed in. Whoever has no environment works in Colab, same file, same answers.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 2, debrief</div></div>
+  <div class="content">
+    <h2>Two files, two sets of answers</h2>
+    <div class="rule g"></div>
+    <table class="dt">
+      <tr><th></th><th>signups.txt</th><th>the second file</th></tr>
+      <tr><td>Families in the file</td><td class="m">12</td><td class="m">8</td></tr>
+      <tr><td>People going</td><td class="m">40</td><td class="m">44</td></tr>
+      <tr><td>Money expected</td><td class="m">400 euro</td><td class="m">440 euro</td></tr>
+      <tr><td>Families to cover the deposit</td><td class="m">8</td><td class="m">4</td></tr>
+      <tr><td>Unpaid families written out</td><td class="m">5</td><td class="m">3</td></tr>
+      <tr><td>Biggest family</td><td class="m">Lombardi, 6</td><td class="m">Aiello, 9</td></tr>
+    </table>
+    <div class="figcap">Every number moved. A program that printed 40 because somebody counted by hand printed 40 again, and lost.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Challenge 2, debrief</div></div>
+  <div class="content">
+    <h2>The case nobody tested</h2>
+    <div class="rule r"></div>
+    <div class="side" style="grid-template-columns:1fr 1.1fr">
+      <div>
+        <pre class="code"><span class="k">while</span> collected &lt; DEPOSIT:
+    collected = collected + ...
+    families = families + 1</pre>
+        <div class="recall" style="margin-top:18px">The fix needs one new word, <code>and</code>, which is true only when both sides are true.</div>
+        <pre class="code" style="margin-top:14px"><span class="k">while</span> collected &lt; DEPOSIT <span class="k">and</span> families &lt; <span class="k">len</span>(signups):</pre>
+      </div>
+      <div>
+        <pre class="out err" style="font-size:19px">IndexError: list index out of range</pre>
+        <div class="recall" style="margin-top:18px">The case of a file that never reaches 250 euro. The loop walks off the end of the list, because the condition never becomes false.</div>
+      </div>
+    </div>
+    <div class="figcap">Keep going while the money is short and there are still families left. Edge cases are not extra credit, they are the half of the rule nobody wrote down.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Names</div></div>
+  <div class="content">
+    <h2>It runs, it is right, and nobody can read it</h2>
+    <div class="rule r"></div>
+    <pre class="code" style="font-size:23px">d = 8
+l = [{'a': 'Ana', 'b': 6}, {'a': 'Beppe', 'b': 9},
+     {'a': 'Carla', 'b': 4}, {'a': 'Dario', 'b': 11}]
+t = 0
+n = []
+<span class="k">for</span> i <span class="k">in</span> l:
+    t = t + i['b']
+    <span class="k">if</span> i['b'] &gt;= d:
+        n.append(i['a'])
+<span class="k">print</span>(t, n)</pre>
+    <div class="figcap">It runs and it is right: <code>30 ['Beppe', 'Dario']</code>. Read it out loud and try to say what <code>d</code> holds, and what the difference is between <code>t</code> and <code>n</code>.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Names</div></div>
+  <div class="content">
+    <h2>Three rules, and the comments become useless</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>1</b><p>Say what it holds</p><small>shifts, not l. total_hours, not t.</small></div>
+      <div class="s"><b>2</b><p>No abbreviations</p><small>A name is read far more often than it is typed.</small></div>
+      <div class="s"><b>3</b><p>One meaning per name</p><small>If x is a line here and a family there, it is two names.</small></div>
+    </div>
+    <div class="figcap">A comment that repeats the code goes stale the day the code changes. A name cannot, because it is the code.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Lab</div></div>
+  <div class="content">
+    <h2>Rename it so the next row reads it</h2>
+    <div class="rule g"></div>
+    <div class="task">
+      <b>Your row</b>
+      <p>Take the solution your row just wrote and make every name say what it holds.</p>
+      <ol>
+        <li>Rename every variable. Run it again: same answers, or the rename broke something.</li>
+        <li>Delete every comment that now repeats the code.</li>
+        <li>Pass the notebook to the next row along.</li>
+        <li>Read theirs out loud, and say what it does without asking them anything.</li>
+      </ol>
+      <div class="meta">10 minutes &middot; one row, one notebook &middot; the verdict of the other row is the mark</div>
+    </div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Before you go</div></div>
+  <div class="content">
+    <h2>Four things in the course space</h2>
+    <div class="rule"></div>
+    <div class="steps n4">
+      <div class="s"><b>1</b><p>The notebook</p><small>Saved, with the morning and the afternoon in it.</small></div>
+      <div class="s"><b>2</b><p>The record set</p><small>Your task as a list of dictionaries, named fields.</small></div>
+      <div class="s"><b>3</b><p>The output file</p><small>Written by your program, downloaded, reopened.</small></div>
+      <div class="s"><b>4</b><p>The challenge sheets</p><small>One per row: the five faults, and the renamed solution.</small></div>
+    </div>
+    <div class="figcap">The file goes in data, the downloaded .py goes in src, the card goes in docs. The folder of the next session stops being empty today.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Learning path</div></div>
+  <div class="content">
+    <div class="eyebrow">Session 4 of 13</div>
+    <h2>Seven hours, checked off</h2>
+    <div class="rule g"></div>
+    <div class="path">
+      <div class="col"><h3>Objectives</h3>
+      <ol>
+        <li class="done">Hold many records in a list, and reach any one of them</li>
+        <li class="done">Describe one record as a dictionary with named fields</li>
+        <li class="done">Read records from a file, and write a result back to a file</li>
+        <li class="done">Write a loop that stops on a condition instead of counting items</li>
+        <li class="done">Read a traceback and point at the line that broke</li>
+      </ol></div>
+      <div class="col act"><h3>Activities</h3>
+      <ol>
+        <li class="done">Challenge, row against row: five faults in one rule, and six tests to pass</li>
+        <li class="done">List lab: the real records of your task, counted and filtered</li>
+        <li class="done">Dictionary lab: one record per line, printed by field name</li>
+        <li class="done">File lab: records read from a file, a result written back and reopened</li>
+        <li class="done">Challenge, row against row: the trip closed off, checked on a file you never saw</li>
+      </ol></div>
+    </div>
+    <div class="figcap">Anything on this page that is still not true for you belongs in the muddy point.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Every lesson, from now on</div></div>
+  <div class="content">
+    <h2>The same three questions</h2>
+    <div class="rule g"></div>
+    <div class="steps n3">
+      <div class="s"><b>1</b><p>The most interesting part</p><small>The topic you would want more of.</small></div>
+      <div class="s"><b>2</b><p>The muddy point</p><small>The one thing that stayed unclear. A question is enough.</small></div>
+      <div class="s"><b>3</b><p>The lesson overall</p><small>How easy it was to follow, from 1 to 5.</small></div>
+    </div>
+    <div class="figcap">Filled in now, in the room, with the screen still on. The forty minutes that opened today came out of the last one.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="header"><div class="where">Before the next session</div></div>
+  <div class="content">
+    <h2>Two small things</h2>
+    <div class="rule"></div>
+    <ul class="points">
+      <li>Put your records in a file, one per line, and read them back<span>Any text editor writes it. Twelve lines are enough, and they have to be yours.</span></li>
+      <li>Write down the one question your program should answer, in one sentence<span>the next session assembles records, rule and report into one program that runs from start to end.</span></li>
+    </ul>
+    <div class="figcap">Whoever still has no working Ubuntu: nothing above needs it. The last day before the break is a short one, and it ends with a program that runs on its own.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+<section class="slide dark">
+  <div class="header"><div class="where">the next session</div></div>
+  <div class="content statement">
+    <p>Next: the engine,<br/>taken home</p>
+    <div class="after">Records, rule and report stop being three exercises and become one program, with instructions somebody else can follow. The last session before the break.</div>
+  </div>
+  <div class="footer"><span>Programming and Software Development Basics</span><span class="num"></span></div>
+</section>
+
+</div></div>
+<div class="nav"><button onclick="show(cur-1)">&lsaquo;</button><button onclick="show(cur+1)">&rsaquo;</button></div>
+<script>
+// Deck navigation. Arrow keys, space, or the buttons. Scales to any screen.
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+
+// Footer page numbers are filled here, so no slide carries a hand-typed number.
+slides.forEach((s, n) => {
+  const num = s.querySelector('.footer .num');
+  if (num) num.textContent = (n + 1) + ' / ' + slides.length;
+});
+
+function show(i){
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => s.classList.toggle('active', n === cur));
+  location.hash = cur + 1;
+}
+
+function fit(){
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  document.getElementById('deck').style.transform = 'scale(' + s + ')';
+}
+
+addEventListener('resize', fit);
+fit();
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+
+show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Rossi,4,yes
+Bianchi,2,no
+Conti,3,yes
+Ferrari,5,no
+Greco,2,yes
+Lombardi,6,yes
+Marino,1,no
+Neri,3,yes
+Pace,4,no
+Russo,2,yes
+Serra,5,yes
+Vitale,3,no

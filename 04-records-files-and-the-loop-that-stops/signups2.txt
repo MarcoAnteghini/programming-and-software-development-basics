@@ -1,0 +1,8 @@
+Aiello,9,no
+Barone,8,yes
+Caruso,3,no
+Donati,6,yes
+Esposito,4,yes
+Fabbri,2,no
+Gatti,5,yes
+Leone,7,yes
