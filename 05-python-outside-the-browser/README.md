@@ -37,14 +37,15 @@ machine, in a folder the learners build and keep.
 | 15 | Working with an assistant over a long break |
 | 15 | Three questions, and the next date |
 
-Appendix, not in the running order: iteration and recursion, side by side.
+Two appendices, outside the running order: iteration and recursion side by side, and every
+name the cells use, one line each.
 
 ## Files
 
-| File | What it is |
+| File | Contents |
 |---|---|
-| `slides.html` / `slides.pdf` | the deck, 51 slides |
-| `notebook.ipynb` | the student notebook, gaps to fill, no outputs |
+| `slides.html` / `slides.pdf` | the deck, 66 slides, the two appendices included |
+| `notebook.ipynb` | the student notebook, gaps to fill, no outputs. The name reference is at the end of it |
 | `trip.py` | the program that runs from the terminal |
 | `signups.txt` | the data file it reads |
 
