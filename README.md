@@ -44,7 +44,7 @@ Every session has the same frame, and the frame is not decoration:
 | 2 | Your Task, and the First Python | 4 | [02](02-your-task-and-the-first-python) &middot; [notebook](https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/02-your-task-and-the-first-python/ice-block.ipynb) |
 | 3 | Values, Loops, Functions | 3.5 | [03](03-values-loops-and-the-first-function) |
 | 4 | Records, Files, and the Loop That Stops | 7 | [04](04-records-files-and-the-loop-that-stops) &middot; [notebook](https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/04-records-files-and-the-loop-that-stops/notebook.ipynb) |
-| 5 | The Engine, Taken Home | 3.5 | |
+| 5 | Python Outside the Browser | 3.5 | [05](05-python-outside-the-browser) &middot; [notebook](https://colab.research.google.com/github/MarcoAnteghini/programming-and-software-development-basics/blob/main/05-python-outside-the-browser/notebook.ipynb) |
 | 6 | Cold Start and Version Control | 3.5 | |
 | 7 | Publish, Then Hunt the Bug | 7 | |
 | 8 | Tests and Readable Code | 7 | |
